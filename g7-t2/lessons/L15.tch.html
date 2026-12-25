@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>الدرس</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071326;color:#fff;font:600 20px "Segoe UI",Tahoma,sans-serif}</style></head>
+<body><p id="m">جارٍ فتح الدرس…</p>
+<script>
+/* عرض الدرس مع ملاحظات المعلم: يقرأ عرض نسخة الطالب ويعيد إليه الملاحظات */
+Promise.all([fetch('L15.html'),fetch('L15.notes.json')]).then(function(r){if(!r[0].ok||!r[1].ok)throw 0;return Promise.all([r[0].text(),r[1].json()])}).then(function(a){
+  var K="notes:N('','','','','','')",t=a[0],n=a[1].n;a[1].e.forEach(function(x){if(t.split(x[0]).length!==2)throw 0;t=t.split(x[0]).join(x[1])});var p=t.split(K);if(p.length!==n.length+1)throw 0;
+  var s=p[0];for(var i=0;i<n.length;i++)s+=n[i]+p[i+1];
+  document.open();document.write(s);document.close();
+}).catch(function(){document.getElementById('m').textContent='لم يفتح الدرس. حدّث الصفحة.'});
+</script></body></html>
