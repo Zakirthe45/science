@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الموجات — إصدار الزيارات | أ. زكي محمد زكي</title>
+<meta name="description" content="مرصد الإشارات البحريني: درس الموجات (الجزء الأول) — مدرسة أحمد الفاتح الابتدائية الإعدادية للبنين">
+<style>/* ===== مرصد الإشارات — نظام تصميم خاص بهذا الدرس فقط ===== */
+:root {
+  --bg: #0b0f14; --bg2: #0f151c; --panel: #121a23; --panel2: #17212c; --line: #223042; --ink: #e8f1ea; --muted: #93a7b6;
+  --ph: #39ff9f; --am: #ffb020; --sg: #ff5a5f; --cy: #3dd6ff; --pk: #ff7ad9; --ok: #16a34a; --bad: #dc2626; --warn: #d97706;
+  --grid: rgba(57, 255, 159, .06); --glow: 0 0 24px rgba(57, 255, 159, .35);
+  --fh: 'Alexandria', 'Segoe UI', 'Tahoma', 'Arial', sans-serif; --fb: 'Readex Pro', 'Segoe UI', 'Tahoma', 'Arial', sans-serif; --mono: 'Consolas', 'DejaVu Sans Mono', monospace;
+}
+.bright { --bg: #f4f1e8; --bg2: #ebe6d8; --panel: #ffffff; --panel2: #f7f4ec; --line: #cfc6b0; --ink: #12161b; --muted: #4a5561; --ph: #0a7a4b; --am: #b45309; --cy: #0b6e99; --pk: #b8327f; --sg: #c0262d; --grid: rgba(10, 122, 75, .07); --glow: none; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #05080b; overflow: hidden; font-family: var(--fb); color: var(--ink); }
+body.bright-body { background: #d9d3c3; }
+button { font-family: inherit; cursor: pointer; }
+#wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; background: var(--bg); overflow: hidden; direction: rtl; }
+#stage::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+#stage::after { content: ''; position: absolute; inset: 0; background: radial-gradient(1200px 700px at 85% -10%, rgba(255, 176, 32, .08), transparent 60%), radial-gradient(1000px 700px at 0 110%, rgba(61, 214, 255, .07), transparent 60%); pointer-events: none; }
+#stage.bright::after { background: none; }
+/* ===== الشريحة ===== */
+#slide { position: absolute; inset: 0 0 92px 0; padding: 34px 64px 20px; display: grid; grid-template-rows: auto 1fr; gap: 18px; z-index: 1; }
+.sh { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+.sh h1 { margin: 0; font: 800 48px/1.2 var(--fh); letter-spacing: -.3px; flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 22px; border: 1.5px solid var(--line); background: var(--panel); white-space: nowrap; }
+.chip.ph { color: #0b0f14; border: 0; }
+.chip.tm { font-family: var(--mono); color: var(--am); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 560px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 10px; font-size: 19px; font-weight: 700; color: #fff; background: var(--c); box-shadow: 0 6px 16px -10px var(--c); opacity: .95; }
+.badge i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
+.body { position: relative; min-height: 0; }
+.anim-in > * { animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; }
+.anim-in > *:nth-child(2) { animation-delay: .08s; } .anim-in > *:nth-child(3) { animation-delay: .16s; } .anim-in > *:nth-child(4) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* لوحات المرصد */
+.pane { position: relative; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 30px; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .8); }
+.pane.scope { padding: 0; overflow: hidden; background: #060a0d; border-color: #1d3a2c; }
+.bright .pane.scope { background: #0d1410; }
+.pane h2 { margin: 0 0 12px; font: 800 34px var(--fh); }
+.pane h3 { margin: 0 0 8px; font: 800 30px var(--fh); }
+.lab { position: absolute; top: 14px; inset-inline-start: 18px; font: 700 18px var(--mono); color: var(--ph); letter-spacing: 1px; opacity: .85; z-index: 2; }
+.screw::before, .screw::after { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #2b3a4a; top: 12px; }
+.screw::before { right: 12px; } .screw::after { left: 12px; }
+.txt { font-size: 32px; line-height: 1.65; }
+.big { font-size: 40px; line-height: 1.55; }
+.muted { color: var(--muted); }
+.row { display: flex; gap: 22px; } .col { display: flex; flex-direction: column; gap: 18px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; } .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fill { height: 100%; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.facts li { position: relative; padding: 12px 18px 12px 14px; padding-inline-start: 44px; border-radius: 14px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); font-size: 30px; line-height: 1.5; }
+.facts li::before { content: ''; position: absolute; inset-inline-start: 16px; top: 22px; width: 14px; height: 14px; border-radius: 3px; background: var(--ph); box-shadow: var(--glow); transform: rotate(45deg); }
+.facts b, .txt b { color: var(--am); }
+/* أزرار المرصد */
+.kbtn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 12px 26px; border-radius: 16px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); font: 700 26px var(--fb); transition: transform .12s, border-color .2s, background .2s; }
+.kbtn:hover { border-color: var(--ph); }
+.kbtn:active { transform: scale(.97); }
+.kbtn.pri { background: var(--ph); color: #062014; border-color: var(--ph); box-shadow: var(--glow); }
+.kbtn.am { background: var(--am); color: #1d1300; border-color: var(--am); }
+.kbtn.on { border-color: var(--am); background: rgba(255, 176, 32, .15); }
+.opt { display: flex; align-items: center; gap: 18px; width: 100%; text-align: start; padding: 24px 26px; border-radius: 18px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); font: 600 32px/1.45 var(--fb); transition: border-color .2s, background .2s, transform .15s; }
+.opt .k { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font: 800 28px var(--mono); background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); }
+.opt:hover { border-color: var(--cy); }
+.opt.ok { border-color: var(--ok); background: rgba(22, 163, 74, .18); } .opt.ok .k { background: var(--ok); color: #fff; }
+.opt.bad { border-color: var(--bad); background: rgba(220, 38, 38, .15); animation: shake .35s; }
+.opt .cnt { margin-inline-start: auto; font: 800 26px var(--mono); color: var(--am); }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.why { padding: 16px 20px; border-radius: 14px; background: rgba(57, 255, 159, .08); border: 1.5px dashed var(--ph); font-size: 30px; line-height: 1.6; }
+.hide { visibility: hidden; } .gone { display: none !important; }
+.ans { color: var(--ph); font-weight: 800; }
+.reveal-ans .ansh { visibility: visible !important; }
+.ansh { visibility: hidden; }
+.tag-en { font: 600 18px var(--mono); color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+/* ===== شريط الأدوات ===== */
+#bar { position: absolute; inset: auto 0 0 0; height: 92px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: linear-gradient(180deg, rgba(11, 15, 20, .0), rgba(11, 15, 20, .92) 30%); direction: rtl; }
+.bright #bar { background: linear-gradient(180deg, rgba(244, 241, 232, 0), rgba(244, 241, 232, .96) 30%); }
+#bar .tb { width: 62px; height: 62px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); display: grid; place-items: center; position: relative; }
+#bar .tb svg { width: 28px; height: 28px; }
+#bar .tb:hover { border-color: var(--ph); }
+#bar .tb.on { border-color: var(--am); color: var(--am); }
+#bar .tb small { position: absolute; bottom: -2px; font: 700 11px var(--mono); color: var(--muted); }
+#bar .nav { width: 78px; background: var(--ph); color: #062014; border-color: var(--ph); }
+#dots { flex: 1; display: flex; gap: 5px; align-items: center; justify-content: center; direction: rtl; min-width: 0; }
+#dots b { flex: 1; max-width: 40px; height: 12px; border-radius: 6px; background: var(--c); opacity: .3; cursor: pointer; transition: opacity .2s, height .2s; }
+#dots b.on { opacity: 1; height: 20px; box-shadow: 0 0 12px var(--c); }
+#dots b.done { opacity: .7; }
+#count { font: 700 22px var(--mono); color: var(--muted); min-width: 90px; text-align: center; }
+/* ===== اللوحات المنبثقة ===== */
+.ov { position: absolute; z-index: 60; background: var(--panel); border: 1.5px solid var(--line); border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); padding: 22px 24px; direction: rtl; }
+.ov h3 { margin: 0 0 14px; font: 800 28px var(--fh); display: flex; align-items: center; gap: 10px; }
+.ov .x { position: absolute; top: 14px; left: 14px; width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel2); color: var(--ink); font-size: 24px; }
+.ov[hidden] { display: none; }
+#timerP { bottom: 106px; right: 80px; width: 560px; }
+.tdisp { font: 800 110px/1 var(--mono); text-align: center; color: var(--ph); text-shadow: var(--glow); direction: ltr; }
+.tdisp.warn { color: var(--am); } .tdisp.end { color: var(--sg); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.tbar { height: 16px; border-radius: 8px; background: var(--line); overflow: hidden; margin: 14px 0; } .tbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sg), var(--am), var(--ph)); transition: width .3s linear; }
+.trow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.trow .kbtn { min-height: 56px; padding: 8px 18px; font-size: 24px; }
+#scoreP { top: 20px; left: 20px; width: 760px; max-height: 960px; overflow: auto; }
+.srow { display: grid; grid-template-columns: 1fr 96px auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--panel2); border-inline-start: 8px solid var(--c); margin-bottom: 10px; }
+.srow b { font: 800 26px var(--fh); } .srow .sc { font: 800 44px var(--mono); text-align: center; color: var(--c); }
+.srow .bt { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.srow .bt button { min-width: 56px; height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); font: 800 22px var(--mono); }
+.srow .bt button.pw { font: 700 17px var(--fb); padding: 0 10px; }
+.srow .bt button.pw.used { opacity: .35; text-decoration: line-through; }
+.srow .bt button.pw.armed { background: var(--am); color: #1d1300; }
+.srow.lead { box-shadow: 0 0 0 2px var(--c); }
+#mapP { inset: 40px 60px 120px; overflow: auto; }
+.mgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.mcell { text-align: start; padding: 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); min-height: 120px; display: grid; align-content: start; gap: 6px; border-top: 8px solid var(--c); font: 600 20px/1.4 var(--fb); }
+.mcell em { font: 700 16px var(--mono); color: var(--muted); font-style: normal; }
+.mcell.on { border-color: var(--am); }
+.mph { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.mph button { border: 0; border-radius: 12px; padding: 10px 18px; font: 800 22px var(--fh); color: #0b0f14; background: var(--c); }
+#notesP { top: 20px; left: 20px; width: 700px; bottom: 112px; overflow: auto; font-size: 22px; line-height: 1.7; }
+#notesP dt { font-weight: 800; color: var(--am); margin-top: 10px; } #notesP dd { margin: 2px 0 0; }
+#helpP { inset: 120px 360px; }
+#helpP table { width: 100%; font-size: 24px; border-collapse: collapse; } #helpP td { padding: 8px 10px; border-bottom: 1px solid var(--line); } #helpP kbd { font: 800 22px var(--mono); background: var(--panel2); border: 1.5px solid var(--line); border-radius: 8px; padding: 2px 12px; }
+/* النرد */
+#diceO { inset: 0; display: grid; place-items: center; background: rgba(3, 6, 9, .78); border: 0; border-radius: 0; z-index: 70; }
+.dwrap { display: grid; justify-items: center; gap: 26px; }
+.scene3d { width: 260px; height: 260px; perspective: 900px; }
+.cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1.8s cubic-bezier(.2, .9, .2, 1); }
+.face { position: absolute; inset: 0; border-radius: 34px; display: grid; place-items: center; font: 900 120px var(--mono); color: #0b0f14; border: 6px solid rgba(0, 0, 0, .25); box-shadow: inset 0 0 40px rgba(0, 0, 0, .25); }
+.f1 { transform: rotateY(0) translateZ(130px); } .f2 { transform: rotateY(90deg) translateZ(130px); } .f3 { transform: rotateY(180deg) translateZ(130px); } .f4 { transform: rotateY(-90deg) translateZ(130px); } .f5 { transform: rotateX(90deg) translateZ(130px); } .f6 { transform: rotateX(-90deg) translateZ(130px); }
+.dres { font: 800 52px var(--fh); color: #fff; text-align: center; min-height: 70px; }
+.dsub { font-size: 24px; color: #cbd5e1; }
+/* تعتيم وقلم */
+#black { position: absolute; inset: 0; background: #000; z-index: 80; display: grid; place-items: center; color: #333; font: 800 40px var(--fh); }
+#black[hidden] { display: none; }
+#pen { position: absolute; inset: 0 0 92px 0; z-index: 40; pointer-events: none; }
+#pen.on { pointer-events: auto; cursor: crosshair; }
+#penBar { position: absolute; top: 20px; right: 50%; transform: translateX(50%); z-index: 45; display: flex; gap: 8px; padding: 10px; border-radius: 16px; background: var(--panel); border: 1.5px solid var(--line); }
+#penBar[hidden] { display: none; }
+#penBar button { width: 54px; height: 54px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); font: 700 18px var(--fb); }
+#penBar button.on { border-color: var(--am); }
+#toast { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); z-index: 90; padding: 14px 28px; border-radius: 16px; background: var(--panel); border: 2px solid var(--ph); font: 700 26px var(--fb); box-shadow: var(--glow); }
+#toast[hidden] { display: none; }
+#fx { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+#modal { position: absolute; inset: 0; z-index: 95; display: grid; place-items: center; background: rgba(0, 0, 0, .6); }
+#modal[hidden] { display: none; }
+#modal .ov { position: static; width: 760px; }
+/* ===== مكونات الشرائح ===== */
+.scope-cv { width: 100%; height: 100%; display: block; }
+.sigs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.sig { display: grid; justify-items: center; gap: 8px; padding: 16px 10px; border-radius: 18px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); font: 700 26px var(--fb); min-height: 230px; }
+.sig svg { width: 96px; height: 96px; color: var(--muted); }
+.sig.on { border-color: var(--ph); box-shadow: var(--glow); } .sig.on svg { color: var(--ph); }
+.sig small { font-size: 22px; color: var(--muted); font-weight: 500; }
+.sig .lk { font: 800 20px var(--mono); color: var(--am); }
+.letters { display: flex; gap: 14px; justify-content: center; direction: rtl; }
+.letters span { width: 120px; height: 140px; border-radius: 18px; display: grid; place-items: center; font: 900 84px var(--fh); background: var(--panel2); border: 2px solid var(--line); color: transparent; transition: all .4s; }
+.letters span.on { color: var(--ph); border-color: var(--ph); box-shadow: var(--glow); transform: translateY(-6px); }
+.cover { display: grid; place-items: center; text-align: center; height: 100%; }
+.cover .kick { font: 700 32px var(--fh); color: var(--ph); }
+.cover h1 { font: 900 170px/1 var(--fh); margin: 10px 0; background: linear-gradient(90deg, var(--ph), var(--cy) 60%, var(--am)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover h2 { font: 700 40px var(--fh); margin: 0 0 24px; color: var(--ink); }
+.cover .meta { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 34px; justify-content: center; font-size: 26px; color: var(--muted); }
+.cover .meta b { color: var(--ink); }
+.stations { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+.stations span { padding: 8px 18px; border-radius: 12px; font-weight: 800; font-size: 22px; color: #0b0f14; background: var(--c); }
+.obj { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: center; }
+.obj .n { width: 90px; height: 90px; border-radius: 22px; display: grid; place-items: center; font: 900 52px var(--mono); color: #0b0f14; background: var(--c); }
+.obj p { margin: 0; font-size: 38px; line-height: 1.55; } .obj small { font: 700 22px var(--mono); color: var(--muted); }
+.tline { display: grid; gap: 10px; }
+.tline .seg { display: grid; grid-template-columns: 1fr; padding: 24px 24px; border-radius: 16px; border: 0; color: #0b0f14; background: var(--c); text-align: start; font: 800 32px var(--fh); }
+.tline .seg small { font: 600 22px var(--fb); opacity: .8; }
+.fingers { display: flex; gap: 14px; }
+.tank-ctl { display: flex; gap: 12px; flex-wrap: wrap; }
+.tasks { counter-reset: t; display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.tasks li { counter-increment: t; display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start; font-size: 28px; line-height: 1.5; }
+.tasks li::before { content: counter(t, arabic-indic); width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font: 800 24px var(--mono); background: rgba(255, 176, 32, .15); color: var(--am); border: 1.5px solid var(--am); }
+.flip { perspective: 1400px; height: 440px; cursor: pointer; }
+.flip .in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s; }
+.flip.on .in { transform: rotateY(180deg); }
+.flip .fr, .flip .bk { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px; display: grid; place-items: center; text-align: center; padding: 26px; border: 2px solid var(--line); }
+.flip .fr { background: repeating-linear-gradient(45deg, var(--panel2) 0 18px, var(--panel) 18px 36px); font: 900 120px var(--mono); color: var(--line); }
+.flip .bk { transform: rotateY(180deg); background: var(--panel2); align-content: center; gap: 12px; border-color: var(--c); }
+.flip .bk h3 { color: var(--c); font-size: 36px; } .flip .bk p { margin: 0; font-size: 28px; line-height: 1.5; } .flip .bk .ex { font-size: 24px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; min-height: 80px; }
+.dchip { padding: 16px 26px; border-radius: 16px; font: 700 28px var(--fb); background: var(--panel2); border: 2px solid var(--cy); color: var(--ink); touch-action: none; user-select: none; cursor: grab; box-shadow: 0 10px 20px -14px #000; }
+.dchip.drag { position: fixed; z-index: 100; pointer-events: none; transform: scale(1.06) rotate(-2deg); box-shadow: 0 20px 40px -10px #000; }
+.dchip.done { border-color: var(--ok); background: rgba(22, 163, 74, .2); cursor: default; }
+.chamber { position: relative; border-radius: 26px; border: 3px dashed var(--line); padding: 74px 20px 20px; min-height: 360px; display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; justify-content: center; transition: border-color .2s, background .2s; }
+.chamber h3 { position: absolute; top: 16px; inset-inline: 20px; text-align: center; font: 800 28px var(--fh); margin: 0; }
+.chamber.hot { border-color: var(--am); background: rgba(255, 176, 32, .06); }
+.chamber.flash-ok { border-color: var(--ok); background: rgba(22, 163, 74, .12); } .chamber.flash-bad { border-color: var(--bad); animation: shake .35s; }
+.chamber .door { position: absolute; top: 0; left: 50%; width: 140px; height: 8px; border-radius: 0 0 8px 8px; background: var(--c); transform: translateX(-50%); }
+.part { cursor: pointer; }
+.plabel { font: 800 26px var(--fb); fill: var(--am); }
+.whoq { display: grid; gap: 14px; }
+.clue { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 18px; border: 2px solid var(--line); background: var(--panel2); font-size: 36px; }
+.clue .pt { flex: none; width: 74px; height: 74px; border-radius: 18px; display: grid; place-items: center; font: 900 34px var(--mono); background: var(--am); color: #1d1300; }
+.clue.hid { opacity: .25; filter: blur(4px); }
+.rtabs { display: flex; gap: 10px; }
+.sheet { background: #fff; color: #111; border-radius: 16px; padding: 24px 30px; font-size: 27px; line-height: 1.6; box-shadow: 0 20px 40px -24px #000; }
+.sheet h3 { color: #111; font-size: 30px; border-bottom: 3px solid #111; padding-bottom: 6px; }
+.sheet .q { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ddd; }
+.sheet .qn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #111; font-weight: 800; }
+.sheet .mk { font-weight: 800; color: #555; }
+.sheet .ansh { color: #0a7a3c; font-weight: 800; }
+.sheet .bankc { display: inline-block; border: 2px solid #111; border-radius: 8px; padding: 0 10px; margin: 0 4px; font-weight: 700; }
+.ruler-hint { font-size: 22px; color: var(--muted); }
+.meter { height: 30px; border-radius: 15px; background: var(--line); overflow: hidden; } .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--ph), var(--am), var(--sg)); transition: width .25s; }
+.rdg { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; font-size: 26px; } .rdg b { font: 800 28px var(--mono); color: var(--ph); direction: ltr; unicode-bidi: isolate; text-align: left; }
+.slider { display: grid; gap: 6px; font-size: 22px; } .slider input { width: 100%; height: 36px; accent-color: var(--ph); }
+.dos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dos .d { border-radius: 18px; padding: 16px 18px; background: var(--panel2); border: 2px solid var(--line); border-top: 10px solid var(--c); display: grid; gap: 8px; align-content: start; }
+.dos .d h3 { font-size: 30px; margin: 0; } .dos .d small { font-size: 20px; color: var(--muted); }
+.dos .d p { margin: 0; font-size: 27px; line-height: 1.6; }
+.dos .bk { display: flex; gap: 8px; flex-wrap: wrap; } .dos .bk span { font-size: 23px; padding: 2px 12px; border-radius: 8px; border: 1.5px solid var(--c); }
+.flip.vcard { height: 330px; } .vcard .bk p { font-size: 27px; line-height:1.55 }
+.clinic { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; height: 100%; }
+.ecg { height: 150px; }
+.sick { font: 700 36px/1.6 var(--fb); padding: 22px; border-radius: 18px; background: rgba(255, 90, 95, .1); border: 2px solid var(--sg); }
+.sick.cured { background: rgba(22, 163, 74, .12); border-color: var(--ok); }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.slot { min-height: 210px; border-radius: 18px; border: 3px dashed var(--line); display: grid; place-items: center; position: relative; }
+.slot em { position: absolute; top: 8px; inset-inline-start: 12px; font: 800 22px var(--mono); color: var(--muted); font-style: normal; }
+.wcard { width: 100%; height: 190px; border-radius: 16px; background: #060a0d; border: 2px solid var(--cy); touch-action: none; cursor: grab; }
+.wcard.ok { border-color: var(--ok); } .wcard.bad { border-color: var(--bad); }
+.stars3 { display: grid; gap: 16px; }
+.star { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; padding: 18px 22px; border-radius: 20px; background: var(--panel2); border: 2px solid var(--line); }
+.star .s { font-size: 40px; color: var(--am); letter-spacing: 2px; text-align: center; }
+.star p { margin: 0; font-size: 32px; line-height: 1.5; }
+.e321 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.e321 .c { border-radius: 22px; padding: 22px; background: var(--panel2); border: 2px solid var(--line); text-align: center; }
+.e321 .c b { display: block; font: 900 96px var(--mono); color: var(--c); }
+.e321 .c p { font-size: 34px; margin: 0; line-height:1.5 }
+.trophy { width: 300px; height: 300px; }
+.podium { display: flex; gap: 18px; align-items: flex-end; justify-content: center; }
+.podium div { width: 220px; border-radius: 18px 18px 0 0; background: var(--c); color: #0b0f14; display: grid; justify-items: center; align-content: start; padding-top: 16px; font: 800 26px var(--fh); }
+.podium div b { font: 900 50px var(--mono); }
+.boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.box { min-height: 220px; border-radius: 22px; border: 2px solid var(--am); background: var(--panel2); color: var(--ink); font: 700 30px/1.5 var(--fb); padding: 18px; display: grid; place-items: center; text-align: center; }
+.box.closed { font: 900 80px var(--mono); color: var(--am); background: repeating-linear-gradient(135deg, rgba(255, 176, 32, .12) 0 16px, transparent 16px 32px); }
+.enr { display: inline-block; padding: 4px 12px; border-radius: 10px; background: rgba(255, 122, 217, .15); color: var(--pk); border: 1.5px solid var(--pk); font-weight: 800; font-size: 22px; align-self: flex-start; }
+.vote { display: grid; gap: 10px; }
+.vbar { height: 40px; border-radius: 12px; background: var(--line); overflow: hidden; position: relative; } .vbar i { position: absolute; inset: 0 auto 0 0; right: 0; left: auto; background: var(--cy); }
+.lens { animation: lens 4s ease-in-out infinite; transform-origin: center; }
+@keyframes lens { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-60px, 20px); } 66% { transform: translate(40px, 34px); } }
+.pulse { animation: pls 1.6s ease-in-out infinite; } @keyframes pls { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .anim-in > *, .lens, .pulse { animation: none !important; } }
+
+/* ملء المساحة وتوسيط المحتوى عموديًا */
+.body { display: grid; }
+.body > .g2, .body > .g3, .body > .col, .body > .clinic, .body > .stars3, .body > .boxes { height: 100%; align-content: center; }
+.body > .g2 { align-items: center; }
+.body > .g2 > .col { justify-content: center; }
+.kbtn { font-size: 28px !important; }
+
+.sheet .qs.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+.sheet .qs.two .q:first-child { grid-column: 1 / -1; }
+#slide .sheet { font-size: 25px; padding: 18px 26px; } #slide .sheet .q { padding: 7px 0; } #slide .sheet h3 { margin: 0 0 4px; }
+
+.reveal-ans .sheet .hl { color: #0a7a3c; font-weight: 800; background: #dcfce7; border-radius: 8px; padding: 0 8px; }
+#modal #diceO { position: absolute; inset: 0; width: auto; }
+#stage { color: var(--ink); font-family: var(--fb); }
+.bright .scope-cv { filter: none; }
+</style></head>
+<body><div id="wrap"><div id="stage" role="application" aria-label="عرض الدرس"></div></div>
+<noscript><p style="color:#fff;font:24px Tahoma;padding:40px">فعّل JavaScript لتشغيل العرض.</p></noscript>
+<script>window.LESSON={"meta":{"id":"L01","edition":"إصدار الزيارات","world":"مرصد الإشارات البحريني","title":"الموجات","part":"الجزء الأول","code":"١-٦","pages":"ص١٤–١٧","unit":"الفصل السادس: الموجات والصوت والضوء","teacher":"أ. زكي محمد زكي","school":"مدرسة أحمد الفاتح الابتدائية الإعدادية للبنين","ministry":"مملكة البحرين — وزارة التربية والتعليم","subject":"العلوم","grade":"الصف الثاني الإعدادي","term":"الفصل الدراسي الثاني","minutes":45,"date":"[أدخل التاريخ]","section":"[أدخل الشعبة]","dialect":"بحرينية"},"palette":{"bg":"#0b0f14","panel":"#121a23","line":"#223042","ink":"#e8f1ea","muted":"#8fa3b3","phosphor":"#39ff9f","amber":"#ffb020","signal":"#ff5a5f","cyan":"#3dd6ff","phases":{"start":"#ffb020","g1":"#39ff9f","g2":"#3dd6ff","end":"#ff7ad9"},"ok":"#16a34a","bad":"#dc2626","warn":"#d97706","cats":{"think":["#4f46e5","التفكير والمناقشة"],"inq":["#059669","الاستقصاء والتجريب"],"coop":["#ea580c","التعلم التعاوني"],"org":["#7c3aed","تنظيم المفاهيم"],"game":["#db2777","الألعاب التعليمية"],"afl":["#0891b2","التقويم من أجل التعلم"],"stem":["#b45309","المشاريع والواقع وSTEM"]}},"groups":[{"n":"محطة المنامة","c":"#ffb020"},{"n":"محطة المحرق","c":"#39ff9f"},{"n":"محطة الرفاع","c":"#3dd6ff"},{"n":"محطة سترة","c":"#ff7ad9"},{"n":"محطة الزلاق","c":"#a78bfa"},{"n":"محطة الحد","c":"#ff5a5f"}],"objectives":[{"id":"g1","level":"بسيط (فهم/تصنيف)","t":"أن يُصنّف الطالب الموجات إلى ميكانيكية وكهرومغناطيسية، وإلى مستعرضة وطولية، مع مثال لكل نوع."},{"id":"g2","level":"متوسط (تطبيق/تحليل)","t":"أن يُحدّد الطالب على رسم موجة الطول الموجي والسعة، ويستنتج علاقة السعة بالطاقة والتردد بالزمن الدوري."}],"phases":[{"id":"start","n":"الانطلاق","e":"التهيئة (Engage)","min":7},{"id":"g1","n":"الهدف الأول","e":"الاستكشاف والشرح (Explore/Explain)","min":12},{"id":"g2","n":"الهدف الثاني","e":"الاستكشاف والتوسيع (Explore/Elaborate)","min":19},{"id":"end","n":"الختامي التمايزي","e":"التقويم (Evaluate)","min":7}],"content":[{"t":"الموجة","d":"اضطراب ينتقل عبر المادة أو الفراغ وينقل الطاقة من مكان إلى آخر، دون أن ينقل المادة.","p":"ص١٤","en":"Wave"},{"t":"نشوء الموجات","d":"تنشأ الموجات من اهتزاز الأجسام، وطاقة الاهتزاز هي ما تنقله الموجة.","p":"ص١٤","en":"Vibration"},{"t":"الموجات الميكانيكية","d":"تحتاج وسطًا ماديًا لتنتقل، مثل الصوت وموجات الماء والموجة في الحبل والموجات الزلزالية.","p":"ص١٥","en":"Mechanical waves"},{"t":"الموجات الكهرومغناطيسية","d":"تنتقل في المادة وفي الفراغ، مثل الضوء وموجات الراديو والأشعة السينية.","p":"ص١٥–١٦","en":"Electromagnetic waves"},{"t":"الموجة المستعرضة","d":"تهتز فيها جسيمات الوسط عموديًا على اتجاه انتشار الموجة، ولها قمم وقيعان.","p":"ص١٥","en":"Transverse wave"},{"t":"الموجة الطولية","d":"تهتز فيها جسيمات الوسط في اتجاه انتشار الموجة، ولها تضاغطات وتخلخلات.","p":"ص١٦","en":"Longitudinal wave"},{"t":"الطول الموجي (λ)","d":"المسافة بين قمتين متتاليتين أو قاعين متتاليين (أو بين مركزي تضاغطين متتاليين)، ويقاس بالمتر.","p":"ص١٧","en":"Wavelength"},{"t":"الزمن الدوري","d":"الزمن اللازم لتكوين موجة واحدة كاملة.","p":"ص١٧","en":"Period"},{"t":"التردد","d":"عدد الأطوال الموجية التي تعبر نقطة محددة في الثانية الواحدة، ويقاس بالهرتز، وهو مقلوب الزمن الدوري.","p":"ص١٧","en":"Frequency (Hz)"},{"t":"السعة","d":"في الموجة المستعرضة: نصف المسافة العمودية بين القمة والقاع. كلما زادت الطاقة التي تحملها الموجة زادت سعتها.","p":"ص١٧","en":"Amplitude"}],"misconceptions":["الموجة تنقل الماء نفسه إلى الشاطئ (والصحيح: تنقل الطاقة، والجسيمات تهتز في مكانها).","السعة هي المسافة كاملة من القاع إلى القمة (والصحيح: نصفها).","الصوت ينتقل في الفضاء الخالي (والصحيح: الصوت موجة ميكانيكية تحتاج وسطًا)."],"prior":"الأصوات تنشأ من اهتزاز الأجسام (تعلّم سابق).","slides":[{"id":"signal","ph":"start","type":"signal","t":2.5,"title":"إشارة غامضة على شاشة المرصد","st":["brain","discover","stemMath"],"lead":"خمس إشارات وصلت المرصد… ما الذي يجمعها؟","signals":[{"ic":"sea","n":"إشارة ١","h":"أمواج الخليج","hint":"سطح البحر يرتفع وينخفض"},{"ic":"oud","n":"إشارة ٢","h":"وتر عود يهتز","hint":"الوتر يهتز فنسمع النغمة"},{"ic":"tower","n":"إشارة ٣","h":"برج إذاعة","hint":"الراديو يصل بيتك دون أسلاك"},{"ic":"quake","n":"إشارة ٤","h":"جهاز رصد الزلازل","hint":"إبرة ترسم خطًا متعرّجًا"},{"ic":"sun","n":"إشارة ٥","h":"ضوء الشمس","hint":"يقطع الفضاء حتى يصل إلينا"}],"stem":{"q":"عُدّوا القمم التي تعبر الخط الأحمر خلال ثانية واحدة على الشاشة.","a":4,"unit":"قمم في الثانية"},"reveal":"الموجات","notes":{"say":"يا محلّلين، وصلتنا خمس إشارات للمرصد! كل ما أضغط تطلع إشارة… فكّروا: شنو الشي اللي يجمعهم كلهم؟","do":"اضغط الإشارات واحدة واحدة، واترك ٥ ثوانٍ تفكير بعد كل إشارة. بعد الخامسة اطلب من المجموعات كلمة واحدة تجمعها، ثم شغّل عدّاد القمم: النقطة الحمراء ثابتة والقمم تعبرها.","signal":"٣-٢-١… عيونكم على شاشة المرصد!","probes":["شنو الشي اللي يتحرك في كل إشارة؟","كيف عرفت إن البحر والعود يشبهون بعض؟","لو عبرت ٨ قمم في الثانية بدل ٤، شنو يتغيّر؟"],"expect":"كلها موجات | ٤ قمم في الثانية (فكرة التردد).","mistakes":"قد يقول طالب «كلها أصوات»: الضوء والراديو ليست أصواتًا.","pages":"ص١٤","err":"فكرة قريبة جدًا! الصوت فعلًا واحد منها… بس هل ضوء الشمس صوت؟ خلّنا نشوف الإشارة الخامسة مرة ثانية."},"n":1},{"id":"cover","ph":"start","type":"cover","t":0.5,"title":"الغلاف","st":[],"notes":{"say":"أهلًا بكم في مرصد الإشارات البحريني! اليوم أنتم محلّلو إشارات، وكل مجموعة محطة رصد.","do":"عرّف بالمحطات الست (المجموعات) وألوانها.","signal":"","probes":["","",""],"pages":"ص١٤"},"n":2},{"id":"goals","ph":"start","type":"goals","t":1,"title":"مهمتنا اليوم","st":[],"notes":{"say":"عندنا مهمتين في المرصد: الأولى نصنّف الإشارات، والثانية نقيسها بدقة.","do":"اضغط على أي مرحلة في الشريط الزمني للانتقال إليها إن احتجت.","signal":"","probes":["شنو الفرق بين «نصنّف» و«نقيس»؟","",""],"pages":""},"n":3},{"id":"prior","ph":"start","type":"quick","t":1,"title":"فحص المعايرة: ٣٠ ثانية","st":["preCheck"],"q":"ضربتَ وتر العود فصدر صوت. ماذا يفعل الوتر؟","opts":["يهتز بسرعة","يسخن ويتمدد","يتوقف تمامًا"],"ok":0,"why":"الأصوات تنشأ من اهتزاز الأجسام، وهذه هي البداية لكل موجة.","notes":{"say":"فحص معايرة سريع قبل ما نشغّل الأجهزة: ارفعوا إصبع واحد أو اثنين أو ثلاثة حسب الإجابة.","do":"عدّ الأصابع بنظرة سريعة. إن تجاوزت الإجابة الصحيحة ٧٠٪ انتقل فورًا؛ وإلا قل: «الاهتزاز هو البداية… تذكّروها».","signal":"ارفعوا الأصابع… الحين!","probes":["شنو يصير لو مسكنا الوتر بإيدنا؟","",""],"expect":"يهتز بسرعة.","pages":"ص١٤"},"n":4},{"id":"poe","ph":"start","type":"poe","t":2,"title":"تنبّأ: لغز الورقة الطافية","st":["poe","tps"],"scene":"رمينا حصاة في بركة ساكنة، فانتشرت الموجات نحو ورقة شجر طافية على بُعد مترين.","q":"بعد مرور عشر موجات… أين ستكون الورقة؟","opts":["ستصل إلى حافة البركة مع الموجات","ستتحرك للأعلى والأسفل وتبقى تقريبًا في مكانها","ستغوص إلى قاع البركة"],"ok":1,"notes":{"say":"كل واحد يتنبأ بروحه ٢٠ ثانية، بعدين ناقش زميلك، بعدين نصوّت. لا تقولون الإجابة الحين… بنكشفها في نص الحصة!","do":"سجّل التصويت (يُحفظ تلقائيًا في العرض). لا تكشف الإجابة الآن.","signal":"فكّر… زاوج… شارك!","probes":["ليش اخترت هذا الجواب؟","شنو اللي ينتقل مع الموجة برأيك؟","لو كانت الورقة قارب صغير، يتغيّر الجواب؟"],"expect":"الورقة تتحرك للأعلى والأسفل وتبقى تقريبًا في مكانها.","mistakes":"الاعتقاد أن الموجة تحمل الماء والورقة معها إلى الحافة.","pages":"ص١٤"},"n":5},{"id":"tank","ph":"g1","type":"tank","t":2.5,"title":"حوض الجسيمات: ماذا تنقل الموجة؟","st":["sim","probing"],"facts":["الموجة اضطراب ينقل <b>الطاقة</b> عبر المادة أو الفراغ.","الجسيمات <b>تهتز في مكانها</b> ولا تسافر مع الموجة.","تنشأ الموجات من <b>اهتزاز الأجسام</b>.","طاقة موجات البحر قد <b>تحطّم الصخور</b>."],"tasks":["أطلقوا الموجة وتابعوا الجسيم الأحمر: هل غادر مكانه؟","بدّلوا إلى «طولية»: ما اتجاه اهتزاز الجسيمات الآن؟","اضغطوا «فرّغ الهواء»: ماذا حدث للموجة الميكانيكية؟ وللضوء؟"],"notes":{"say":"هذا حوض جسيمات افتراضي. تابعوا الجسيم الأحمر بس… هل راح مع الموجة؟","do":"اختر طالبًا بنرد الطالب ليتحكم بالأزرار، وبقية الصف يلاحظ. بعد «فرّغ الهواء» قل: الموجة الميكانيكية وقفت، والضوء كمّل!","signal":"عيونكم على الجسيم الأحمر…","probes":["هل تحرّك الجسيم الأحمر من مكانه؟","إذا الجسيم ما سافر، شنو اللي سافر؟ كيف عرفت؟","ماذا لو ما في هواء في الفصل؟ تسمعوني؟"],"expect":"الجسيم يهتز في مكانه، والطاقة هي التي تنتقل.","mistakes":"الخلط بين حركة الموجة وحركة الجسيمات.","pages":"ص١٤–١٥"},"n":6},{"id":"little","ph":"g1","type":"little","t":1.5,"title":"المعلم الصغير: نوعا الموجات حسب الوسط","st":["littleT","flip"],"cards":[{"h":"الموجات الميكانيكية","t":"تحتاج وسطًا ماديًا (صلبًا أو سائلًا أو غازًا).","ex":"الصوت | موجات الماء | الموجات الزلزالية"},{"h":"الموجات الكهرومغناطيسية","t":"تنتقل في المادة وفي الفراغ.","ex":"الضوء | موجات الراديو | الأشعة السينية"}],"steps":["اقلب البطاقة الأولى واقرأها بصوت واضح.","اقلب الثانية وقارن: أيهما يعبر الفراغ؟","اسأل زملاءك سؤالك واختر من يجيب بالنرد."],"ask":"لماذا يصلنا ضوء الشمس ولا يصلنا صوتها؟","notes":{"say":"اليوم عندنا معلم صغير! اللي يختاره النرد يطلع للسبورة ويقلب البطاقات ويشرح لنا.","do":"ساعده بالكلمة الأولى فقط إن تردد. امنح محطته +٢.","signal":"كلنا نسمع للمعلم الصغير…","probes":["شنو معنى «وسط مادي»؟","كيف عرفت إن الضوء يعبر الفراغ؟","ماذا لو انطفأت الشمس، هل يتوقف الصوت على الأرض؟"],"expect":"الضوء موجة كهرومغناطيسية تعبر الفراغ، والصوت ميكانيكي يحتاج وسطًا.","pages":"ص١٥–١٦"},"n":7},{"id":"gate","ph":"g1","type":"gate","t":1.5,"title":"بوابة العزل: أين تمر الإشارة؟","st":["dragSort","classify"],"cols":["تعبر الفراغ (كهرومغناطيسية)","تحتاج وسطًا ماديًا (ميكانيكية)"],"items":[{"t":"الضوء","c":0},{"t":"موجات الراديو","c":0},{"t":"الأشعة السينية","c":0},{"t":"الصوت","c":1},{"t":"موجات الماء","c":1},{"t":"الموجة في الحبل","c":1},{"t":"الموجات الزلزالية","c":1}],"why":{"الضوء":"يصلنا من الشمس عبر الفضاء الخالي.","موجات الراديو":"كهرومغناطيسية لا تحتاج وسطًا.","الأشعة السينية":"كهرومغناطيسية لا تحتاج وسطًا.","الصوت":"ميكانيكي يحتاج وسطًا.","موجات الماء":"تنتقل في الماء.","الموجة في الحبل":"تنتقل في مادة الحبل.","الموجات الزلزالية":"تنتقل عبر صخور الأرض."},"notes":{"say":"كل محطة يختارها النرد ترسل عضو يسحب بطاقة لغرفتها الصحيحة. البوابة تفتح للصح وتسكّر للغلط!","do":"نرد المجموعات ثم نرد الطالب. +١ لكل بطاقة صحيحة.","signal":"البوابة جاهزة… انطلقوا!","probes":["ليش الصوت ما يعبر الفراغ؟","كيف عرفت إن الأشعة السينية كهرومغناطيسية؟","وين تحط موجة في نابض؟ ليش؟"],"expect":"التصنيف الصحيح السبعة.","pages":"ص١٥–١٦","planB":true},"n":8},{"id":"shapes","ph":"g1","type":"shapes","t":2,"title":"مستعرضة أم طولية؟ اتجاه الاهتزاز يقرّر","st":["twd","compareChart"],"left":{"h":"الموجة المستعرضة","t":"الجسيمات تهتز <b>عموديًا</b> على اتجاه الانتشار.","parts":"القمة | القاع"},"right":{"h":"الموجة الطولية","t":"الجسيمات تهتز <b>في اتجاه</b> الانتشار.","parts":"التضاغط | التخلخل"},"task":"فكّر–اكتب–ناقش: اكتب في جملة واحدة الفرق بين النوعين، ثم ناقش زميلك.","notes":{"say":"هذي الموجتين ميكانيكيتين، بس الفرق في اتجاه اهتزاز الجسيمات. اكتب جملة وحدة بروحك، بعدين قارنها مع زميلك.","do":"شغّل الحركتين معًا، واضغط على أجزاء الموجة لإظهار أسمائها (القمة، القاع، التضاغط، التخلخل).","signal":"دقيقة كتابة… ثم ناقشوا!","probes":["وين القمة في الرسم؟ ووين التضاغط؟","كيف تعرف من الرسم إن الموجة طولية؟","النابض يقدر يعمل الموجتين؟ كيف؟"],"expect":"المستعرضة: اهتزاز عمودي (قمم وقيعان)، الطولية: اهتزاز في اتجاه الانتشار (تضاغطات وتخلخلات).","pages":"ص١٥–١٦"},"n":9},{"id":"whoami","ph":"g1","type":"whoami","t":1.5,"title":"من أنا؟ أدلة متدرجة النقاط","st":["whoAmI","numbered"],"rounds":[{"clues":["أنا موجة ميكانيكية.","جسيماتي تهتز عموديًا على اتجاه انتشاري.","لي قمم وقيعان."],"a":"الموجة المستعرضة"},{"clues":["أوجد في الموجة الطولية.","عندي تتقارب الحلقات أو الجسيمات.","عكسي هو التخلخل."],"a":"التضاغط"},{"clues":["لا أحتاج إلى وسط مادي.","أعبر الفضاء من الشمس إليكم.","الضوء والراديو من عائلتي."],"a":"الموجة الكهرومغناطيسية"}],"notes":{"say":"كل دليل ينكشف تقل النقاط: من الدليل الأول ٣ نقاط، الثاني ٢، الثالث نقطة. النرد يختار المحطة والطالب!","do":"اكشف الدليل، ثم ٥ ثوانٍ، ثم النرد. اضغط «اكشف الجواب» بعد الإجابة الصحيحة.","signal":"الدليل الأول… ركّزوا!","probes":["أي دليل خلاك متأكد؟","",""],"expect":"المستعرضة | التضاغط | الكهرومغناطيسية.","pages":"ص١٥–١٦"},"n":10},{"id":"a1","ph":"g1","type":"assess","t":2,"title":"تقييم الهدف الأول — ورقة نصف صفحة","st":["peer"],"obj":"g1","mode":"peer","notes":{"say":"ورقة التقييم الأولى: دقيقتين بس. كل واحد بروحه.","do":"شغّل مؤقت دقيقتين. وزّع الورقة (نسختان في كل A4 مع خط القص).","signal":"٣-٢-١… الأقلام فوق!","probes":["","",""],"pages":"ص١٤–١٦"},"n":11},{"id":"a1k","ph":"g1","type":"key","t":1,"title":"إجابات الهدف الأول — تقييم الأقران","st":["peer"],"obj":"g1","notes":{"say":"بدّلوا الأوراق مع زميلكم. صحّحوا بالقلم الأخضر، واكتبوا الدرجة ووقّعوا باسمكم.","do":"اكشف الإجابات واحدة واحدة بزر «اكشف الإجابات» (A).","signal":"بدّلوا الأوراق الحين!","probes":["","",""],"err":"إن اعترض طالب على تصحيح زميله: «خلّنا نرجع للبطاقة على الشاشة ونتأكد سوا»."},"n":12},{"id":"scope","ph":"g2","type":"scope","t":3,"title":"شاشة القياس: خصائص الموجة","st":["guided","tps2","caseQuake"],"tasks":["اسحبوا المسطرة الذهبية بين قمتين متتاليتين: كم الطول الموجي؟","اسحبوا مقياس السعة من خط الاتزان إلى القمة: لماذا ليس إلى القاع؟","زيدوا السعة: ماذا يحدث لعدّاد الطاقة؟ وزيدوا التردد: ماذا يحدث للزمن الدوري؟"],"facts":["<b>الطول الموجي λ</b>: بين قمتين متتاليتين (م).","<b>السعة</b>: نصف المسافة بين القمة والقاع.","<b>التردد</b>: موجات/ثانية (هرتز) = مقلوب <b>الزمن الدوري</b>.","سعة أكبر ← <b>طاقة أكبر</b> (مثل الزلازل الأقوى)."],"notes":{"say":"هذي شاشة قياس حقيقية للمرصد. نبي نقيس الموجة بأدوات المحلّل: المسطرة الذهبية للطول الموجي، والوردية للسعة.","do":"طالب يسحب المسطرة، والمجموعة تتحقق. ثم زد السعة وأشر إلى عدّاد الطاقة، ثم زد التردد وأشر إلى الزمن الدوري. اربط بالزلازل: الأقوى سعتها أكبر وتحدث دمارًا أكبر (ص١٧).","signal":"المسطرة جاهزة… قيسوا!","probes":["المسافة بين قمتين كم؟ كيف قستها؟","ليش السعة نصف المسافة بين القمة والقاع، مو كلها؟","لو التردد ٢ هرتز، كم الزمن الدوري؟"],"expect":"الطول الموجي بين قمتين متتاليتين | السعة نصف المسافة | سعة أكبر ← طاقة أكبر | تردد ٢ هرتز ← زمن دوري ٠٫٥ ث.","mistakes":"قياس السعة من القاع إلى القمة كاملة.","pages":"ص١٧"},"n":13},{"id":"experts","ph":"g2","type":"experts","t":5,"title":"فرق الخبراء: ملفات الإشارات","st":["jigsaw","openBook"],"files":[{"g":0,"h":"الطول الموجي في الموجة المستعرضة","guide":"ص١٧ — فقرة «الطول الموجي»","s":"الطول الموجي للموجة المستعرضة هو المسافة بين قمتين {متتاليتين} أو قاعين متتاليين، ويُرمز له بالحرف اليوناني {λ}.","bank":["متتاليتين","λ","متباعدتين"]},{"g":1,"h":"الطول الموجي في الموجة الطولية","guide":"ص١٧ — فقرة «الطول الموجي» (الموجة الطولية)","s":"الطول الموجي للموجة الطولية هو المسافة بين مركزي {تضاغطين} متتاليين أو مركزي {تخلخلين} متتاليين.","bank":["تضاغطين","تخلخلين","قاعين"]},{"g":2,"h":"الزمن الدوري","guide":"ص١٧ — فقرة «الزمن الدوري»","s":"الزمن اللازم لتكوين موجة واحدة {كاملة} يسمى الزمن {الدوري}.","bank":["كاملة","الدوري","الموجي"]},{"g":3,"h":"التردد","guide":"ص١٧ — فقرة «التردد»","s":"التردد هو عدد الأطوال الموجية التي {تعبر} نقطة محددة خلال {ثانية} واحدة، ويقاس بالهرتز.","bank":["تعبر","ثانية","دقيقة"]},{"g":4,"h":"العلاقة بين التردد والزمن الدوري","guide":"ص١٧ — فقرة «التردد»","s":"التردد يساوي {مقلوب} الزمن الدوري؛ فإذا زاد التردد {قلّ} الزمن الدوري.","bank":["مقلوب","قلّ","ضعف"]},{"g":5,"h":"السعة والطاقة","guide":"ص١٧ — فقرة «السعة والطاقة»","s":"سعة الموجة المستعرضة هي {نصف} المسافة العمودية بين القمة والقاع، وكلما زادت الطاقة التي تحملها الموجة زادت {سعتها}.","bank":["نصف","سعتها","ترددها"]}],"notes":{"say":"كل محطة وصلها ملف إشارة سرّي! افتحوا الكتاب ص١٧ حسب دليل البحث، وكمّلوا الفراغات من بنك الكلمات. ٥ دقايق!","do":"شغّل المؤقت ٥ د من زر المؤقت. تجوّل بين المحطات. الدعم: أشر بإصبعك على السطر في الكتاب. الإثراء: اطلب من المحطة مثالًا من الحياة.","signal":"الملفات مفتوحة… انطلقوا! (وعند النهاية: ٣-٢-١… أقلامكم تحت!)","probes":["وين لقيتوا الجملة في الكتاب؟","ليش هذي الكلمة وما الثانية من البنك؟","كيف تشرح ملفك لمحطة ثانية بمثال؟"],"pages":"ص١٧"},"n":14},{"id":"envoy","ph":"g2","type":"envoy","t":2,"title":"المبعوث يعرض… ونقلب بطاقة التحقق","st":["envoy","numbered2"],"notes":{"say":"النرد يختار المحطة، ونرد الطالب يختار المبعوث. المبعوث يقرأ جملة ملفه كاملة، وأنا أقلب بطاقة التحقق.","do":"اقلب بطاقة كل ملف بعد عرض مبعوثه. +٢ للعرض الصحيح.","signal":"المبعوث… تفضّل!","probes":["اشرح لنا الجملة بكلامك.","",""],"pages":"ص١٧"},"n":15},{"id":"reveal","ph":"g2","type":"reveal","t":1,"title":"نكشف التنبؤ: الورقة بقيت… والطاقة سافرت","st":["poe","local","sustain"],"explain":"طاقة الحصاة انتقلت من جسيم ماء إلى الجسيم المجاور حتى وصلت الورقة؛ فاهتزت الورقة للأعلى والأسفل وبقيت تقريبًا في مكانها.","life":"على سواحل البحرين: العوّامات والقوارب الراسية ترتفع وتنخفض مع الموج دون أن يحملها إلى الشاطئ.","enrich":"إثراء للنقاش فقط: يدرس العلماء في العالم تحويل طاقة أمواج البحر إلى كهرباء نظيفة.","notes":{"say":"تذكرون تنبؤكم بالورقة؟ الحين نكشف! الطاقة هي اللي سافرت، والورقة بقيت تتمايل مكانها.","do":"اعرض نتيجة تصويت الطلاب المحفوظة بجانب الإجابة الصحيحة. وضّح أن معلومة طاقة الأمواج إثراء غير داخل في التقييم.","signal":"","probes":["من كان تنبؤه صحيح؟ ليش؟","",""],"pages":"ص١٤"},"n":16},{"id":"clinic","ph":"g2","type":"clinic","t":2,"title":"عيادة الإشارات المشوّشة: تحدّي كأس المرصد","st":["spotErr","trophy"],"cases":[{"sick":"الموجة تنقل ماء البحر من وسط الخليج إلى الشاطئ.","cures":["الموجة تنقل الطاقة، وجزيئات الماء تهتز في مكانها.","الموجة تنقل الرمل فقط.","الموجة لا تنقل أي شيء."],"ok":0},{"sick":"السعة هي المسافة كاملة من القاع إلى القمة.","cures":["السعة ضعف المسافة بين القمة والقاع.","السعة نصف المسافة العمودية بين القمة والقاع.","السعة هي المسافة بين قمتين متتاليتين."],"ok":1},{"sick":"يقاس التردد بوحدة المتر.","cures":["يقاس التردد بالثانية.","يقاس التردد بالكيلوغرام.","يقاس التردد بالهرتز."],"ok":2},{"sick":"كلما قلّت سعة الموجة زادت الطاقة التي تحملها.","cures":["كلما زادت السعة زادت الطاقة.","السعة لا علاقة لها بالطاقة.","الطاقة تعتمد على لون الموجة."],"ok":0}],"notes":{"say":"وصلت العيادة إشارات مريضة فيها معلومة غلط! كل محطة تشخّص وتعالج. اللي تعالج أكثر تفوز بكأس المرصد!","do":"لكل حالة: نرد المجموعات، ثم تختار المحطة العلاج. +٢ للعلاج الصحيح. بطاقات القوى متاحة.","signal":"الحالة الأولى دخلت العيادة… شخّصوا!","probes":["وين الغلط بالضبط في الجملة؟","كيف عرفت العلاج الصحيح؟","اكتب الجملة الصحيحة بكلامك."],"pages":"ص١٤–١٧"},"n":17},{"id":"order","ph":"g2","type":"order","t":1.5,"title":"سباق الترتيب: رتّبوا الإشارات","st":["seqRace","sequence"],"rounds":[{"q":"رتّبوا الموجات من الأقل طاقة إلى الأكثر طاقة.","key":"amp","vals":[1,2,3,4],"why":"الطاقة تزداد بزيادة السعة."},{"q":"رتّبوا الموجات من الأطول زمنًا دوريًا إلى الأقصر.","key":"freq","vals":[1,2,3,4],"why":"كلما زاد التردد قلّ الزمن الدوري (مقلوبه)."}],"notes":{"say":"سباق! اسحبوا البطاقات بالترتيب الصحيح. أسرع محطة صحيحة تاخذ +٢.","do":"جولتان. شغّل مؤقت دقيقة لكل جولة إن أردت.","signal":"جاهزين… انطلقوا!","probes":["كيف عرفت إن هذي الموجة طاقتها أكبر؟","وأي موجة ترددها أكبر؟ كيف تعدّها؟",""],"pages":"ص١٧","planB":true},"n":18},{"id":"a2","ph":"g2","type":"assess","t":3,"title":"تقييم الهدف الثاني — تقييم ذاتي من ١٠","st":["self"],"obj":"g2","mode":"self","notes":{"say":"الورقة الثانية: ثلاث دقايق. بعدها كل واحد يصحّح ورقته بنفسه.","do":"مؤقت ٣ د. ذكّرهم: المسطرة على الرسم تبدأ من قمة وتنتهي عند القمة التالية.","signal":"٣-٢-١… الأقلام فوق!","probes":["","",""],"pages":"ص١٧"},"n":19},{"id":"a2k","ph":"g2","type":"key","t":1.5,"title":"إجابات الهدف الثاني — صحّح ورقتك بنفسك","st":["self"],"obj":"g2","notes":{"say":"صحّحوا بالقلم الأخضر، واكتبوا درجتكم من ١٠، وشوفوا سلّم التقدير.","do":"اكشف الإجابات بزر A واحدة واحدة.","signal":"","probes":["","",""],"err":"من أخطأ في السعة: «ممتاز إنك قست! بس تذكّر: من خط الاتزان للقمة، يعني النص»."},"n":20},{"id":"stars","ph":"end","type":"stars","t":4,"title":"تحدّي النجوم","st":["diffFinal"],"notes":{"say":"تحدّي النجوم! الكل يبدأ من النجمة الأولى، واللي يخلّص يروح للي بعدها.","do":"مؤقت ٤ د. الدعم: بنك الكلمات وبداية الجملة. بعد التصحيح يلوّن الطالب نجومه.","signal":"النجمة الأولى… ابدأوا!","probes":["","",""],"pages":"ص١٤–١٧"},"n":21},{"id":"exit","ph":"end","type":"exit","t":1.5,"title":"بطاقة الخروج ٣-٢-١ وتقييم الأصابع","st":["exit321"],"notes":{"say":"بطاقة الخروج: ٣ أشياء تعلّمتها، ٢ تربطهم بحياتك، وسؤال واحد في بالك. وبعدين قيّموا كل هدف بأصابعكم من ١ إلى ٥.","do":"اجمع البطاقات عند الباب.","signal":"","probes":["","",""]},"n":22},{"id":"winner","ph":"end","type":"winner","t":1,"title":"تتويج محطة الرصد المتميزة","st":[],"notes":{"say":"المحطة الفايزة تاخذ لقب «محطة الرصد المتميّزة» وكأس المرصد! صفّقوا لهم!","do":"اضغط «توّج الفائز» من لوحة النقاط.","signal":"","probes":["","",""]},"n":23},{"id":"closing","ph":"end","type":"closing","t":0.5,"title":"انتهى البث","st":[],"notes":{"say":"شكرًا يا محلّلين! كل واحد منكم اليوم صار يعرف يقرأ أي موجة.","do":"","signal":"","probes":["","",""]},"n":24}],"backup":[{"id":"box","type":"box","title":"احتياطي ترفيهي: صناديق المرصد","boxes":[{"q":"موجة ترددها ٥ هرتز. كم موجة تعبر النقطة في الثانية؟","a":"٥ موجات"},{"q":"سمِّ موجة كهرومغناطيسية غير الضوء.","a":"موجات الراديو أو الأشعة السينية"},{"q":"ماذا نسمي أعلى نقطة في الموجة المستعرضة؟","a":"القمة"},{"q":"هل تنتقل الموجة الزلزالية في الفراغ؟","a":"لا؛ ميكانيكية تحتاج وسطًا"},{"q":"المسافة بين القمة والقاع ٦ سم. السعة؟","a":"٣ سم"},{"q":"🎁 مكافأة: +٢ لمحطتكم!","a":"مبروك!"}]},{"id":"whatif","type":"whatif","title":"احتياطي إثرائي: ماذا لو؟","q":"ماذا لو ضاعفنا تردد موجة من ٢ هرتز إلى ٤ هرتز؟ ماذا يحدث للزمن الدوري؟ علّل.","a":"يصبح الزمن الدوري نصف ما كان (من ٠٫٥ ث إلى ٠٫٢٥ ث)؛ لأن التردد مقلوب الزمن الدوري."}],"sheets":{"g1":{"title":"تقييم الهدف الأول","total":10,"mode":"peer","qs":[{"n":1,"type":"tick","marks":5,"q":"صنّف كل موجة بوضع (✓) في العمود المناسب:","cols":["ميكانيكية","كهرومغناطيسية"],"rows":[["الصوت",0],["الضوء",1],["موجات الماء",0],["موجات الراديو",1],["الموجات الزلزالية",0]]},{"n":2,"type":"mcq","marks":1,"q":"في الموجة المستعرضة تهتز جسيمات الوسط:","opts":["عموديًا على اتجاه انتشار الموجة","في اتجاه انتشار الموجة نفسه"],"ok":0},{"n":3,"type":"bank","marks":2,"q":"أكمل من البنك: في الموجة الطولية تسمى أماكن تقارب الجسيمات ………… وأماكن تباعدها …………","bank":["التضاغطات","التخلخلات","القمم"],"a":["التضاغطات","التخلخلات"]},{"n":4,"type":"bank","marks":2,"q":"أكمل من البنك: الموجة تنقل ………… ولا تنقل …………","bank":["الطاقة","المادة","الضوء"],"a":["الطاقة","المادة"]}]},"g2":{"title":"تقييم الهدف الثاني","total":10,"mode":"self","qs":[{"n":1,"type":"label","marks":2,"q":"اكتب على الرسم في المربعين: (الطول الموجي — السعة)","a":["أ: الطول الموجي","ب: السعة"]},{"n":2,"type":"mcq","marks":1,"q":"وحدة قياس التردد هي:","opts":["الهرتز","المتر","الثانية"],"ok":0},{"n":3,"type":"bank","marks":3,"q":"أكمل من البنك (كل كلمة مرة واحدة): (أ) الزمن اللازم لتكوين موجة واحدة كاملة يسمى ………… (ب) التردد يساوي ………… الزمن الدوري. (ج) عدد الأطوال الموجية التي تعبر نقطة في الثانية هو …………","bank":["الزمن الدوري","مقلوب","التردد","ضعف"],"a":["الزمن الدوري","مقلوب","التردد"]},{"n":4,"type":"calc","marks":2,"q":"المسافة العمودية بين القمة والقاع في موجة = ٠٫٨ م. السعة = ………… م","a":["٠٫٤ م"]},{"n":5,"type":"mcq","marks":2,"q":"موجتان: (أ) سعتها كبيرة، (ب) سعتها صغيرة. أيهما تحمل طاقة أكبر؟ وضّح السبب.","opts":["الموجة (أ)","الموجة (ب)"],"ok":0,"why":"لأنه كلما زادت السعة زادت الطاقة."}],"scale":[["١٠","محلّل إشارات خارق"],["٨–٩","محلّل متميّز"],["٦–٧","رائع وتقدّم مستمر"],["أقل من ٦","سأراجعها وأتقنها"]]},"stars":{"lv":[{"s":1,"obj":"g1","q":"اذكر مثالًا واحدًا لموجة تنتقل في الفراغ.","a":"الضوء (أو موجات الراديو، أو الأشعة السينية)."},{"s":2,"obj":"g2","q":"أكمل من البنك: كلما زادت ………… الموجة زادت الطاقة التي تحملها، والمسافة بين قمتين متتاليتين تسمى …………","bank":["سعة","الطول الموجي","تردد"],"a":"سعة | الطول الموجي."},{"s":3,"obj":"إثراء","q":"علّل: لا يستطيع رائدا فضاء خارج المركبة أن يسمع أحدهما الآخر بالصراخ، لكنهما يتواصلان بالراديو.","starter":"لأن الصوت موجة ………… تحتاج إلى ………… غير موجود في الفضاء، أما الراديو فموجة ………… تنتقل في الفراغ.","bank":["ميكانيكية","وسط مادي","كهرومغناطيسية"],"a":"لأن الصوت موجة ميكانيكية تحتاج إلى وسط مادي غير موجود في الفضاء، أما الراديو فموجة كهرومغناطيسية تنتقل في الفراغ."}]},"exit":{"p3":"٣ أشياء تعلّمتها عن الموجات","p2":"٢ موجتان أصادفهما في حياتي اليومية في البحرين","p1":"١ سؤال ما زال في بالي عن الموجات"}},"verify":["الطول الموجي للموجة المستعرضة هو المسافة بين قمتين متتاليتين أو قاعين متتاليين، ويُرمز له بالحرف اليوناني λ.","الطول الموجي للموجة الطولية هو المسافة بين مركزي تضاغطين متتاليين أو مركزي تخلخلين متتاليين.","الزمن اللازم لتكوين موجة واحدة كاملة يسمى الزمن الدوري.","التردد هو عدد الأطوال الموجية التي تعبر نقطة محددة خلال ثانية واحدة، ويقاس بالهرتز.","التردد يساوي مقلوب الزمن الدوري؛ فإذا زاد التردد قلّ الزمن الدوري.","سعة الموجة المستعرضة هي نصف المسافة العمودية بين القمة والقاع، وكلما زادت الطاقة التي تحملها الموجة زادت سعتها."],"strategies":[{"id":"brain","cat":"think","name":"العصف الذهني البصري","obj":"تمهيد","concept":"الموجة","time":"٤٠ ث","steps":["تُعرض الإشارات الخمس تباعًا.","كل مجموعة تقترح كلمة تجمعها.","تُكتب الاقتراحات على السبورة."],"teacher":"يعرض الإشارات ويجمع الأفكار دون حكم. إشارة الانتقال: «٣-٢-١ عيونكم على الشاشة».","student":"يلاحظ ويقترح كلمة جامعة.","tools":"شاشة المرصد في العرض","task":"ما الذي يجمع الإشارات الخمس؟","out":"كلمة «موجات» أو ما يقاربها.","check":"تنوّع الاقتراحات ووصول الصف للعنوان.","diff":"دعم: تلميح تحت كل إشارة | إثراء: لماذا الضوء والصوت من العائلة نفسها؟","slides":[1]},{"id":"discover","cat":"inq","name":"التعلم بالاكتشاف","obj":"تمهيد","concept":"الموجة","time":"٤٠ ث","steps":["ملاحظة الإشارات.","استنتاج الصفة المشتركة.","كشف العنوان بالنقر."],"teacher":"يوجّه بالأسئلة دون أن يكشف العنوان.","student":"يستنتج العنوان بنفسه.","tools":"شاشة المرصد","task":"استنتج عنوان الدرس.","out":"عنوان «الموجات».","check":"كشف العنوان بعد استنتاج الطلاب.","diff":"دعم: تلميحات الإشارات | إثراء: اقتراح إشارة سادسة.","slides":[1]},{"id":"stemMath","cat":"stem","name":"ربط STEM بالرياضيات (عدّ القمم)","obj":"تمهيد","concept":"التردد (تمهيدًا)","time":"٣٠ ث","steps":["تشغيل عدّاد القمم.","عدّ القمم التي تعبر الخط في ثانية.","تسجيل الناتج."],"teacher":"يشغّل العداد ويسأل عن الناتج.","student":"يعدّ ويحسب.","tools":"عدّاد القمم في العرض","task":"كم قمة تعبر في الثانية؟","out":"٤ قمم في الثانية.","check":"تطابق إجابات المجموعات.","diff":"دعم: إبطاء الحركة | إثراء: ماذا لو ٨ قمم؟","slides":[1]},{"id":"preCheck","cat":"afl","name":"التقويم القبلي الخاطف","obj":"تمهيد","concept":"الاهتزاز مصدر الموجات","time":"٣٠ ث","steps":["عرض السؤال.","الإجابة بالأصابع ١–٣.","قراءة النسبة بنظرة."],"teacher":"يقرأ الأصابع ويقرر الانتقال. إشارة: «ارفعوا الأصابع الحين».","student":"يرفع إصبعًا برقم الإجابة.","tools":"الشاشة والأصابع","task":"ماذا يفعل وتر العود حين يصدر صوتًا؟","out":"يهتز بسرعة.","check":"٧٠٪ فأكثر إجابات صحيحة.","diff":"دعم: تذكير بتجربة نقر المسطرة | إثراء: أمثلة أخرى لأجسام تهتز.","slides":[4]},{"id":"poe","cat":"inq","name":"تنبّأ–لاحظ–فسّر (POE)","obj":"الهدف الأول","concept":"الموجة تنقل الطاقة لا المادة","time":"٢ د + ١ د","steps":["تنبؤ فردي.","ملاحظة في حوض الجسيمات.","تفسير وكشف التنبؤ لاحقًا."],"teacher":"يسجل التنبؤات ولا يكشفها حتى الهدف الثاني.","student":"يتنبأ ثم يلاحظ ويفسّر.","tools":"شريحة اللغز وحوض الجسيمات","task":"أين ستكون الورقة بعد عشر موجات؟","out":"تهتز وتبقى تقريبًا في مكانها.","check":"مقارنة التنبؤ بالنتيجة.","diff":"دعم: صورة تتابع حركة الورقة | إثراء: لماذا تصل الطاقة دون المادة؟","slides":[5,16]},{"id":"tps","cat":"think","name":"فكّر–زاوج–شارك","obj":"الهدف الأول","concept":"الموجة تنقل الطاقة","time":"١ د","steps":["تفكير فردي ٢٠ ث.","نقاش ثنائي ٢٠ ث.","مشاركة وتصويت."],"teacher":"يدير الزمن ويستمع لأزواج مختارة.","student":"يفكّر ويناقش ويشارك.","tools":"شريحة التنبؤ","task":"ناقش زميلك في تنبؤك وسببه.","out":"تنبؤ مع سبب.","check":"جودة التبرير في المشاركة.","diff":"دعم: بداية جملة «أتوقع… لأن…» | إثراء: اقتراح تجربة لاختبار التنبؤ.","slides":[5]},{"id":"sim","cat":"inq","name":"المحاكاة التفاعلية (حوض الجسيمات)","obj":"الهدف الأول","concept":"اهتزاز الجسيمات ونوعا الموجة والوسط","time":"٢٫٥ د","steps":["إطلاق الموجة.","تتبع الجسيم الأحمر.","التبديل إلى طولية.","تفريغ الهواء."],"teacher":"يختار طالبًا للتحكم ويطرح الأسئلة. إشارة: «عيونكم على الجسيم الأحمر».","student":"يتحكم ويلاحظ ويجيب.","tools":"المحاكاة في العرض","task":"هل غادر الجسيم الأحمر مكانه؟","out":"يهتز في مكانه، والطاقة تنتقل.","check":"إجابات المهام الثلاث.","diff":"دعم: إبطاء الحركة | إثراء: تفسير توقف الموجة الميكانيكية في الفراغ.","slides":[6]},{"id":"probing","cat":"think","name":"الأسئلة السابرة","obj":"الهدف الأول","concept":"الموجة ونقل الطاقة","time":"مدمجة","steps":["سؤال تثبيت.","سؤال «كيف عرفت؟».","سؤال «ماذا لو…؟»."],"teacher":"يطرح السلّم الثلاثي ويتيح وقت انتظار.","student":"يجيب ويبرر.","tools":"ملاحظات المعلم","task":"إذا الجسيم ما سافر، شنو اللي سافر؟","out":"الطاقة.","check":"تبرير صحيح بالدليل.","diff":"دعم: إعادة صياغة السؤال | إثراء: سؤال «ماذا لو».","slides":[6]},{"id":"littleT","cat":"coop","name":"المعلم الصغير","obj":"الهدف الأول","concept":"الميكانيكية والكهرومغناطيسية","time":"١٫٥ د","steps":["اختيار المعلم الصغير بالنرد.","يقلب البطاقتين ويشرح.","يطرح سؤاله على زملائه."],"teacher":"يساند بالكلمة الأولى فقط ويمنح النقاط.","student":"المعلم الصغير يشرح، والبقية يجيبون.","tools":"البطاقات القلابة","task":"لماذا يصلنا ضوء الشمس ولا يصلنا صوتها؟","out":"الضوء كهرومغناطيسي يعبر الفراغ والصوت ميكانيكي.","check":"صحة شرح المعلم الصغير وإجابة الصف.","diff":"دعم: خطوات مكتوبة على الشاشة | إثراء: يطرح المتميز سؤالًا إضافيًا.","slides":[7]},{"id":"flip","cat":"org","name":"البطاقات القلّابة","obj":"الهدف الأول","concept":"التصنيف حسب الوسط","time":"ضمنية","steps":["بطاقة مغطاة لكل نوع.","قلب البطاقة بالنقر.","مقارنة المضمون."],"teacher":"يرتب ظهور البطاقات.","student":"يقرأ ويقارن.","tools":"البطاقات في العرض","task":"قارن بين النوعين من حيث الوسط.","out":"جدول ذهني للنوعين.","check":"قدرة الطالب على ذكر مثالين.","diff":"دعم: أمثلة على البطاقة | إثراء: مثال غير مذكور.","slides":[7]},{"id":"dragSort","cat":"game","name":"سباق التصنيف بالسحب (بوابة العزل)","obj":"الهدف الأول","concept":"الميكانيكية والكهرومغناطيسية","time":"١٫٥ د","steps":["نرد المجموعات والطالب.","سحب بطاقة إلى الغرفة.","تغذية راجعة فورية."],"teacher":"يدير النرد والنقاط. إشارة: «البوابة جاهزة… انطلقوا».","student":"يسحب ويبرّر.","tools":"لعبة السحب والإفلات","task":"أين تمر الإشارة؟","out":"٧ تصنيفات صحيحة.","check":"عدد البطاقات الصحيحة.","diff":"دعم: التلميح بعد خطأ | إثراء: تعليل كل تصنيف.","slides":[8]},{"id":"classify","cat":"org","name":"المقارنة والتصنيف","obj":"الهدف الأول","concept":"أنواع الموجات","time":"ضمنية","steps":["تحديد معيار التصنيف (الوسط).","وضع الأمثلة في فئتين.","المراجعة."],"teacher":"يوضح المعيار.","student":"يصنّف.","tools":"غرفتا البوابة","task":"صنّف الأمثلة حسب الوسط.","out":"فئتان صحيحتان.","check":"دقة التصنيف.","diff":"دعم: معيار مكتوب | إثراء: إضافة مثال جديد.","slides":[8]},{"id":"twd","cat":"think","name":"فكّر–اكتب–ناقش","obj":"الهدف الأول","concept":"المستعرضة والطولية","time":"١ د","steps":["كتابة جملة فردية.","مقارنة مع الزميل.","مشاركة جملة."],"teacher":"يحدد الزمن ويختار جملًا للمشاركة.","student":"يكتب ثم يناقش.","tools":"ورقة صغيرة أو دفتر","task":"اكتب الفرق بين النوعين في جملة.","out":"جملة تذكر اتجاه الاهتزاز.","check":"وضوح الجملة وصحتها.","diff":"دعم: بداية جملة | إثراء: ذكر الأجزاء (قمة/تضاغط).","slides":[9]},{"id":"compareChart","cat":"org","name":"المخطط البصري المقارن","obj":"الهدف الأول","concept":"أجزاء الموجتين","time":"١ د","steps":["عرض الرسمين المتحركين.","كشف أسماء الأجزاء بالنقر.","المقارنة."],"teacher":"يكشف الأجزاء تباعًا.","student":"يسمّي الأجزاء.","tools":"الرسم المتحرك","task":"أين القمة؟ أين التضاغط؟","out":"تسمية الأجزاء الأربعة.","check":"إجابات شفهية صحيحة.","diff":"دعم: ألوان مختلفة للأجزاء | إثراء: رسم موجة بنفسه.","slides":[9]},{"id":"whoAmI","cat":"game","name":"من أنا؟ بأدلة متدرجة","obj":"الهدف الأول","concept":"مصطلحات الهدف الأول","time":"١٫٥ د","steps":["كشف الدليل الأول (٣ نقاط).","الثاني (٢).","الثالث (١)."],"teacher":"يكشف الأدلة ويمنح النقاط.","student":"يستنتج المصطلح.","tools":"اللعبة في العرض","task":"من أنا؟","out":"المستعرضة | التضاغط | الكهرومغناطيسية.","check":"عدد الإجابات مع الدليل الأول والثاني.","diff":"دعم: الدليل الثالث سهل | إثراء: الإجابة من الدليل الأول.","slides":[10]},{"id":"numbered","cat":"coop","name":"الرؤوس المرقّمة بنرد المجموعات","obj":"الهدف الأول","concept":"مصطلحات الهدف الأول","time":"ضمنية","steps":["نرد المجموعة.","نرد الطالب.","إجابة الطالب المختار."],"teacher":"يضمن عدم تكرار المجموعة.","student":"يستعد الجميع للإجابة.","tools":"النرد ثلاثي الأبعاد","task":"أجب عن السؤال المعروض.","out":"مشاركة عادلة لكل المجموعات.","check":"تغطية المجموعات الست.","diff":"دعم: تشاور ٥ ثوانٍ | إثراء: تبرير الإجابة.","slides":[10]},{"id":"peer","cat":"afl","name":"تقييم الأقران","obj":"الهدف الأول","concept":"الهدف الأول","time":"٣ د","steps":["حل الورقة دقيقتين.","تبادل الأوراق.","تصحيح وتوقيع."],"teacher":"يعرض الإجابات ويحسم الخلاف. إشارة: «بدّلوا الأوراق الحين».","student":"يحل ثم يصحح لزميله.","tools":"ورقة نصف صفحة وقلم أخضر","task":"ورقة تقييم الهدف الأول.","out":"درجة من ١٠ لكل طالب.","check":"توزيع الدرجات.","diff":"دعم: بنك الكلمات | إثراء: تعليل التصنيف.","slides":[11,12]},{"id":"guided","cat":"inq","name":"الاستقصاء الموجّه بالقياس (شاشة القياس)","obj":"الهدف الثاني","concept":"الطول الموجي والسعة والتردد والزمن الدوري","time":"٣ د","steps":["قياس الطول الموجي.","قياس السعة.","تغيير السعة والتردد وملاحظة الأثر."],"teacher":"يوجّه الطالب المتحكم ويطرح الأسئلة. إشارة: «المسطرة جاهزة… قيسوا».","student":"يقيس ويستنتج العلاقات.","tools":"شاشة القياس في العرض","task":"كم الطول الموجي؟ ولماذا السعة نصف المسافة؟","out":"قياسات صحيحة واستنتاج العلاقتين.","check":"نجاح القياس على الشاشة.","diff":"دعم: إظهار خط الاتزان | إثراء: حساب الزمن الدوري من التردد.","slides":[13]},{"id":"tps2","cat":"think","name":"فكّر–زاوج–شارك (العلاقات)","obj":"الهدف الثاني","concept":"التردد والزمن الدوري","time":"٣٠ ث","steps":["سؤال: ماذا يحدث للزمن الدوري إذا زاد التردد؟","نقاش ثنائي.","مشاركة."],"teacher":"يستمع ويصحح المسار.","student":"يتنبأ ويبرر.","tools":"شاشة القياس","task":"ماذا يحدث للزمن الدوري إذا زاد التردد؟","out":"يقل.","check":"صحة التبرير.","diff":"دعم: مثال عددي | إثراء: حساب مقلوب.","slides":[13]},{"id":"caseQuake","cat":"stem","name":"دراسة حالة: الزلازل والسعة","obj":"الهدف الثاني","concept":"السعة والطاقة","time":"٣٠ ث","steps":["ربط السعة بالطاقة.","مثال الزلازل من الكتاب.","سؤال تطبيقي."],"teacher":"يربط بالواقع ويستمع.","student":"يفسّر الحالة.","tools":"شاشة القياس","task":"لماذا يزداد دمار الزلزال الأقوى؟","out":"لأن سعته وطاقته أكبر.","check":"تفسير صحيح.","diff":"دعم: صورة الكتاب | إثراء: مثال آخر.","slides":[13]},{"id":"jigsaw","cat":"coop","name":"فرق الخبراء (Jigsaw)","obj":"الهدف الثاني","concept":"خصائص الموجة","time":"٥ د","steps":["كل محطة تأخذ ملفًا مختلفًا.","البحث في ص١٧ بدليل البحث.","إكمال الفراغات من البنك."],"teacher":"يتجول ويدعم. إشارة البداية والنهاية مكتوبة في الملاحظات.","student":"يبحث ويكمل ويتفق مع مجموعته.","tools":"ورقة ملف الإشارة والكتاب","task":"أكمل جملة ملفك من البنك.","out":"جملة صحيحة لكل محطة.","check":"بطاقة التحقق في شريحة المبعوث.","diff":"دعم: الإشارة إلى السطر | إثراء: مثال حياتي للخاصية.","slides":[14]},{"id":"openBook","cat":"inq","name":"الاستقصاء بالكتاب المفتوح","obj":"الهدف الثاني","concept":"خصائص الموجة","time":"ضمنية","steps":["قراءة دليل البحث.","تحديد الفقرة.","استخراج الكلمة."],"teacher":"يدرّب على البحث المنظم.","student":"يبحث ويستخرج.","tools":"الكتاب ص١٧","task":"جد الجملة في الكتاب.","out":"كلمات صحيحة.","check":"تطابق الإجابة مع الكتاب.","diff":"دعم: رقم السطر | إثراء: صياغة الجملة بأسلوبه.","slides":[14]},{"id":"envoy","cat":"coop","name":"المبعوث","obj":"الهدف الثاني","concept":"خصائص الموجة","time":"٢ د","steps":["نرد المحطة.","نرد المبعوث.","العرض ثم قلب بطاقة التحقق."],"teacher":"يقلب البطاقات ويثبت المعلومة.","student":"المبعوث يعرض والبقية يتحققون.","tools":"بطاقات التحقق","task":"اعرض جملة ملفك.","out":"عرض صحيح لكل ملف.","check":"تطابق العرض مع البطاقة.","diff":"دعم: قراءة من الورقة | إثراء: الشرح بلا ورقة.","slides":[15]},{"id":"numbered2","cat":"coop","name":"الرؤوس المرقّمة (المبعوث بالنرد)","obj":"الهدف الثاني","concept":"خصائص الموجة","time":"ضمنية","steps":["نرد بلا تكرار للمحطات.","نرد للطالب.","مشاركة الجميع."],"teacher":"يضمن العدالة.","student":"الكل مستعد.","tools":"النرد","task":"من سيعرض؟","out":"مشاركة كل المحطات.","check":"سجل النرد.","diff":"دعم: تشاور قبل العرض | إثراء: سؤال إضافي.","slides":[15]},{"id":"local","cat":"stem","name":"الربط بالواقع المحلي","obj":"الهدف الثاني","concept":"الطاقة تنتقل لا المادة","time":"٣٠ ث","steps":["عرض مثال سواحل البحرين.","سؤال ربط.","نقاش قصير."],"teacher":"يربط بحياة الطلاب.","student":"يربط بمشاهداته.","tools":"شريحة الكشف","task":"أين رأيت شيئًا يتمايل مع الموج في مكانه؟","out":"أمثلة من البيئة المحلية.","check":"أمثلة صحيحة.","diff":"دعم: صورة | إثراء: مثال من رياضة بحرية.","slides":[16]},{"id":"sustain","cat":"stem","name":"الاستدامة (إثراء)","obj":"الهدف الثاني","concept":"طاقة الأمواج","time":"٢٠ ث","steps":["ذكر فكرة طاقة الأمواج.","سؤال: لماذا نظيفة؟","تأكيد أنها إثراء."],"teacher":"يقدّمها إثراءً غير مقيَّم.","student":"يفكر في الطاقة النظيفة.","tools":"شريحة الكشف","task":"لماذا تُعد طاقة الأمواج نظيفة؟","out":"لا تحرق وقودًا.","check":"نقاش شفهي.","diff":"إثراء للمتميزين.","slides":[16]},{"id":"spotErr","cat":"think","name":"اكتشف الخطأ العلمي (عيادة الإشارات)","obj":"الهدف الثاني","concept":"مفاهيم خاطئة شائعة","time":"٢ د","steps":["عرض الحالة المريضة.","تشخيص الخطأ.","اختيار العلاج."],"teacher":"يدير النرد والنقاط.","student":"يشخّص ويعالج.","tools":"لعبة العيادة","task":"أين الخطأ؟ وما العلاج؟","out":"٤ علاجات صحيحة.","check":"عدد الحالات المعالجة.","diff":"دعم: تلميح بعد خطأ | إثراء: كتابة الجملة الصحيحة.","slides":[17]},{"id":"trophy","cat":"game","name":"تحدّي كأس المرصد (قصصي بجائزة)","obj":"الهدف الثاني","concept":"مفاهيم الهدف الثاني","time":"ضمنية","steps":["منافسة على الحالات.","بطاقات القوى.","كأس ولقب."],"teacher":"يعلن الفائز ويحتفل.","student":"ينافس بروح الفريق.","tools":"العيادة ولوحة النقاط","task":"عالج أكبر عدد من الحالات.","out":"محطة فائزة.","check":"لوحة النقاط.","diff":"بطاقات القوى تمنح فرصة للمحطات المتأخرة.","slides":[17]},{"id":"seqRace","cat":"game","name":"سباق الترتيب بالسحب","obj":"الهدف الثاني","concept":"السعة والطاقة، التردد والزمن الدوري","time":"١٫٥ د","steps":["جولة الطاقة.","جولة الزمن الدوري.","تحقق فوري."],"teacher":"يدير الجولتين.","student":"يرتب ويبرر.","tools":"اللعبة في العرض","task":"رتّب الموجات.","out":"ترتيبان صحيحان.","check":"الترتيب على الشاشة.","diff":"دعم: عدّ القمم بالإصبع | إثراء: تفسير الترتيب.","slides":[18]},{"id":"sequence","cat":"org","name":"مخطط التسلسل","obj":"الهدف الثاني","concept":"العلاقات بين الخصائص","time":"ضمنية","steps":["ترتيب تصاعدي.","ترتيب تنازلي.","استنتاج العلاقة."],"teacher":"يستخلص العلاقة.","student":"يستنتج.","tools":"بطاقات الترتيب","task":"ما العلاقة التي استنتجتها؟","out":"سعة↑ طاقة↑ | تردد↑ زمن دوري↓.","check":"صياغة العلاقة.","diff":"دعم: أسهم بصرية | إثراء: صياغة لفظية دقيقة.","slides":[18]},{"id":"self","cat":"afl","name":"التقييم الذاتي من ١٠","obj":"الهدف الثاني","concept":"الهدف الثاني","time":"٤٫٥ د","steps":["حل الورقة ٣ د.","عرض الإجابات.","تصحيح ذاتي وسلم تقدير."],"teacher":"يعرض الإجابات تدريجيًا.","student":"يصحح ورقته بالأخضر.","tools":"ورقة الهدف الثاني","task":"ورقة تقييم الهدف الثاني.","out":"درجة ذاتية وسلم.","check":"توزيع الدرجات.","diff":"دعم: بنك الكلمات | إثراء: سؤال التعليل.","slides":[19,20]},{"id":"diffFinal","cat":"afl","name":"الختامي التمايزي (تحدّي النجوم)","obj":"الختام","concept":"الهدفان","time":"٤ د","steps":["النجمة الأولى للجميع.","الثانية ببنك كلمات.","الثالثة تعليل ببداية جملة."],"teacher":"يتجول ويدعم.","student":"يتقدم حسب قدرته.","tools":"ورقة تحدّي النجوم","task":"أجب عن المستويات الثلاثة.","out":"نجوم ملونة.","check":"عدد النجوم.","diff":"التمايز بنية الورقة نفسها.","slides":[21]},{"id":"exit321","cat":"afl","name":"بطاقة الخروج ٣-٢-١ والتقييم بالأصابع","obj":"الختام","concept":"الهدفان","time":"١٫٥ د","steps":["كتابة ٣-٢-١.","تقييم الأصابع لكل هدف.","الجمع عند الباب."],"teacher":"يقرأ الأصابع ويجمع البطاقات.","student":"يكتب ويقيم ذاته.","tools":"بطاقة الخروج","task":"٣-٢-١ عن الموجات.","out":"بطاقات مكتملة.","check":"متوسط الأصابع لكل هدف.","diff":"دعم: كتابة كلمات مفتاحية | إثراء: سؤال عميق.","slides":[22]}]};</script>
+<script>/* ===== محرك عرض «مرصد الإشارات» — خاص بهذه الحزمة فقط، يعمل دون إنترنت ===== */
+(function () {
+  'use strict';
+  const D = window.LESSON, P = D.palette, W = window, doc = document;
+  const A = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/(\d)\.(\d)/g, '$1٫$2');
+  const AN = n => A(String(n).replace('.', '٫'));
+  const h = (t, a, ...k) => { const e = doc.createElement(t); if (a) for (const x in a) { const v = a[x]; if (v == null || v === false) continue; if (x === 'class') e.className = v; else if (x === 'html') e.innerHTML = v; else if (x === 'style') e.style.cssText = v; else if (x.startsWith('on')) e.addEventListener(x.slice(2), v); else e.setAttribute(x, v); } k.flat(9).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : doc.createTextNode(c)); }); return e; };
+  const svgEl = (t, a) => { const e = doc.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const $ = s => doc.querySelector(s);
+  const KEY = 'vip-waves-L01';
+  const ST = Object.assign({ i: 0, sc: [0, 0, 0, 0, 0, 0], pw: D.groups.map(() => ({ book: 0, x2: 0 })), dice: [], poe: [0, 0, 0], theme: 'dark', mute: false, x2armed: -1 }, load());
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } }
+  const SL = D.slides.concat(D.backup.map(b => Object.assign({ ph: 'end', t: 0, st: [], backup: true, notes: { say: 'شريحة احتياطية بزمن صفر: تُستخدم فقط إن بقي وقت.', do: '', signal: '', probes: ['', '', ''] } }, b)));
+  const PHC = P.phases, phName = id => (D.phases.find(p => p.id === id) || { n: 'احتياطي' }).n;
+  /* ===== الصوت (Web Audio بلا ملفات) ===== */
+  let AC = null;
+  const tone = (f, d = .15, type = 'sine', v = .12, delay = 0) => { if (ST.mute) return; try { AC = AC || new (W.AudioContext || W.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + delay; o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } };
+  const sfx = { click: () => tone(660, .06, 'triangle', .06), ok: () => { tone(660, .12); tone(990, .2, 'sine', .12, .1); }, bad: () => { tone(220, .22, 'sawtooth', .07); }, tick: () => tone(1200, .03, 'square', .03), alarm: () => { [0, .25, .5].forEach(d => tone(880, .18, 'square', .08, d)); }, win: () => { [523, 659, 784, 1046].forEach((f, k) => tone(f, .3, 'triangle', .1, k * .12)); }, reveal: () => tone(440, .25, 'sine', .08) };
+  /* ===== الأيقونات ===== */
+  const IC = {
+    prev: '<path d="M9 6l6 6-6 6"/>', next: '<path d="M15 6l-6 6 6 6"/>', map: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="16" r="1.3"/><circle cx="12" cy="12" r="1.3"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    score: '<path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 01-12 0z"/><path d="M6 5H3v2a3 3 0 003 3M18 5h3v2a3 3 0 01-3 3"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>', notes: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>', screen2: '<rect x="2" y="4" width="13" height="10" rx="1.5"/><rect x="9" y="10" width="13" height="10" rx="1.5"/>',
+    ans: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', black: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 19L21 5"/>', snd: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/>', mute: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.5"/>', reset: '<path d="M4 4v6h6"/><path d="M20 12a8 8 0 10-3 6.2"/>',
+    sea: '<path d="M2 14c3-3 5-3 8 0s5 3 8 0 4-2 4-2"/><path d="M2 19c3-3 5-3 8 0s5 3 8 0 4-2 4-2"/><path d="M2 9c3-3 5-3 8 0s5 3 8 0"/>', oud: '<ellipse cx="9" cy="15" rx="6" ry="6"/><path d="M13 11l8-8M18 3l3 3M7 13l4 4"/>', tower: '<path d="M12 9l-5 13M12 9l5 13M8 18h8M9.5 14h5"/><circle cx="12" cy="7" r="2"/><path d="M7 3a7 7 0 000 8M17 3a7 7 0 010 8"/>', quake: '<path d="M2 12h4l2-6 3 12 3-14 3 10 2-2h3"/>', sun2: '<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M3.5 3.5l2 2M18.5 18.5l2 2M1 12h3M20 12h3M3.5 20.5l2-2M18.5 5.5l2-2"/>'
+  };
+  const ico = (k, s) => h('i', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : '') + '>' + IC[k] + '</svg>', style: 'display:grid;place-items:center;font-style:normal' });
+  /* ===== البنية ===== */
+  const stage = $('#stage'), slideEl = h('section', { id: 'slide' });
+  const bar = h('nav', { id: 'bar', 'aria-label': 'أدوات المعلم' });
+  stage.append(slideEl, bar, h('canvas', { id: 'pen' }), h('div', { id: 'penBar', hidden: true }), h('div', { id: 'black', hidden: true }, 'المرصد في وضع الانتظار…'), h('canvas', { id: 'fx' }), h('div', { id: 'toast', hidden: true }), h('div', { id: 'modal', hidden: true }));
+  const fit = () => { const s = Math.min(W.innerWidth / 1920, W.innerHeight / 1080); stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; stage.dataset.s = s; };
+  W.addEventListener('resize', fit); fit();
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') e.target.hidden = true; });
+  const toast = (t, ms = 2200) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, ms); };
+  /* ===== المؤثرات (احتفال) ===== */
+  const fx = $('#fx'), fctx = fx.getContext('2d'); fx.width = 1920; fx.height = 1080; let parts = [], fxOn = false;
+  const confetti = (n = 160) => { const cols = [P.phosphor, P.amber, P.cyan, '#ff7ad9', '#fff']; for (let k = 0; k < n; k++) parts.push({ x: 960 + (Math.random() - .5) * 600, y: 420, vx: (Math.random() - .5) * 900, vy: -Math.random() * 900 - 200, r: Math.random() * 6, c: cols[k % cols.length], l: 2.4 }); if (!fxOn) { fxOn = true; let t0 = performance.now(); const loop = t => { const dt = Math.min(.05, (t - t0) / 1000); t0 = t; fctx.clearRect(0, 0, 1920, 1080); parts = parts.filter(p => (p.l -= dt) > 0); parts.forEach(p => { p.vy += 1200 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 8; fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.fillStyle = p.c; fctx.globalAlpha = Math.min(1, p.l); fctx.fillRect(-7, -4, 14, 8); fctx.restore(); }); if (parts.length) requestAnimationFrame(loop); else { fxOn = false; fctx.clearRect(0, 0, 1920, 1080); } }; requestAnimationFrame(loop); } };
+  /* ===== النقاط ===== */
+  const award = (g, n) => { if (g == null || g < 0) return; if (ST.x2armed === g && n > 0) { n *= 2; ST.x2armed = -1; toast('مضاعفة ×٢ لـ' + D.groups[g].n + '!'); } ST.sc[g] += n; save(); paintScores(); n > 0 ? sfx.ok() : sfx.bad(); };
+  let curGroup = -1;
+  /* ===== شريط الأدوات ===== */
+  const tb = (k, label, fn, key) => h('button', { class: 'tb', title: label + (key ? ' (' + key + ')' : ''), 'aria-label': label, onclick: fn }, ico(k), key ? h('small', null, key) : null);
+  const dots = h('div', { id: 'dots' }), count = h('div', { id: 'count' });
+  const sndBtn = tb(ST.mute ? 'mute' : 'snd', 'الصوت', () => { ST.mute = !ST.mute; save(); sndBtn.replaceChildren(ico(ST.mute ? 'mute' : 'snd')); toast(ST.mute ? 'الأصوات مكتومة' : 'الأصوات مفعّلة'); });
+  bar.append(h('button', { class: 'tb nav', title: 'السابق', 'aria-label': 'السابق', onclick: () => go(ST.i - 1) }, ico('prev')), h('button', { class: 'tb nav', title: 'التالي', 'aria-label': 'التالي', onclick: () => go(ST.i + 1) }, ico('next')),
+    dots, count,
+    tb('map', 'خريطة الدرس', () => panel('map'), 'M'), tb('timer', 'المؤقت', () => panel('timer'), 'T'), tb('dice', 'نرد المجموعات', () => dice(), 'D'), tb('user', 'نرد الطالب', () => sdice()),
+    tb('score', 'لوحة النقاط', () => panel('score'), 'S'), tb('pen', 'القلم والليزر', () => pen(), 'P'), tb('notes', 'ملاحظات المعلم', () => panel('notes'), 'N'), tb('screen2', 'عرض المقدّم', () => presenter()),
+    tb('ans', 'اكشف الإجابات', () => revealAns(), 'A'), tb('black', 'تعتيم الشاشة', () => { $('#black').hidden = !$('#black').hidden; }, 'B'), sndBtn,
+    tb('sun', 'الوضع الداكن/عالي السطوع', () => theme(), 'L'), tb('full', 'ملء الشاشة', () => full(), 'F'), tb('help', 'الاختصارات', () => panel('help'), '?'), tb('reset', 'بدء شعبة جديدة', () => resetAll()));
+  const theme = () => { ST.theme = ST.theme === 'dark' ? 'bright' : 'dark'; save(); applyTheme(); };
+  const applyTheme = () => { stage.classList.toggle('bright', ST.theme === 'bright'); doc.body.classList.toggle('bright-body', ST.theme === 'bright'); };
+  const full = () => { try { doc.fullscreenElement ? doc.exitFullscreen() : doc.documentElement.requestFullscreen(); } catch (e) { } };
+  /* ===== التنقل ===== */
+  let cleanup = [];
+  function go(n, opts) {
+    n = Math.max(0, Math.min(SL.length - 1, n)); cleanup.forEach(f => { try { f(); } catch (e) { } }); cleanup = []; ST.i = n; save(); render(); sfx.click(); syncPresenter();
+  }
+  const onClean = f => cleanup.push(f);
+  function paintDots() { dots.replaceChildren(...SL.map((s, k) => h('b', { style: '--c:' + (s.backup ? '#64748b' : PHC[s.ph]), class: k === ST.i ? 'on' : k < ST.i ? 'done' : '', title: A(k + 1) + ' — ' + s.title, onclick: () => go(k) }))); count.textContent = SL[ST.i].backup ? 'احتياطي' : A(ST.i + 1) + ' / ' + A(D.slides.length); }
+  /* ===== الشريحة ===== */
+  function render() {
+    const s = SL[ST.i]; paintDots(); slideEl.className = ''; slideEl.classList.remove('reveal-ans');
+    const head = h('header', { class: 'sh' }, s.type === 'cover' || s.type === 'signal' && false ? null : null,
+      h('span', { class: 'chip ph', style: 'background:' + (s.backup ? '#94a3b8' : PHC[s.ph]) }, s.backup ? 'احتياطي (زمن صفر)' : phName(s.ph)),
+      h('h1', null, s.type === 'cover' ? '' : s.title), badgesOf(s), s.backup ? null : h('span', { class: 'chip tm', title: 'زمن الشريحة' }, '⏱ ' + AN(s.t) + ' د'));
+    const body = h('div', { class: 'body anim-in' });
+    slideEl.replaceChildren(head, body);
+    (R[s.type] || R.empty)(body, s);
+    if ($('#notesP') && !$('#notesP').hidden) panel('notes', true);
+  }
+  function badgesOf(s) { if (!s.st || !s.st.length || ['cover', 'closing', 'winner'].includes(s.type)) return null; return h('div', { class: 'badges' }, s.st.map(id => { const st = D.strategies.find(x => x.id === id); const c = P.cats[st.cat]; return h('span', { class: 'badge', style: '--c:' + c[0], title: c[1] }, h('i'), st.name); })); }
+  const R = {};
+  R.empty = (b, s) => b.append(h('p', { class: 'big' }, s.title));
+  /* ---------- الراسم (أوسيلوسكوب) مشترك ---------- */
+  function scope(cv, draw) {
+    const ctx = cv.getContext('2d'); let raf = 0, t0 = performance.now(), alive = true;
+    const size = () => { const r = cv.getBoundingClientRect(), s = +stage.dataset.s || 1; cv.width = Math.max(10, r.width / s); cv.height = Math.max(10, r.height / s); };
+    requestAnimationFrame(size);
+    const loop = t => { if (!alive) return; const sec = (t - t0) / 1000; try { draw(ctx, cv.width, cv.height, sec); } catch (e) { console.error(e); } raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop); onClean(() => { alive = false; cancelAnimationFrame(raf); });
+    return { size };
+  }
+  const grat = (c, w, hh) => { c.fillStyle = ST.theme === 'bright' ? '#0d1410' : '#060a0d'; c.fillRect(0, 0, w, hh); c.strokeStyle = 'rgba(57,255,159,.10)'; c.lineWidth = 1; for (let x = 0; x < w; x += w / 10) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, hh); c.stroke(); } for (let y = 0; y < hh; y += hh / 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } c.strokeStyle = 'rgba(57,255,159,.22)'; c.beginPath(); c.moveTo(0, hh / 2); c.lineTo(w, hh / 2); c.stroke(); };
+  const trace = (c, w, hh, f, col = P.phosphor, lw = 4) => { c.save(); c.strokeStyle = col; c.lineWidth = lw; c.shadowColor = col; c.shadowBlur = 14; c.beginPath(); for (let x = 0; x <= w; x += 3) { const y = hh / 2 - f(x / w); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore(); };
+  /* ---------- ١) إشارة غامضة ---------- */
+  R.signal = (b, s) => {
+    let k = -1; const cv = h('canvas', { class: 'scope-cv' });
+    const sigF = [(u, t) => Math.sin(u * 12 - t * 2) * 70 + Math.sin(u * 31 - t * 3) * 10, (u, t) => Math.sin(u * 60 - t * 30) * 80 * Math.exp(-((t % 3) * .6)), (u, t) => Math.sin(u * 80 - t * 10) * 40 * (1 + .6 * Math.sin(u * 6 - t)), (u, t) => { const z = (u * 40 - t * 6) % 40; return (z > 18 && z < 26 ? Math.sin(z * 4) * 120 * Math.exp(-Math.abs(z - 22) / 3) : Math.sin(z * 9) * 6); }, (u, t) => Math.sin(u * 140 - t * 22) * 50];
+    let stemOn = false, cnt = 0, lastQ = 0;
+    scope(cv, (c, w, hh, t) => { grat(c, w, hh); if (stemOn) { const f = u => Math.sin(u * Math.PI * 2 * 3 - t * Math.PI * 2 * 4) * 110; trace(c, w, hh, f, P.cyan); c.strokeStyle = P.signal; c.lineWidth = 4; c.beginPath(); c.moveTo(w * .5, 20); c.lineTo(w * .5, hh - 20); c.stroke(); const q = Math.floor(t * 4); if (q !== lastQ) { lastQ = q; cnt++; tick.textContent = A(cnt); sfx.tick(); } } else if (k >= 0) trace(c, w, hh, u => sigF[k](u, t)); else { trace(c, w, hh, u => (Math.random() - .5) * 8, 'rgba(57,255,159,.5)', 2); } });
+    const tick = h('b', { style: 'font:900 64px var(--mono);color:var(--cy)' }, A(0));
+    const sigs = h('div', { class: 'sigs' }, s.signals.map((g, i) => { const btn = h('button', { class: 'sig', onclick: () => { k = i; stemOn = false; [...sigs.children].forEach((x, j) => x.classList.toggle('on', j <= i && x.dataset.seen || j === i)); btn.dataset.seen = 1; btn.querySelector('small').classList.remove('hide'); btn.querySelector('.ttl').classList.remove('hide'); sfx.reveal(); } }, h('span', { class: 'lk' }, g.n), ico(['sea', 'oud', 'tower', 'quake', 'sun2'][i], 76), h('span', { class: 'ttl hide' }, g.h), h('small', { class: 'hide' }, g.hint)); return btn; }));
+    const letters = h('div', { class: 'letters' }, [...s.reveal].map(ch => h('span', null, ch)));
+    const stem = h('div', { class: 'pane', style: 'display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center' }, h('div', null, h('h3', null, 'تحدّي STEM: عدّاد القمم'), h('p', { class: 'txt', style: 'margin:0' }, s.stem.q), h('p', { class: 'txt muted ansh', style: 'margin:0' }, 'الناتج: ', h('b', null, A(s.stem.a) + ' ' + s.stem.unit), ' — وهذا ما سنسمّيه «التردد».')),
+      h('div', { style: 'display:grid;justify-items:center;gap:8px' }, tick, h('button', { class: 'kbtn', onclick: () => { stemOn = true; cnt = 0; tick.textContent = A(0); setTimeout(() => { stemOn = false; toast('انتهت الثانية… كم عددتم؟'); }, 1000 * (1 + 0.02)); } }, '▶ شغّل ثانية واحدة')));
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.25fr 1fr;height:100%' },
+      h('div', { class: 'col' }, h('div', { class: 'pane scope screw', style: 'height:470px' }, h('span', { class: 'lab' }, 'SIGNAL MONITOR // CH-1'), cv), sigs),
+      h('div', { class: 'col' }, h('p', { class: 'big', style: 'margin:0' }, s.lead), stem, h('div', { class: 'pane', style: 'display:grid;gap:16px;justify-items:center' }, h('h3', null, 'كلمة السرّ: عنوان درسنا'), letters, h('button', { class: 'kbtn pri', onclick: () => { [...letters.children].forEach((x, j) => setTimeout(() => { x.classList.add('on'); sfx.tick(); if (j === letters.children.length - 1) { sfx.win(); confetti(90); } }, j * 280)); } }, 'اكشف العنوان حرفًا حرفًا')))));
+  };
+  /* ---------- ٢) الغلاف ---------- */
+  R.cover = (b) => {
+    const m = D.meta, cv = h('canvas', { class: 'scope-cv', style: 'position:absolute;inset:0;opacity:.45' });
+    scope(cv, (c, w, hh, t) => { c.clearRect(0, 0, w, hh); [P.phosphor, P.cyan, P.amber].forEach((col, k) => trace(c, w, hh, u => Math.sin(u * (6 + k * 3) - t * (1 + k * .5)) * (90 - k * 20) + (k - 1) * 160, col, 2)); });
+    b.append(cv, h('div', { class: 'cover', style: 'position:relative' }, h('div', null,
+      h('div', { class: 'kick' }, m.world + ' | ' + m.edition), h('h1', null, m.title), h('h2', null, 'الدرس ' + m.code + ' — ' + m.part + ' (' + m.pages + ')'),
+      h('div', { class: 'meta' }, h('span', null, h('b', null, m.teacher)), h('span', null, m.school), h('span', null, m.ministry), h('span', null, m.subject + ' — ' + m.grade), h('span', null, m.term), h('span', null, 'الشعبة: ' + m.section + ' | ' + m.date)),
+      h('div', { class: 'stations' }, D.groups.map(g => h('span', { style: '--c:' + g.c }, g.n))))));
+  };
+  /* ---------- ٣) الأهداف وخريطة الحصة ---------- */
+  R.goals = (b) => {
+    const first = id => SL.findIndex(s => s.ph === id);
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.35fr 1fr' },
+      h('div', { class: 'col' }, D.objectives.map((o, k) => h('div', { class: 'pane obj', style: '--c:' + (k ? P.cyan : P.phosphor) }, h('span', { class: 'n' }, A(k + 1)), h('div', null, h('small', null, 'الهدف ' + (k ? 'الثاني' : 'الأول') + ' — ' + o.level), h('p', null, o.t))))),
+      h('div', { class: 'pane' }, h('h2', null, 'خريطة الحصة (' + A(D.meta.minutes) + ' دقيقة)'), h('div', { class: 'tline' }, D.phases.map(p => h('button', { class: 'seg', style: '--c:' + PHC[p.id], onclick: () => go(first(p.id)) }, p.n + ' — ' + A(p.min) + ' د', h('small', null, p.e)))), h('p', { class: 'muted', style: 'font-size:20px' }, 'اضغط أي مرحلة للانتقال إلى بدايتها.'))));
+  };
+  /* ---------- سؤال سريع (فحص المعايرة) ---------- */
+  R.quick = (b, s) => {
+    const why = h('div', { class: 'why hide' }, s.why);
+    const opts = s.opts.map((o, k) => h('button', { class: 'opt', onclick: e => { opts.forEach((x, j) => x.classList.toggle('ok', j === s.ok)); if (k !== s.ok) e.currentTarget.classList.add('bad'); else sfx.ok(); why.classList.remove('hide'); } }, h('span', { class: 'k' }, A(k + 1)), o));
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.2fr .8fr' }, h('div', { class: 'col' }, h('p', { class: 'big', style: 'margin:0' }, s.q), opts, why),
+      h('div', { class: 'pane', style: 'display:grid;place-items:center;text-align:center;gap:16px' }, h('h3', null, 'أجيبوا بالأصابع'), h('div', { style: 'font-size:120px' }, '☝️ ✌️ 🤟'), h('p', { class: 'txt muted' }, 'إصبع واحد = ١ | إصبعان = ٢ | ثلاثة = ٣'))));
+  };
+  /* ---------- تنبؤ (POE) ---------- */
+  const pond = () => { const s = svgEl('svg', { viewBox: '0 0 700 420', style: 'width:100%;height:100%' }); s.innerHTML = '<defs><radialGradient id="pg" cx="50%" cy="50%"><stop offset="0" stop-color="#0e3b4a"/><stop offset="1" stop-color="#061a22"/></radialGradient></defs><ellipse cx="350" cy="215" rx="330" ry="190" fill="url(#pg)" stroke="#1e5a6a" stroke-width="4"/>' + [0, 1, 2, 3].map(k => '<ellipse class="rip" cx="230" cy="215" rx="20" ry="12" fill="none" stroke="#3dd6ff" stroke-width="3" opacity="0"><animate attributeName="rx" values="20;300" dur="4s" begin="' + k + 's" repeatCount="indefinite"/><animate attributeName="ry" values="12;170" dur="4s" begin="' + k + 's" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="4s" begin="' + k + 's" repeatCount="indefinite"/></ellipse>').join('') + '<circle cx="230" cy="215" r="9" fill="#9ca3af"/><g><path d="M470 210c18-18 50-18 62 0-12 16-44 16-62 0z" fill="#65a30d" stroke="#365314" stroke-width="3"/><path d="M470 210h62" stroke="#365314" stroke-width="2"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0;0 10;0 0" dur="1s" repeatCount="indefinite"/></g><text x="230" y="260" fill="#cbd5e1" font-size="22" text-anchor="middle">حصاة</text><text x="500" y="270" fill="#cbd5e1" font-size="22" text-anchor="middle">ورقة</text>'; return s; };
+  R.poe = (b, s) => {
+    const opts = s.opts.map((o, k) => { const cnt = h('span', { class: 'cnt' }, A(ST.poe[k] || 0)); return h('button', { class: 'opt', onclick: () => { ST.poe[k] = (ST.poe[k] || 0) + 1; save(); cnt.textContent = A(ST.poe[k]); sfx.click(); }, oncontextmenu: e => { e.preventDefault(); ST.poe[k] = Math.max(0, (ST.poe[k] || 0) - 1); save(); cnt.textContent = A(ST.poe[k]); } }, h('span', { class: 'k' }, A(k + 1)), o, cnt); });
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1fr 1fr' }, h('div', { class: 'pane scope', style: 'height:620px;display:grid;place-items:center' }, h('span', { class: 'lab' }, 'POE // PREDICT'), pond()),
+      h('div', { class: 'col' }, h('p', { class: 'txt', style: 'margin:0' }, s.scene), h('p', { class: 'big', style: 'margin:0;color:var(--am)' }, s.q), opts, h('p', { class: 'muted', style: 'font-size:20px;margin:0' }, 'اضغط الخيار لإضافة صوت (والزر الأيمن للفأرة يُنقص). الكشف لاحقًا في الهدف الثاني.'))));
+  };
+  /* ---------- حوض الجسيمات ---------- */
+  R.tank = (b, s) => {
+    let mode = 'tr', run = false, vac = false, t0 = 0, nowT = 0;
+    const cv = h('canvas', { class: 'scope-cv' });
+    const COLS = 34, ROWS = 7;
+    scope(cv, (c, w, hh, t) => {
+      nowT = t; grat(c, w, hh); const sx = w / (COLS + 1), sy = (hh - 120) / (ROWS + 1);
+      const lt = run ? t - t0 : 0;
+      for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+        const x0 = sx * (q + 1), y0 = 40 + sy * (r + 1), front = lt * 220 - x0 * -0 - (w - x0), on = run && !vac && (w - x0) < lt * 260;
+        const ph = (w - x0) / w * 14 - lt * 6, amp = on ? 1 : 0;
+        const dx = mode === 'lo' ? Math.sin(ph) * 30 * amp : 0, dy = mode === 'tr' ? Math.sin(ph) * 26 * amp : 0;
+        const red = q === 20 && r === 3;
+        c.beginPath(); c.arc(x0 + dx, y0 + dy, red ? 13 : 8, 0, 7); c.fillStyle = red ? P.signal : vac ? 'rgba(148,163,184,.12)' : 'rgba(61,214,255,.8)'; c.fill();
+        if (red) { c.strokeStyle = 'rgba(255,90,95,.5)'; c.setLineDash([6, 6]); c.beginPath(); c.arc(x0, y0, 34, 0, 7); c.stroke(); c.setLineDash([]); }
+      }
+      if (run) { /* الضوء يعبر حتى في الفراغ */ c.save(); c.strokeStyle = P.amber; c.lineWidth = 3; c.shadowColor = P.amber; c.shadowBlur = 12; c.beginPath(); for (let x = 0; x <= w; x += 4) { const y = hh - 36 + Math.sin(x / 18 + lt * 14) * 12; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore(); c.fillStyle = P.amber; c.font = '700 22px Tahoma'; c.direction = 'rtl'; c.textAlign = 'right'; c.fillText('ضوء (كهرومغناطيسية) — يعبر حتى الفراغ', w - 20, hh - 62); }
+      c.fillStyle = vac ? P.signal : P.phosphor; c.font = '800 24px Tahoma'; c.textAlign = 'left'; c.direction = 'rtl'; c.textAlign = 'left'; c.fillText(vac ? 'فراغ — لا جسيمات تنقل الموجة الميكانيكية' : (mode === 'tr' ? 'موجة مستعرضة — الاهتزاز عمودي على الانتشار' : 'موجة طولية — الاهتزاز في اتجاه الانتشار'), 20, 34);
+    });
+    const bt = (t, f, cls) => { const x = h('button', { class: 'kbtn ' + (cls || ''), onclick: () => { f(x); sfx.click(); } }, t); return x; };
+    const bRun = bt('▶ أطلق الموجة', x => { run = !run; t0 = nowT; x.textContent = run ? '■ أوقف' : '▶ أطلق الموجة'; x.classList.toggle('on', run); }, 'pri');
+    const bMode = bt('بدّل: طولية ↔', x => { mode = mode === 'tr' ? 'lo' : 'tr'; x.textContent = mode === 'tr' ? 'بدّل: طولية ↔' : 'بدّل: مستعرضة ↕'; });
+    const bVac = bt('فرّغ الهواء', x => { vac = !vac; x.textContent = vac ? 'أعد الهواء' : 'فرّغ الهواء'; x.classList.toggle('on', vac); });
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.45fr 1fr;height:100%' }, h('div', { class: 'col' }, h('div', { class: 'pane scope screw', style: 'height:560px' }, h('span', { class: 'lab' }, 'PARTICLE TANK // LIVE'), cv), h('div', { class: 'tank-ctl' }, bRun, bMode, bVac)),
+      h('div', { class: 'col' }, h('ul', { class: 'facts' }, s.facts.map(f => h('li', { html: f }))), h('div', { class: 'pane' }, h('h3', null, 'مهام المحلّلين'), h('ol', { class: 'tasks' }, s.tasks.map(t => h('li', null, t)))))));
+  };
+  /* ---------- المعلم الصغير ---------- */
+  R.little = (b, s) => {
+    const cards = s.cards.map((c, k) => h('div', { class: 'flip', style: '--c:' + (k ? P.cyan : P.phosphor), onclick: e => { e.currentTarget.classList.toggle('on'); sfx.reveal(); } }, h('div', { class: 'in' }, h('div', { class: 'fr' }, '؟'), h('div', { class: 'bk' }, h('h3', null, c.h), h('p', null, c.t), h('p', { class: 'ex' }, 'أمثلة: ' + c.ex)))));
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.3fr 1fr' }, h('div', { class: 'g2' }, cards),
+      h('div', { class: 'col' }, h('div', { class: 'pane' }, h('h3', null, 'خطوات المعلم الصغير'), h('ol', { class: 'tasks' }, s.steps.map(t => h('li', null, t)))), h('div', { class: 'pane', style: 'border-color:var(--am)' }, h('h3', null, 'سؤالك لزملائك'), h('p', { class: 'big', style: 'margin:0' }, s.ask)), h('button', { class: 'kbtn', onclick: () => sdice() }, 'اختر المعلم الصغير بنرد الطالب'))));
+  };
+  /* ---------- السحب والإفلات (لمس + فأرة) ---------- */
+  function draggable(el, onDrop) {
+    el.addEventListener('pointerdown', e => {
+      if (el.classList.contains('done')) return; e.preventDefault(); const sc = +stage.dataset.s || 1; const r = el.getBoundingClientRect(); const ghost = el.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = (r.width / sc) + 'px'; ghost.style.transform = 'scale(' + sc * 1.05 + ') rotate(-2deg)'; ghost.style.left = r.left + 'px'; ghost.style.top = r.top + 'px'; ghost.style.transformOrigin = 'top left'; doc.body.append(ghost); el.style.opacity = '.3';
+      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      const mv = ev => { ghost.style.left = (ev.clientX - ox) + 'px'; ghost.style.top = (ev.clientY - oy) + 'px'; doc.querySelectorAll('[data-drop]').forEach(z => { const q = z.getBoundingClientRect(); z.classList.toggle('hot', ev.clientX > q.left && ev.clientX < q.right && ev.clientY > q.top && ev.clientY < q.bottom); }); };
+      const up = ev => { W.removeEventListener('pointermove', mv); W.removeEventListener('pointerup', up); ghost.remove(); el.style.opacity = ''; let target = null; doc.querySelectorAll('[data-drop]').forEach(z => { const q = z.getBoundingClientRect(); if (ev.clientX > q.left && ev.clientX < q.right && ev.clientY > q.top && ev.clientY < q.bottom) target = z; z.classList.remove('hot'); }); if (target) onDrop(target); };
+      W.addEventListener('pointermove', mv); W.addEventListener('pointerup', up);
+    });
+  }
+  /* ---------- بوابة العزل ---------- */
+  R.gate = (b, s) => {
+    const pool = h('div', { class: 'chips' }), why = h('div', { class: 'why', style: 'min-height:74px' }, 'اسحب البطاقة إلى الغرفة الصحيحة: البوابة تفتح للصحيح فقط.');
+    const ch = s.cols.map((t, k) => h('div', { class: 'chamber', 'data-drop': k, style: '--c:' + (k ? P.cyan : P.amber) }, h('span', { class: 'door' }), h('h3', null, t)));
+    let done = 0;
+    s.items.slice().sort(() => Math.random() - .5).forEach(it => { const chip = h('div', { class: 'dchip' }, it.t); pool.append(chip); draggable(chip, z => { const k = +z.dataset.drop; if (k === it.c) { chip.classList.add('done'); z.append(chip); z.classList.add('flash-ok'); setTimeout(() => z.classList.remove('flash-ok'), 500); sfx.ok(); why.textContent = '✔ ' + it.t + ': ' + s.why[it.t]; if (++done === s.items.length) { confetti(120); sfx.win(); toast('أُغلقت البوابة: كل الإشارات في غرفها الصحيحة!'); } } else { z.classList.add('flash-bad'); setTimeout(() => z.classList.remove('flash-bad'), 400); sfx.bad(); why.textContent = 'البوابة لم تفتح: ' + s.why[it.t]; } }); });
+    b.append(h('div', { class: 'col fill' }, h('div', { class: 'g2' }, ch), pool, why));
+  };
+  /* ---------- مستعرضة وطولية ---------- */
+  R.shapes = (b, s) => {
+    const mk = (lo) => { const cv = h('canvas', { class: 'scope-cv' }); const labels = lo ? [['التضاغط', .28], ['التخلخل', .62]] : [['القمة', .125], ['القاع', .375]]; let show = [false, false];
+      scope(cv, (c, w, hh, t) => { grat(c, w, hh); const n = 40, mid = hh / 2;
+        for (let i = 0; i < n; i++) { const u = i / (n - 1), x0 = 40 + u * (w - 80), ph = u * Math.PI * 4 - t * 2.4; const x = lo ? x0 + Math.sin(ph) * 16 : x0, y = lo ? mid : mid - Math.sin(ph) * 80; if (lo) { c.strokeStyle = 'rgba(61,214,255,.85)'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, mid - 70); c.lineTo(x, mid + 70); c.stroke(); } else { c.beginPath(); c.arc(x, y, 9, 0, 7); c.fillStyle = i === 20 ? P.signal : 'rgba(57,255,159,.9)'; c.fill(); } }
+        if (!lo) trace(c, w, hh, u => Math.sin(u * Math.PI * 4 * ((w - 80) / w) - t * 2.4) * 80, 'rgba(57,255,159,.35)', 2);
+        c.fillStyle = P.amber; c.font = '800 26px Tahoma'; c.textAlign = 'center'; c.direction = 'rtl';
+        labels.forEach((L, k) => { if (!show[k]) return; const base = lo ? (k ? 0 : Math.PI) : (k ? 1.5 * Math.PI : .5 * Math.PI); let u = ((base + t * 2.4) / (4 * Math.PI)) % .5; if (u < .08) u += .5; const x0 = 40 + u * (w - 80); const x = lo ? x0 + Math.sin(u * Math.PI * 4 - t * 2.4) * 16 : x0;
+          c.save(); c.strokeStyle = P.amber; c.setLineDash([6, 6]); c.lineWidth = 2; c.beginPath(); if (lo) { c.moveTo(x, mid - 80); c.lineTo(x, mid + 80); } else { const yy = mid - Math.sin(u * Math.PI * 4 - t * 2.4) * 80; c.moveTo(x, yy); c.lineTo(x, k ? yy + 34 : yy - 34); } c.stroke(); c.restore();
+          c.fillText(L[0], x, lo ? (k ? mid + 112 : mid - 92) : (k ? mid + 128 : mid - 122)); });
+        c.fillStyle = P.muted; c.font = '700 22px Tahoma'; c.fillText(lo ? 'الانتشار أفقي — الاهتزاز أفقي في الاتجاه نفسه' : 'الانتشار أفقي — الاهتزاز رأسي', w / 2, hh - 10);
+      });
+      const btns = labels.map((L, k) => h('button', { class: 'kbtn', onclick: e => { show[k] = !show[k]; e.currentTarget.classList.toggle('on', show[k]); sfx.reveal(); } }, 'أظهر: ' + L[0]));
+      return { cv, btns };
+    };
+    const L = mk(false), Rr = mk(true);
+    const card = (o, M, col) => h('div', { class: 'col' }, h('div', { class: 'pane scope', style: 'height:420px' }, h('span', { class: 'lab' }, col), M.cv), h('div', { class: 'pane' }, h('h3', null, o.h), h('p', { class: 'txt', style: 'margin:0', html: o.t }), h('p', { class: 'muted', style: 'font-size:22px;margin:6px 0 0' }, 'أجزاؤها: ' + o.parts), h('div', { class: 'row', style: 'margin-top:10px' }, M.btns)));
+    b.append(h('div', { class: 'col fill' }, h('div', { class: 'g2' }, card(s.left, L, 'TRANSVERSE'), card(s.right, Rr, 'LONGITUDINAL')), h('div', { class: 'why' }, s.task)));
+  };
+  /* ---------- من أنا؟ ---------- */
+  R.whoami = (b, s) => {
+    let r = 0; const box = h('div', { class: 'whoq' }), tabs = h('div', { class: 'rtabs' });
+    const paint = () => { let k = 0; const clues = s.rounds[r].clues.map((c, i) => h('div', { class: 'clue hid' }, h('span', { class: 'pt' }, A(3 - i)), c)); const ans = h('div', { class: 'pane hide', style: 'text-align:center;border-color:var(--ph)' }, h('h2', { style: 'color:var(--ph);margin:0' }, 'أنا: ' + s.rounds[r].a));
+      box.replaceChildren(...clues, h('div', { class: 'row' }, h('button', { class: 'kbtn am', onclick: () => { if (k < 3) { clues[k].classList.remove('hid'); k++; sfx.reveal(); } } }, 'اكشف الدليل التالي'), h('button', { class: 'kbtn', onclick: () => dice() }, 'نرد المجموعات'), h('button', { class: 'kbtn pri', onclick: () => { ans.classList.remove('hide'); sfx.ok(); if (curGroup >= 0) award(curGroup, Math.max(1, 3 - Math.max(0, k - 1))); } }, 'اكشف الجواب (+نقاط للمحطة المختارة)')), ans);
+      tabs.replaceChildren(...s.rounds.map((_, i) => h('button', { class: 'kbtn ' + (i === r ? 'on' : ''), onclick: () => { r = i; paint(); } }, 'الجولة ' + A(i + 1)))); };
+    paint(); b.append(h('div', { class: 'col' }, tabs, box));
+  };
+  /* ---------- أوراق التقييم (عرض) ---------- */
+  const sheetView = (key, withAns) => {
+    const S = D.sheets[key]; const qs = S.qs.map(q => {
+      let body;
+      if (q.type === 'tick') body = h('div', null, q.q, h('table', { style: 'width:100%;margin-top:6px;border-collapse:collapse;font-size:23px' }, h('tr', null, h('th', { style: 'text-align:start' }, 'الموجة'), q.cols.map(c => h('th', null, c))), q.rows.map(r => h('tr', null, h('td', null, r[0]), q.cols.map((_, k) => h('td', { style: 'text-align:center;border:1.5px solid #999;width:180px' }, withAns && k === r[1] ? h('span', { class: 'ansh' }, '✓') : ''))))));
+      else if (q.type === 'mcq') body = h('div', null, q.q, h('div', { style: 'display:flex;gap:18px;flex-wrap:wrap;margin-top:4px' }, q.opts.map((o, k) => h('span', { class: withAns && k === q.ok ? 'hl' : null }, '◯ ', o))), q.why && withAns ? h('div', { class: 'ansh' }, 'السبب: ' + q.why) : null);
+      else if (q.type === 'bank') body = h('div', null, q.q, h('div', { style: 'margin-top:4px' }, 'البنك: ', q.bank.map(w => h('span', { class: 'bankc' }, w))), withAns ? h('div', { class: 'ansh' }, 'الإجابة: ' + q.a.join(' | ')) : null);
+      else if (q.type === 'label') body = h('div', null, q.q, waveMini(), withAns ? h('div', { class: 'ansh' }, q.a.join(' — ')) : null);
+      else body = h('div', null, q.q, withAns ? h('div', { class: 'ansh' }, 'الإجابة: ' + q.a.join(' | ')) : null);
+      return h('div', { class: 'q' }, h('span', { class: 'qn' }, A(q.n)), body, h('span', { class: 'mk' }, '(' + A(q.marks) + ')'));
+    });
+    return h('div', { class: 'sheet' }, h('h3', null, S.title + ' — الدرجة من ' + A(S.total) + (S.mode === 'peer' ? ' (تقييم أقران)' : ' (تقييم ذاتي)')), h('div', { class: 'qs' + (qs.length > 4 ? ' two' : '') }, qs));
+  };
+  function waveMini() { const s = svgEl('svg', { viewBox: '0 0 600 150', style: 'width:520px;height:130px;display:block;margin:6px 0' }); let d = ''; for (let x = 0; x <= 560; x += 4) { const y = 75 - Math.sin(x / 560 * Math.PI * 4) * 50; d += (x ? 'L' : 'M') + (x + 20) + ' ' + y; } s.innerHTML = '<line x1="20" y1="75" x2="580" y2="75" stroke="#999" stroke-dasharray="6 6"/><path d="' + d + '" fill="none" stroke="#111" stroke-width="3"/><line x1="90" y1="18" x2="370" y2="18" stroke="#111" stroke-width="2"/><line x1="90" y1="10" x2="90" y2="26" stroke="#111" stroke-width="2"/><line x1="370" y1="10" x2="370" y2="26" stroke="#111" stroke-width="2"/><rect x="200" y="0" width="60" height="16" fill="#fff" stroke="#111"/><text x="230" y="13" font-size="13" text-anchor="middle">أ</text><line x1="545" y1="75" x2="545" y2="25" stroke="#111" stroke-width="2"/><rect x="552" y="40" width="36" height="20" fill="#fff" stroke="#111"/><text x="570" y="55" font-size="13" text-anchor="middle">ب</text>'; return s; }
+  R.assess = (b, s) => { b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.4fr .6fr' }, sheetView(s.obj, false), h('div', { class: 'col' }, h('div', { class: 'pane', style: 'text-align:center' }, h('h3', null, s.mode === 'peer' ? 'تقييم الأقران' : 'تقييم ذاتي من ١٠'), h('p', { class: 'txt' }, 'الزمن: ' + AN(s.t) + ' دقيقة'), h('button', { class: 'kbtn pri', onclick: () => startTimer(Math.round(s.t * 60)) }, '▶ شغّل المؤقت')), h('div', { class: 'pane' }, h('p', { class: 'txt', style: 'margin:0' }, s.mode === 'peer' ? 'بعد الحل: بدّل ورقتك مع زميلك، صحّح بالقلم الأخضر، واكتب الدرجة ووقّع.' : 'بعد الحل: صحّح ورقتك بنفسك بالأخضر واكتب درجتك من ١٠.'))))); };
+  R.key = (b, s) => { const sv = sheetView(s.obj, true); b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.4fr .6fr' }, sv, h('div', { class: 'col' }, h('button', { class: 'kbtn pri', onclick: () => { slideEl.classList.add('reveal-ans'); sfx.reveal(); } }, 'اكشف الإجابات (A)'), s.obj === 'g2' ? h('div', { class: 'pane' }, h('h3', null, 'سلّم التقدير'), D.sheets.g2.scale.map(x => h('p', { class: 'txt', style: 'margin:4px 0' }, h('b', null, x[0] + ': '), x[1]))) : h('div', { class: 'pane' }, h('p', { class: 'txt', style: 'margin:0' }, 'اكتب درجة زميلك من ١٠ ووقّع باسمك.'))))); };
+  /* ---------- شاشة القياس ---------- */
+  R.scope = (b, s) => {
+    let Am = .55, F = 2, lam = null, amp = null;
+    const cv = h('canvas', { class: 'scope-cv' });
+    const rd = { lam: h('b'), amp: h('b'), T: h('b'), f: h('b') }, meter = h('i', { style: 'width:30%' }), msg = h('div', { class: 'why', style: 'min-height:70px;font-size:24px' }, 'اسحب نهايتي المسطرة الذهبية إلى قمتين متتاليتين، ونهاية المسطرة الوردية إلى قمة.');
+    const R1 = { a: .14, b: .32 }, R2 = { y: .25 }; let drag = null, geom = null;
+    scope(cv, (c, w, hh, t) => {
+      grat(c, w, hh); const mid = hh / 2, A0 = Am * hh * .36, cyc = F * 2; geom = { w, hh, mid, A0, cyc };
+      trace(c, w, hh, u => Math.sin(u * Math.PI * 2 * cyc) * A0);
+      /* مسطرة الطول الموجي */
+      const xa = R1.a * w, xb = R1.b * w, yr = 34; c.strokeStyle = P.amber; c.fillStyle = P.amber; c.lineWidth = 5; c.beginPath(); c.moveTo(xa, yr); c.lineTo(xb, yr); c.stroke(); [xa, xb].forEach(x => { c.beginPath(); c.moveTo(x, yr - 18); c.lineTo(x, hh - 20); c.setLineDash([8, 8]); c.lineWidth = 2; c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(x, yr, 16, 0, 7); c.fill(); });
+      c.font = '800 24px Tahoma'; c.textAlign = 'center'; c.fillText('λ', (xa + xb) / 2, yr - 12);
+      /* مسطرة السعة */
+      const xr = w * .9, yt = mid - R2.y * hh; c.strokeStyle = '#ff7ad9'; c.fillStyle = '#ff7ad9'; c.lineWidth = 5; c.beginPath(); c.moveTo(xr, mid); c.lineTo(xr, yt); c.stroke(); c.beginPath(); c.arc(xr, yt, 16, 0, 7); c.fill(); c.fillText('السعة', xr - 70, (mid + yt) / 2);
+      const per = w / cyc; lam = Math.abs(xb - xa) / per; amp = (mid - yt) / A0;
+      rd.lam.textContent = A((Math.abs(xb - xa) / per).toFixed(2)) + ' λ'; rd.amp.textContent = A(((mid - yt) / A0).toFixed(2)) + ' A';
+    });
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    cv.addEventListener('pointerdown', e => { const [u, v] = pt(e); if (Math.abs(v * geom.hh - 34) < 40) drag = Math.abs(u - R1.a) < Math.abs(u - R1.b) ? 'a' : 'b'; if (Math.abs(u - .9) < .05) drag = 'amp'; if (drag) cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!drag) return; const [u, v] = pt(e); if (drag === 'amp') R2.y = Math.max(.02, Math.min(.48, .5 - v)); else R1[drag] = Math.max(.02, Math.min(.98, u)); });
+    cv.addEventListener('pointerup', () => drag = null);
+    const upd = () => { rd.f.textContent = A(F.toFixed(1).replace('.0', '')) + ' Hz'; rd.T.textContent = A((1 / F).toFixed(2)) + ' s'; meter.style.width = Math.round(Am * Am * 100) + '%'; };
+    const sl = (lab, min, max, step, v, f) => { const i = h('input', { type: 'range', min, max, step, value: v }); i.addEventListener('input', () => { f(+i.value); upd(); }); return h('label', { class: 'slider' }, lab, i); };
+    upd();
+    const check = h('button', { class: 'kbtn pri', onclick: () => { const okL = Math.abs(lam - 1) < .08, okA = Math.abs(amp - 1) < .1; msg.innerHTML = (okL ? '✔ قياس الطول الموجي دقيق.' : '✘ الطول الموجي: ضع النهايتين على قمتين <b>متتاليتين</b>.') + '<br>' + (okA ? '✔ السعة صحيحة: من خط الاتزان إلى القمة.' : '✘ السعة: من <b>خط الاتزان</b> إلى القمة فقط (نصف المسافة بين القمة والقاع).'); okL && okA ? (sfx.ok(), confetti(70)) : sfx.bad(); } }, 'تحقّق من قياسي');
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1.5fr 1fr;height:100%' },
+      h('div', { class: 'col' }, h('div', { class: 'pane scope screw', style: 'height:520px' }, h('span', { class: 'lab' }, 'MEASURE // λ  A  f  T'), cv), h('div', { class: 'g2' }, sl('السعة (طاقة الاهتزاز)', .2, 1, .01, Am, v => Am = v), sl('التردد', 1, 4, .5, F, v => F = v)), h('div', { class: 'row', style: 'align-items:center' }, check, msg)),
+      h('div', { class: 'col' }, h('div', { class: 'pane rdg' }, 'قياسك للطول الموجي', rd.lam, 'قياسك للسعة', rd.amp, 'التردد', rd.f, 'الزمن الدوري = ١ ÷ التردد', rd.T, h('span', { style: 'grid-column:1/-1' }, 'عدّاد الطاقة (يزداد مع السعة)'), h('div', { class: 'meter', style: 'grid-column:1/-1' }, meter)), h('ul', { class: 'facts' }, s.facts.map(f => h('li', { html: f }))))));
+  };
+  /* ---------- فرق الخبراء ---------- */
+  const book = () => { const s = svgEl('svg', { viewBox: '0 0 520 200', style: 'width:520px;height:170px' }); s.innerHTML = '<path d="M260 40C200 20 120 20 60 40v140c60-20 140-20 200 0z" fill="#1e293b" stroke="#ffb020" stroke-width="3"/><path d="M260 40c60-20 140-20 200 0v140c-60-20-140-20-200 0z" fill="#1e293b" stroke="#ffb020" stroke-width="3"/>' + [0, 1, 2, 3, 4].map(k => '<line x1="90" y1="' + (65 + k * 22) + '" x2="235" y2="' + (60 + k * 22) + '" stroke="#475569" stroke-width="4"/><line x1="285" y1="' + (60 + k * 22) + '" x2="430" y2="' + (65 + k * 22) + '" stroke="#475569" stroke-width="4"/>').join('') + '<g class="lens"><circle cx="330" cy="90" r="34" fill="rgba(61,214,255,.15)" stroke="#3dd6ff" stroke-width="6"/><line x1="354" y1="114" x2="392" y2="152" stroke="#3dd6ff" stroke-width="10" stroke-linecap="round"/></g><text x="260" y="30" text-anchor="middle" fill="#ffb020" font-size="20" font-weight="700">ص١٧</text>'; return s; };
+  R.experts = (b, s) => {
+    const fills = t => t.replace(/\{[^}]+\}/g, '…………');
+    b.append(h('div', { class: 'col fill' }, h('div', { class: 'row', style: 'align-items:center;justify-content:space-between' }, book(), h('div', { class: 'pane', style: 'text-align:center' }, h('p', { class: 'txt', style: 'margin:0 0 10px' }, '٥ دقائق | +٢ لكل جملة صحيحة'), h('button', { class: 'kbtn pri', onclick: () => startTimer(300) }, '▶ ابدأ مؤقت ٥ دقائق'))),
+      h('div', { class: 'dos' }, s.files.map(f => { const g = D.groups[f.g]; return h('div', { class: 'd', style: '--c:' + g.c }, h('small', null, 'ملف إشارة — ' + g.n), h('h3', null, f.h), h('small', null, '🔎 ' + f.guide), h('p', null, fills(f.s)), h('div', { class: 'bk' }, f.bank.map(w => h('span', null, w)))); }))));
+  };
+  /* ---------- المبعوث وبطاقات التحقق ---------- */
+  R.envoy = (b, s) => {
+    const ex = D.slides.find(x => x.id === 'experts');
+    b.append(h('div', { class: 'col fill' }, h('div', { class: 'row' }, h('button', { class: 'kbtn am', onclick: () => dice() }, 'نرد المحطة'), h('button', { class: 'kbtn', onclick: () => sdice() }, 'نرد المبعوث'), h('p', { class: 'txt muted', style: 'margin:0' }, 'اضغط بطاقة الملف بعد عرض المبعوث لقلبها والتحقق.')),
+      h('div', { class: 'g3' }, ex.files.map((f, k) => { const g = D.groups[f.g]; return h('div', { class: 'flip vcard', style: '--c:' + g.c, onclick: e => { e.currentTarget.classList.toggle('on'); sfx.reveal(); } }, h('div', { class: 'in' }, h('div', { class: 'fr', style: 'font-size:28px;color:var(--ink);font-family:var(--fh)' }, g.n + ' — ' + f.h), h('div', { class: 'bk' }, h('p', null, D.verify[k])))); }))));
+  };
+  /* ---------- كشف التنبؤ ---------- */
+  R.reveal = (b, s) => {
+    const poe = D.slides.find(x => x.id === 'poe'), tot = Math.max(1, ST.poe.reduce((a, c) => a + (c || 0), 0));
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1fr 1fr' }, h('div', { class: 'col' }, h('div', { class: 'pane' }, h('h3', null, 'تنبؤاتكم في بداية الحصة'), h('div', { class: 'vote' }, poe.opts.map((o, k) => h('div', null, h('div', { class: 'txt', style: 'font-size:24px' + (k === poe.ok ? ';color:var(--ph);font-weight:800' : '') }, (k === poe.ok ? '✔ ' : '') + o + ' — ' + A(ST.poe[k] || 0)), h('div', { class: 'vbar' }, h('i', { style: 'width:' + Math.round((ST.poe[k] || 0) / tot * 100) + '%;background:' + (k === poe.ok ? P.phosphor : P.cyan) })))))), h('div', { class: 'pane scope', style: 'height:300px;display:grid;place-items:center' }, pond())),
+      h('div', { class: 'col' }, h('div', { class: 'why big' }, s.explain), h('div', { class: 'pane' }, h('h3', null, 'من واقعنا'), h('p', { class: 'txt', style: 'margin:0' }, s.life)), h('div', { class: 'pane', style: 'border-color:var(--pk)' }, h('span', { class: 'enr' }, 'إثراء — غير داخل في التقييم'), h('p', { class: 'txt', style: 'margin:8px 0 0' }, s.enrich.replace('إثراء للنقاش فقط: ', ''))))));
+  };
+  /* ---------- عيادة الإشارات ---------- */
+  R.clinic = (b, s) => {
+    let i = 0, cured = 0; const cv = h('canvas', { class: 'scope-cv' }); let healthy = false;
+    scope(cv, (c, w, hh, t) => { grat(c, w, hh); const f = u => { const z = (u * 6 - t * 1.2) % 1, zz = z < 0 ? z + 1 : z; if (healthy) return zz > .45 && zz < .5 ? (zz - .45) * 2400 : zz > .5 && zz < .55 ? (0.55 - zz) * 2400 - 20 : 0; return (Math.random() - .5) * 60 + Math.sin(u * 50) * 20; }; trace(c, w, hh, f, healthy ? P.phosphor : P.signal, 4); });
+    const box = h('div', { class: 'col' });
+    const paint = () => {
+      if (i >= s.cases.length) { healthy = true; box.replaceChildren(h('div', { class: 'pane', style: 'text-align:center' }, trophy(), h('h2', null, 'شُفيت كل الإشارات!'), h('p', { class: 'txt' }, 'المحطة الأعلى نقاطًا تنال كأس المرصد.'), h('button', { class: 'kbtn pri', onclick: () => panel('score') }, 'افتح لوحة النقاط'))); confetti(150); sfx.win(); return; }
+      healthy = false; const cs = s.cases[i], sick = h('div', { class: 'sick' }, '🩺 الحالة ' + A(i + 1) + ': «' + cs.sick + '»');
+      const opts = cs.cures.map((o, k) => h('button', { class: 'opt', onclick: e => { if (box.dataset.l) return; if (k === cs.ok) { box.dataset.l = 1; e.currentTarget.classList.add('ok'); sick.classList.add('cured'); healthy = true; sfx.ok(); if (curGroup >= 0) award(curGroup, 2); cured++; setTimeout(() => { delete box.dataset.l; i++; paint(); }, 2200); } else { e.currentTarget.classList.add('bad'); sfx.bad(); } } }, h('span', { class: 'k' }, A(k + 1)), o));
+      box.replaceChildren(sick, h('p', { class: 'txt muted', style: 'margin:0' }, 'اختاروا العلاج الصحيح (المحطة التي يختارها النرد تجيب):'), ...opts, h('button', { class: 'kbtn am', onclick: () => dice() }, 'نرد المحطة'));
+    };
+    paint();
+    b.append(h('div', { class: 'clinic' }, box, h('div', { class: 'col' }, h('div', { class: 'pane scope', style: 'height:360px' }, h('span', { class: 'lab' }, 'SIGNAL CLINIC // ECG'), cv), h('div', { class: 'pane' }, h('h3', null, 'بطاقات القوى'), h('p', { class: 'txt', style: 'margin:0' }, 'لكل محطة: «استشارة الكتاب ١٥ ثانية» و«مضاعفة ×٢» — من لوحة النقاط (S).')))));
+  };
+  const trophy = () => { const s = svgEl('svg', { viewBox: '0 0 200 200', class: 'trophy' }); s.innerHTML = '<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#b7791f"/></linearGradient></defs><path d="M60 30h80v40a40 40 0 01-80 0z" fill="url(#tg)"/><path d="M60 40H38v12a24 24 0 0024 24M140 40h22v12a24 24 0 01-24 24" fill="none" stroke="url(#tg)" stroke-width="8"/><rect x="90" y="108" width="20" height="30" fill="url(#tg)"/><rect x="62" y="138" width="76" height="18" rx="4" fill="url(#tg)"/><rect x="52" y="156" width="96" height="16" rx="4" fill="#7c5a12"/><path d="M78 58l22-16 22 16-22 16z" fill="#fff7d6" opacity=".7"/><text x="100" y="168" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">كأس المرصد</text>'; return s; };
+  /* ---------- سباق الترتيب ---------- */
+  R.order = (b, s) => {
+    let r = 0; const area = h('div', { class: 'col fill' });
+    const paint = () => {
+      const R0 = s.rounds[r], order = R0.vals.slice().sort(() => Math.random() - .5); const slots = R0.vals.map((_, k) => h('div', { class: 'slot', 'data-drop': k }, h('em', null, A(k + 1))));
+      const cards = order.map(v => { const cv = h('canvas', { class: 'wcard', width: 400, height: 190 }); const c = cv.getContext('2d'); c.fillStyle = '#060a0d'; c.fillRect(0, 0, 400, 190); c.strokeStyle = P.phosphor; c.lineWidth = 4; c.shadowColor = P.phosphor; c.shadowBlur = 10; c.beginPath(); for (let x = 0; x <= 400; x += 3) { const y = 95 - Math.sin(x / 400 * Math.PI * 2 * (R0.key === 'freq' ? v : 2)) * (R0.key === 'amp' ? v * 18 : 50); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); cv.dataset.v = v; return cv; });
+      const pool = h('div', { class: 'slots' }, cards.map(cv => h('div', { class: 'slot', 'data-pool': 1 }, cv)));
+      cards.forEach(cv => draggable(cv, z => { if (z.dataset.drop == null) return; const old = z.querySelector('canvas'); const from = cv.parentElement; if (old) from.append(old); z.append(cv); sfx.click(); }));
+      const res = h('div', { class: 'why', style: 'min-height:60px' }, R0.why ? 'اسحب الموجات إلى الخانات ١ ← ٤ بالترتيب المطلوب.' : '');
+      area.replaceChildren(h('div', { class: 'row', style: 'align-items:center;justify-content:space-between' }, h('p', { class: 'big', style: 'margin:0;color:var(--am)' }, R0.q), h('div', { class: 'row' }, s.rounds.map((_, i) => h('button', { class: 'kbtn ' + (i === r ? 'on' : ''), onclick: () => { r = i; paint(); } }, 'الجولة ' + A(i + 1))))),
+        h('p', { class: 'muted', style: 'margin:0;font-size:22px' }, 'الخانات المرتّبة:'), h('div', { class: 'slots' }, slots), h('p', { class: 'muted', style: 'margin:0;font-size:22px' }, 'الموجات:'), pool,
+        h('div', { class: 'row', style: 'align-items:center' }, h('button', { class: 'kbtn pri', onclick: () => { const got = slots.map(z => { const c = z.querySelector('canvas'); return c ? +c.dataset.v : null; }); const want = R0.key === 'amp' ? [1, 2, 3, 4] : [1, 2, 3, 4]; const ok = got.every((v, k) => v === want[k]); slots.forEach((z, k) => { const c = z.querySelector('canvas'); if (c) c.classList.toggle('ok', got[k] === want[k]), c.classList.toggle('bad', got[k] !== want[k]); }); res.textContent = ok ? '✔ ترتيب صحيح! ' + R0.why : '✘ راجعوا الترتيب: ' + (R0.key === 'amp' ? 'عدّوا ارتفاع القمم عن خط الاتزان.' : 'عدّوا القمم: تردد أقل = زمن دوري أطول.'); ok ? (sfx.ok(), confetti(60)) : sfx.bad(); } }, 'تحقّق'), res));
+    };
+    paint(); b.append(area);
+  };
+  /* ---------- النجوم والخروج والتتويج ---------- */
+  R.stars = (b) => { const L = D.sheets.stars.lv; b.append(h('div', { class: 'stars3' }, L.map(l => h('div', { class: 'star' }, h('span', { class: 's' }, '★'.repeat(l.s)), h('div', null, h('p', null, l.q), l.bank ? h('p', { class: 'muted', style: 'font-size:22px' }, 'البنك: ' + l.bank.join(' | ')) : null, l.starter ? h('p', { class: 'muted', style: 'font-size:22px' }, 'ابدأ هكذا: ' + l.starter) : null, h('p', { class: 'ansh', style: 'color:var(--ph);font-size:22px' }, 'الإجابة: ' + l.a)))), h('div', { class: 'row' }, h('button', { class: 'kbtn pri', onclick: () => startTimer(240) }, '▶ مؤقت ٤ دقائق'), h('button', { class: 'kbtn', onclick: () => slideEl.classList.add('reveal-ans') }, 'اكشف الإجابات')))); };
+  R.exit = (b) => { const E = D.sheets.exit; b.append(h('div', { class: 'col' }, h('div', { class: 'e321' }, [[3, E.p3, P.phosphor], [2, E.p2, P.cyan], [1, E.p1, P.amber]].map(x => h('div', { class: 'c', style: '--c:' + x[2] }, h('b', null, A(x[0])), h('p', null, x[1].slice(2))))), h('div', { class: 'pane' }, h('h3', null, 'قيّم نفسك بالأصابع (١–٥)'), D.objectives.map((o, k) => h('p', { class: 'txt', style: 'margin:6px 0' }, h('b', null, 'الهدف ' + (k ? 'الثاني' : 'الأول') + ': '), o.t.replace('أن يُ', 'أستطيع أن أُ').replace('الطالب ', ''))))));
+  };
+  R.winner = (b) => { const order = D.groups.map((g, k) => ({ g, k, s: ST.sc[k] })).sort((a, c) => c.s - a.s); const top = order.slice(0, 3); const pod = [top[1], top[0], top[2]].filter(Boolean);
+    b.append(h('div', { class: 'g2', style: 'grid-template-columns:1fr 1fr;align-items:center' }, h('div', { style: 'display:grid;justify-items:center;gap:16px' }, trophy(), h('h2', { style: 'font:900 56px var(--fh);margin:0;color:var(--am)' }, top[0] && top[0].s > 0 ? top[0].g.n : 'أدخلوا النقاط أولًا'), h('p', { class: 'big', style: 'margin:0' }, 'لقب: محطة الرصد المتميّزة'), h('button', { class: 'kbtn pri', onclick: () => { confetti(220); sfx.win(); } }, '🏆 توّج الفائز')),
+      h('div', { class: 'podium' }, pod.map((x, i) => h('div', { style: '--c:' + x.g.c + ';height:' + [260, 360, 200][i] + 'px' }, h('b', null, A(x.s)), x.g.n))))); };
+  R.closing = (b) => { const cv = h('canvas', { class: 'scope-cv', style: 'position:absolute;inset:auto 0 0 0;height:30%;opacity:.5' }); scope(cv, (c, w, hh, t) => { c.clearRect(0, 0, w, hh); const k = Math.max(0, 1 - t / 4); trace(c, w, hh, u => Math.sin(u * 20 - t * 4) * 60 * k, P.phosphor, 3); }); b.append(cv, h('div', { class: 'cover', style: 'position:relative' }, h('div', null, h('div', { class: 'kick' }, 'END OF TRANSMISSION'), h('h1', { style: 'font-size:130px' }, 'انتهى البث'), h('h2', null, 'شكرًا يا محلّلي الإشارات… كل موجة تحمل طاقة، وأنتم حملتم العلم!'), h('p', { class: 'muted', style: 'font-size:26px' }, D.meta.teacher + ' — ' + D.meta.school)))); };
+  R.box = (b, s) => { b.append(h('div', { class: 'boxes' }, s.boxes.map((x, k) => { const e = h('button', { class: 'box closed', onclick: () => { if (e.classList.contains('closed')) { e.classList.remove('closed'); e.replaceChildren(h('div', null, x.q, h('div', { class: 'ansh', style: 'color:var(--ph);margin-top:8px' }, x.a))); sfx.reveal(); } else e.classList.toggle('reveal-ans'); } }, A(k + 1)); return e; }))); };
+  R.whatif = (b, s) => { b.append(h('div', { class: 'col' }, h('span', { class: 'enr' }, 'تحدٍّ للمتميزين'), h('p', { class: 'big' }, s.q), h('div', { class: 'why ansh' }, s.a), h('button', { class: 'kbtn pri', onclick: () => slideEl.classList.add('reveal-ans') }, 'اكشف الإجابة'))); };
+  /* ===== المؤقت ===== */
+  let tLeft = 0, tTot = 0, tInt = 0, tRun = false;
+  const tdisp = h('div', { class: 'tdisp' }, '00:00'), tbarI = h('i', { style: 'width:100%' });
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const paintT = () => { tdisp.textContent = fmt(Math.max(0, tLeft)); tbarI.style.width = (tTot ? tLeft / tTot * 100 : 0) + '%'; tdisp.className = 'tdisp' + (tLeft <= 0 && tTot ? ' end' : tLeft <= 10 && tTot ? ' warn' : ''); };
+  function startTimer(sec) { tTot = tLeft = sec; tRun = true; clearInterval(tInt); tInt = setInterval(() => { if (!tRun) return; tLeft--; if (tLeft <= 5 && tLeft > 0) sfx.tick(); if (tLeft <= 0) { clearInterval(tInt); tRun = false; sfx.alarm(); toast('⏰ انتهى الوقت! ٣-٢-١… عيونكم على الشاشة'); } paintT(); }, 1000); paintT(); panel('timer', true); }
+  /* ===== النرد ===== */
+  const faces = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];
+  function dice() {
+    let left = D.groups.map((_, k) => k).filter(k => !ST.dice.includes(k)); if (!left.length) { ST.dice = []; left = D.groups.map((_, k) => k); toast('شاركت كل المحطات… بدأت دورة جديدة'); }
+    const k = left[Math.floor(Math.random() * left.length)]; ST.dice.push(k); save(); curGroup = k;
+    diceShow(D.groups.map((g, i) => ({ t: A(i + 1), c: g.c })), k, 'المحطة المختارة: ' + D.groups[k].n, 'تبقّى ' + A(D.groups.length - ST.dice.length) + ' محطات لم تُختر في هذه الدورة');
+  }
+  function sdice() { const k = Math.floor(Math.random() * 6); diceShow([1, 2, 3, 4, 5, 6].map(i => ({ t: A(i), c: '#e8f1ea' })), k, 'الطالب رقم ' + A(k + 1) + ' في المجموعة', 'نرد الطالب (١–٦)'); }
+  function diceShow(fc, k, title, sub) {
+    const m = $('#modal'); const cube = h('div', { class: 'cube' }, fc.map((f, i) => h('div', { class: 'face f' + (i + 1), style: 'background:' + f.c }, f.t))); const res = h('div', { class: 'dres' }), sb = h('div', { class: 'dsub' });
+    m.replaceChildren(h('div', { class: 'ov', id: 'diceO', onclick: () => { m.hidden = true; } }, h('div', { class: 'dwrap' }, h('div', { class: 'scene3d' }, cube), res, sb)));
+    m.hidden = false; const [rx, ry] = faces[k]; const sx = 720 + Math.floor(Math.random() * 2) * 360, sy = 1080; sfx.click();
+    let n = 0; const roll = setInterval(() => { sfx.tick(); if (++n > 12) clearInterval(roll); }, 120);
+    requestAnimationFrame(() => requestAnimationFrame(() => { cube.style.transform = `rotateX(${rx + sx}deg) rotateY(${ry + sy}deg)`; }));
+    setTimeout(() => { res.textContent = title; sb.textContent = sub + ' — اضغط في أي مكان للإغلاق'; sfx.ok(); }, 1850);
+  }
+  /* ===== اللوحات ===== */
+  const panels = {};
+  function panel(name, keep) {
+    const existing = $('#' + name + 'P'); if (existing && !keep) { existing.hidden = !existing.hidden; if (!existing.hidden && name !== 'timer') fillPanel(name, existing); return; }
+    const p = existing || h('div', { class: 'ov', id: name + 'P' }); if (!existing) stage.append(p); p.hidden = false; fillPanel(name, p);
+  }
+  const X = p => h('button', { class: 'x', 'aria-label': 'إغلاق', onclick: () => p.hidden = true }, '✕');
+  function fillPanel(name, p) {
+    if (name === 'timer') { if (p.childElementCount) return; p.append(X(p), h('h3', null, ico('timer'), 'المؤقت'), tdisp, h('div', { class: 'tbar' }, tbarI), h('div', { class: 'trow' }, [60, 120, 180, 300].map(s => h('button', { class: 'kbtn', onclick: () => startTimer(s) }, A(s / 60) + ' د')), h('button', { class: 'kbtn', onclick: () => { tLeft += 30; tTot = Math.max(tTot, tLeft); paintT(); } }, '+٣٠ث'), h('button', { class: 'kbtn', onclick: () => { tLeft = Math.max(0, tLeft - 30); paintT(); } }, '−٣٠ث'), h('button', { class: 'kbtn pri', onclick: () => { tRun = !tRun; if (tRun && !tInt) startTimer(tLeft); } }, '⏯'))); paintT(); return; }
+    if (name === 'score') { paintScores(); return; }
+    if (name === 'map') { p.replaceChildren(X(p), h('h3', null, ico('map'), 'خريطة الدرس'), h('div', { class: 'mph' }, D.phases.map(ph => h('button', { style: '--c:' + PHC[ph.id], onclick: () => { go(SL.findIndex(s => s.ph === ph.id)); p.hidden = true; } }, ph.n + ' — ' + A(ph.min) + ' د'))), h('div', { class: 'mgrid' }, SL.map((s, k) => h('button', { class: 'mcell' + (k === ST.i ? ' on' : ''), style: '--c:' + (s.backup ? '#64748b' : PHC[s.ph]), onclick: () => { go(k); p.hidden = true; } }, h('em', null, A(k + 1) + (s.backup ? ' (احتياطي)' : ' | ' + AN(s.t) + ' د')), s.title)))); return; }
+    if (name === 'notes') { const s = SL[ST.i], n = s.notes || {}; p.replaceChildren(X(p), h('h3', null, ico('notes'), 'ملاحظات المعلم — ' + A(ST.i + 1)), notesDL(s, n)); return; }
+    if (name === 'help') { p.replaceChildren(X(p), h('h3', null, 'اختصارات لوحة المفاتيح'), h('table', null, [['→ / ←', 'التالي / السابق (أو المسافة)'], ['M', 'خريطة الدرس'], ['T', 'المؤقت'], ['D', 'نرد المجموعات'], ['S', 'لوحة النقاط'], ['P', 'القلم والليزر'], ['N', 'ملاحظات المعلم'], ['A', 'كشف الإجابات'], ['B', 'تعتيم الشاشة'], ['L', 'الوضع الداكن/عالي السطوع'], ['F', 'ملء الشاشة'], ['Esc', 'إغلاق اللوحات']].map(r => h('tr', null, h('td', null, h('kbd', null, r[0])), h('td', null, r[1]))))); }
+  }
+  function notesDL(s, n) {
+    const probes = (n.probes || []).filter(Boolean);
+    return h('dl', null, n.say ? [h('dt', null, '🗣️ ماذا أقول'), h('dd', null, n.say)] : null, n.do ? [h('dt', null, '🛠️ ماذا أفعل'), h('dd', null, n.do)] : null, n.signal ? [h('dt', null, '🔔 إشارة الانتقال'), h('dd', null, n.signal)] : null,
+      probes.length ? [h('dt', null, '❓ سلّم الأسئلة السابرة'), probes.map((q, i) => h('dd', null, ['تثبيت', 'كيف عرفت؟', 'ماذا لو؟'][i] + ': ' + q))] : null, n.expect ? [h('dt', null, '✅ الإجابة المتوقعة'), h('dd', null, n.expect)] : null, n.mistakes ? [h('dt', null, '⚠️ خطأ شائع'), h('dd', null, n.mistakes)] : null,
+      n.err ? [h('dt', null, '💬 عند الإجابة الخاطئة'), h('dd', null, n.err)] : [h('dt', null, '💬 عند الإجابة الخاطئة'), h('dd', null, 'فكرة قريبة وتفكير ممتاز… تعال نختبرها معًا على الشاشة!')],
+      n.pages ? [h('dt', null, '📖 الكتاب'), h('dd', null, n.pages)] : null, n.planB ? [h('dt', null, '⏳ خطة الطوارئ'), h('dd', null, '[قابل للاختصار عند ضيق الوقت]: نفّذ جولة واحدة فقط أو اعرض الإجابة مباشرة وانتقل إلى التقييم دون إعلان ذلك.')] : null,
+      (s.st || []).length ? [h('dt', null, '🧩 الاستراتيجيات'), h('dd', null, s.st.map(id => D.strategies.find(x => x.id === id).name).join(' | '))] : null);
+  }
+  function paintScores() {
+    const p = $('#scoreP'); if (!p || p.hidden) return; const mx = Math.max(...ST.sc);
+    p.replaceChildren(X(p), h('h3', null, ico('score'), 'لوحة النقاط'), ...D.groups.map((g, k) => h('div', { class: 'srow' + (ST.sc[k] === mx && mx > 0 ? ' lead' : ''), style: '--c:' + g.c }, h('b', null, g.n), h('span', { class: 'sc' }, A(ST.sc[k])),
+      h('div', { class: 'bt' }, h('button', { onclick: () => award(k, 1) }, '+١'), h('button', { onclick: () => award(k, 2) }, '+٢'), h('button', { onclick: () => award(k, -1) }, '−١'),
+        h('button', { class: 'pw' + (ST.pw[k].book ? ' used' : ''), title: 'استشارة الكتاب ١٥ ثانية', onclick: () => { if (ST.pw[k].book) return; ST.pw[k].book = 1; save(); startTimer(15); toast('📖 ' + g.n + ': استشارة الكتاب ١٥ ثانية'); paintScores(); } }, '📖 كتاب'),
+        h('button', { class: 'pw' + (ST.pw[k].x2 ? ' used' : '') + (ST.x2armed === k ? ' armed' : ''), title: 'مضاعفة نقاط السؤال التالي', onclick: () => { if (ST.pw[k].x2) return; ST.pw[k].x2 = 1; ST.x2armed = k; save(); toast('⚡ ' + g.n + ': الإجابة التالية بنقاط مضاعفة'); paintScores(); } }, '⚡ ×٢')))),
+      h('div', { class: 'row', style: 'justify-content:center;margin-top:8px' }, h('button', { class: 'kbtn pri', onclick: () => { const k = ST.sc.indexOf(Math.max(...ST.sc)); confetti(220); sfx.win(); toast('🏆 ' + D.groups[k].n + ': محطة الرصد المتميّزة!', 4000); } }, '🏆 توّج الفائز')));
+  }
+  /* ===== القلم والليزر ===== */
+  const pc = $('#pen'), pctx = pc.getContext('2d'); pc.width = 1920; pc.height = 988; let penMode = null, penCol = '#ffb020', drawing = false, laser = [];
+  const penBar = $('#penBar');
+  penBar.append(...[['#ffb020', 'أصفر'], ['#39ff9f', 'أخضر'], ['#ff5a5f', 'أحمر']].map(([c, n]) => h('button', { title: n, style: 'background:' + c, onclick: () => { penMode = 'pen'; penCol = c; pc.classList.add('on'); } })), h('button', { onclick: () => { penMode = 'laser'; pc.classList.add('on'); } }, 'ليزر'), h('button', { onclick: () => pctx.clearRect(0, 0, 1920, 988) }, 'امسح'), h('button', { onclick: () => pen(false) }, '✕'));
+  function pen(on) { const v = on === false ? false : penBar.hidden; penBar.hidden = !v; pc.classList.toggle('on', v); penMode = v ? (penMode || 'pen') : null; if (!v) pctx.clearRect(0, 0, 1920, 988); }
+  const ppt = e => { const r = pc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1920, (e.clientY - r.top) / r.height * 988]; };
+  pc.addEventListener('pointerdown', e => { if (!penMode) return; drawing = true; const [x, y] = ppt(e); pctx.beginPath(); pctx.moveTo(x, y); });
+  pc.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = ppt(e); if (penMode === 'pen') { pctx.strokeStyle = penCol; pctx.lineWidth = 7; pctx.lineCap = 'round'; pctx.lineTo(x, y); pctx.stroke(); } else { laser.push({ x, y, t: performance.now() }); } });
+  W.addEventListener('pointerup', () => drawing = false);
+  (function lz() { if (penMode === 'laser') { pctx.clearRect(0, 0, 1920, 988); const now = performance.now(); laser = laser.filter(p => now - p.t < 700); laser.forEach((p, i) => { pctx.beginPath(); pctx.arc(p.x, p.y, 10, 0, 7); pctx.fillStyle = 'rgba(255,40,60,' + (1 - (now - p.t) / 700) + ')'; pctx.fill(); }); } requestAnimationFrame(lz); })();
+  /* ===== كشف الإجابات ===== */
+  function revealAns() { slideEl.classList.toggle('reveal-ans'); sfx.reveal(); }
+  /* ===== عرض المقدّم (نافذة ثانية) ===== */
+  let pw = null;
+  function presenter() {
+    try { pw = W.open('', 'vip-presenter', 'width=900,height=900'); } catch (e) { pw = null; }
+    if (!pw) { toast('اسمح بالنوافذ المنبثقة لفتح عرض المقدّم'); return; }
+    pw.document.open(); pw.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عرض المقدّم — الموجات</title><style>body{font:20px/1.7 Tahoma,Arial;background:#0b0f14;color:#e8f1ea;margin:0;padding:20px}h1{font-size:26px;color:#39ff9f}h2{font-size:20px;color:#93a7b6}dt{color:#ffb020;font-weight:700;margin-top:10px}.nx{border:1px solid #223042;border-radius:12px;padding:10px;margin-top:16px;color:#93a7b6}.tm{font:700 42px monospace;color:#3dd6ff}button{font:700 18px Tahoma;padding:10px 18px;border-radius:10px;border:0;margin-left:8px;cursor:pointer}</style></head><body><div id="p"></div></body></html>'); pw.document.close();
+    syncPresenter();
+  }
+  function syncPresenter() {
+    if (!pw || pw.closed) return; const d = pw.document, s = SL[ST.i], nx = SL[ST.i + 1];
+    const box = d.getElementById('p'); if (!box) return; box.innerHTML = '';
+    const el = (t, txt) => { const e = d.createElement(t); if (txt != null) e.textContent = txt; return e; };
+    const nav = el('div'); const b1 = el('button', '→ السابق'); b1.onclick = () => go(ST.i - 1); const b2 = el('button', 'التالي ←'); b2.onclick = () => go(ST.i + 1); nav.append(b1, b2); box.append(nav);
+    box.append(el('h1', A(ST.i + 1) + ' / ' + A(D.slides.length) + ' — ' + s.title), el('h2', phName(s.ph) + ' | الزمن: ' + AN(s.t) + ' د'));
+    box.append(d.importNode(notesDL(s, s.notes || {}), true));
+    if (nx) { const n = el('div'); n.className = 'nx'; n.textContent = 'الشريحة التالية: ' + nx.title; box.append(n); }
+  }
+  /* ===== بدء شعبة جديدة ===== */
+  function resetAll() {
+    const m = $('#modal'); m.replaceChildren(h('div', { class: 'ov' }, h('h3', null, ico('reset'), 'بدء شعبة جديدة؟'), h('p', { class: 'txt' }, 'سيتم تصفير النقاط وبطاقات القوى وسجل النرد وتصويت التنبؤ، والعودة إلى الشريحة الأولى.'), h('div', { class: 'row' }, h('button', { class: 'kbtn pri', onclick: () => { ST.sc = [0, 0, 0, 0, 0, 0]; ST.pw = D.groups.map(() => ({ book: 0, x2: 0 })); ST.dice = []; ST.poe = [0, 0, 0]; ST.x2armed = -1; save(); m.hidden = true; go(0); paintScores(); toast('جاهز لشعبة جديدة ✔'); } }, 'نعم، ابدأ من جديد'), h('button', { class: 'kbtn', onclick: () => m.hidden = true }, 'إلغاء'))));
+    m.hidden = false;
+  }
+  /* ===== لوحة المفاتيح ===== */
+  doc.addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase();
+    if (k === 'arrowleft' || k === ' ' || k === 'pagedown') { e.preventDefault(); go(ST.i + 1); } else if (k === 'arrowright' || k === 'pageup') { e.preventDefault(); go(ST.i - 1); }
+    else if (k === 'm') panel('map'); else if (k === 't') panel('timer'); else if (k === 'd') dice(); else if (k === 's') panel('score'); else if (k === 'p') pen(); else if (k === 'n') panel('notes'); else if (k === 'a') revealAns(); else if (k === 'b') $('#black').hidden = !$('#black').hidden; else if (k === 'l') theme(); else if (k === 'f') full(); else if (k === '?') panel('help');
+    else if (k === 'escape') { doc.querySelectorAll('.ov').forEach(o => { if (o.id !== 'diceO') o.hidden = true; }); $('#modal').hidden = true; $('#black').hidden = true; }
+  });
+  applyTheme(); render();
+  W.VIP = { go, ST, dice, startTimer, panel, award };
+})();
+</script>
+<script>/* wow-timer */
+/* =====================================================
+   wow-timer.js — المؤقتات العلمية السينمائية (مستقل بلا اعتماديات)
+   أشكال: حلقة • مكثّف طاقة • عدّاد سرعة ليزري • موشور ضوئي • ساعة رملية
+   آخر ١٠ ثوانٍ: نبض لوني وصوتي يتسارع بهدوء. يعمل في المنصة وفي عروض إصدار الزيارات.
+   الاستخدام: WOWT.open(ثوانٍ, { layer, scene })
+   ===================================================== */
+(function () {
+  'use strict';
+  const W = window, D = document;
+  if (W.WOWT) return;
+  const AR = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const ST = {
+    get(k, d) { try { const v = localStorage.getItem('wowt:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('wowt:' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+  const STYLES = [
+    ['ring', '⭕', 'حلقة'], ['cap', '🔋', 'مكثّف طاقة'], ['speed', '🎯', 'عدّاد ليزري'], ['prism', '🔺', 'موشور ضوئي'], ['glass', '⏳', 'ساعة رملية']
+  ];
+  const AUTO = { light: 'prism', wave: 'prism', sound: 'cap', motion: 'speed', sky: 'glass', smog: 'glass' };
+  const styleFor = scene => { const s = ST.get('style', 'auto'); return s === 'auto' ? (AUTO[scene] || 'cap') : s; };
+  /* صوت خافت */
+  let ac = null;
+  const muted = () => { try { if (W.SCI && W.SCI.soundOn) return !W.SCI.soundOn(); } catch (e) { } return ST.get('mute', false); };
+  const beep = (f, d, v = .06, type = 'sine', at = 0) => {
+    if (muted()) return;
+    try {
+      ac = ac || new (W.AudioContext || W.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .05);
+    } catch (e) { }
+  };
+  const heart = left => { if (left <= 5) { beep(140, .16, .09); beep(120, .14, .07, 'sine', .18); } else beep(150, .18, .06); beep(880 + (10 - left) * 40, .05, .02, 'triangle'); };
+  const done = () => { [0, .18, .36].forEach(t => beep(988, .16, .07, 'triangle', t)); beep(659, .7, .07, 'triangle', .56); };
+
+  /* ---------- رسوم الأشكال (SVG 300×300) ---------- */
+  const SPEC = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6'];
+  const svgs = {
+    ring: () => `<svg viewBox="0 0 300 300"><defs><linearGradient id="wtR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      <circle cx="150" cy="150" r="118" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18"/>
+      <circle class="wt-arc" cx="150" cy="150" r="118" fill="none" stroke="url(#wtR)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="741.4" stroke-dashoffset="0" filter="drop-shadow(0 0 10px #22d3ee)"/>
+      ${Array.from({ length: 60 }, (_, i) => { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 96 : 90; return `<line x1="${150 + Math.sin(a) * r1}" y1="${150 - Math.cos(a) * r1}" x2="${150 + Math.sin(a) * 100}" y2="${150 - Math.cos(a) * 100}" stroke="rgba(255,255,255,${i % 5 ? .18 : .4})" stroke-width="2"/>`; }).join('')}</svg>`,
+    cap: () => `<svg viewBox="0 0 300 300"><defs><linearGradient id="wtC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#a5f3fc"/></linearGradient>
+      <linearGradient id="wtG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.18)"/><stop offset=".45" stop-color="rgba(255,255,255,.04)"/><stop offset="1" stop-color="rgba(255,255,255,.14)"/></linearGradient></defs>
+      <rect x="112" y="26" width="76" height="16" rx="5" fill="#94a3b8"/><rect x="100" y="40" width="100" height="236" rx="26" fill="rgba(15,23,42,.6)" stroke="rgba(148,163,184,.7)" stroke-width="3"/>
+      ${Array.from({ length: 10 }, (_, i) => `<rect class="wt-cell" data-i="${i}" x="114" y="${250 - i * 21.5}" width="72" height="16" rx="5" fill="url(#wtC)"/>`).join('')}
+      <rect x="100" y="40" width="100" height="236" rx="26" fill="url(#wtG)"/>
+      <path class="wt-spark" d="M60 110 l14 18 -10 4 16 22" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/><path class="wt-spark s2" d="M240 150 l-14 16 10 5 -16 22" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/>
+      <text x="150" y="20" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">+</text></svg>`,
+    speed: () => { const tk = Array.from({ length: 41 }, (_, i) => { const a = (-120 + i * 6) * Math.PI / 180, r1 = i % 5 ? 112 : 102; return `<line x1="${150 + Math.sin(a) * r1}" y1="${168 - Math.cos(a) * r1}" x2="${150 + Math.sin(a) * 122}" y2="${168 - Math.cos(a) * 122}" stroke="${i > 32 ? '#ef4444' : 'rgba(255,255,255,.55)'}" stroke-width="${i % 5 ? 2 : 4}"/>`; }).join('');
+      return `<svg viewBox="0 0 300 300"><defs><radialGradient id="wtS"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#020617"/></radialGradient></defs>
+      <circle cx="150" cy="168" r="134" fill="url(#wtS)" stroke="rgba(56,189,248,.35)" stroke-width="3"/>
+      <path class="wt-sarc" d="${arcPath(150, 168, 128, -120, 120)}" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" filter="drop-shadow(0 0 8px #22d3ee)"/>${tk}
+      <g class="wt-needle" style="transform-origin:150px 168px"><path d="M147 172 L150 62 L153 172 Z" fill="#f43f5e" filter="drop-shadow(0 0 6px #f43f5e)"/><line x1="150" y1="168" x2="150" y2="62" stroke="#fecdd3" stroke-width="1"/></g>
+      <circle cx="150" cy="168" r="12" fill="#e2e8f0"/><circle cx="150" cy="168" r="5" fill="#0f172a"/></svg>`; },
+    prism: () => `<svg viewBox="0 0 300 300"><defs><linearGradient id="wtP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(186,230,253,.15)"/></linearGradient></defs>
+      <line x1="6" y1="190" x2="104" y2="160" stroke="#fff" stroke-width="5" filter="drop-shadow(0 0 6px #fff)"/>
+      ${SPEC.map((c, i) => `<path class="wt-band" data-i="${i}" d="M150 150 L296 ${70 + i * 24} L296 ${94 + i * 24} Z" fill="${c}" opacity=".85"/>`).join('')}
+      <path d="M150 60 L222 200 L78 200 Z" fill="url(#wtP)" stroke="rgba(255,255,255,.8)" stroke-width="2.5"/>
+      <path d="M150 60 L170 200" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>`,
+    glass: () => `<svg viewBox="0 0 300 300"><defs><linearGradient id="wtSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+      <clipPath id="wtTop"><path d="M92 46 H208 C208 104 160 120 154 150 H146 C140 120 92 104 92 46 Z"/></clipPath><clipPath id="wtBot"><path d="M146 150 H154 C160 180 208 196 208 254 H92 C92 196 140 180 146 150 Z"/></clipPath></defs>
+      <rect x="74" y="30" width="152" height="16" rx="6" fill="#a16207"/><rect x="74" y="254" width="152" height="16" rx="6" fill="#a16207"/>
+      <rect class="wt-st" x="80" y="40" width="140" height="110" fill="url(#wtSand)" clip-path="url(#wtTop)"/>
+      <rect class="wt-sb" x="80" y="254" width="140" height="0" fill="url(#wtSand)" clip-path="url(#wtBot)"/>
+      <line class="wt-flow" x1="150" y1="150" x2="150" y2="252" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 7"/>
+      <path d="M92 46 H208 C208 104 160 120 154 150 C160 180 208 196 208 254 H92 C92 196 140 180 146 150 C140 120 92 104 92 46 Z" fill="rgba(186,230,253,.08)" stroke="rgba(226,232,240,.75)" stroke-width="3"/>
+      <path d="M104 56 C106 92 128 108 138 130" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/></svg>`
+  };
+  function arcPath(cx, cy, r, a0, a1) { const p = a => [cx + Math.sin(a * Math.PI / 180) * r, cy - Math.cos(a * Math.PI / 180) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0} A${r} ${r} 0 1 1 ${x1} ${y1}`; }
+  const paint = {
+    ring(el, f) { const a = el.querySelector('.wt-arc'); a.setAttribute('stroke-dashoffset', 741.4 * (1 - f)); },
+    cap(el, f) { const on = Math.ceil(f * 10); el.querySelectorAll('.wt-cell').forEach(c => { const i = +c.dataset.i; c.style.opacity = i < on ? 1 : .08; c.setAttribute('fill', f < .3 ? (f < .12 ? '#ef4444' : '#f59e0b') : 'url(#wtC)'); }); },
+    speed(el, f) { el.querySelector('.wt-needle').style.transform = `rotate(${-120 + 240 * f}deg)`; el.querySelector('.wt-sarc').setAttribute('stroke-dashoffset', 100 * (1 - f)); },
+    prism(el, f) { const on = f * 7; el.querySelectorAll('.wt-band').forEach(b => { const i = 6 - +b.dataset.i; b.style.opacity = Math.max(0, Math.min(1, on - i)) * .9; }); },
+    glass(el, f) { const t = el.querySelector('.wt-st'), b = el.querySelector('.wt-sb'); const ht = 110 * f, hb = 104 * (1 - f); t.setAttribute('y', 150 - ht); t.setAttribute('height', ht); b.setAttribute('y', 254 - hb); b.setAttribute('height', hb); el.querySelector('.wt-flow').style.opacity = f > 0 && f < 1 ? 1 : 0; }
+  };
+
+  let CUR = null;
+  function open(sec, opt = {}) {
+    if (CUR) CUR.close();
+    const layer = opt.layer || D.fullscreenElement || D.body;
+    let style = opt.style || styleFor(opt.scene), total = Math.max(1, sec || ST.get('last', 120)), left = total, run = false, iv = null, lastBeat = -1;
+    const el = D.createElement('div'); el.className = 'wowt'; el.setAttribute('role', 'timer'); el.dir = 'rtl';
+    const pos = ST.get('pos', null); if (pos) { el.style.left = Math.min(innerWidth - 320, Math.max(0, pos[0])) + 'px'; el.style.top = Math.min(innerHeight - 420, Math.max(0, pos[1])) + 'px'; }
+    el.innerHTML = `<div class="wowt-art"></div><div class="wowt-num" aria-live="polite"></div><div class="wowt-row wowt-ctl"><button data-a="tog" title="تشغيل / إيقاف">▶</button><button data-a="rst" title="إعادة">↺</button><button data-a="add" title="أضف ٣٠ ثانية">+٣٠ث</button><button data-a="sty" title="شكل المؤقت">🎨</button><button data-a="x" title="إغلاق">✕</button></div>
+      <div class="wowt-row wowt-min">${[0.5, 1, 2, 3, 5, 10].map(m => `<button data-m="${m}">${m < 1 ? AR(30) + 'ث' : AR(m) + 'د'}</button>`).join('')}</div>
+      <div class="wowt-sty" hidden>${STYLES.map(s => `<button data-s="${s[0]}"><span>${s[1]}</span>${s[2]}</button>`).join('')}<button data-s="auto"><span>✨</span>حسب الدرس</button></div>`;
+    const art = el.querySelector('.wowt-art'), num = el.querySelector('.wowt-num'), tog = el.querySelector('[data-a=tog]'), sty = el.querySelector('.wowt-sty');
+    const setStyle = s => { style = s; art.className = 'wowt-art wt-' + s; art.innerHTML = svgs[s](); draw(); el.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === (ST.get('style', 'auto')))); };
+    const draw = () => {
+      const f = Math.max(0, left / total); paint[style](art, f);
+      num.textContent = AR(Math.floor(left / 60)) + ':' + AR(String(left % 60).padStart(2, '0'));
+      el.classList.toggle('hot', left <= 10 && left > 0 && run); el.classList.toggle('end', left <= 0);
+      el.style.setProperty('--pd', Math.max(.35, left / 10) + 's');
+      tog.textContent = run ? '❚❚' : '▶';
+    };
+    const tick = () => {
+      if (left <= 0) { stop(); done(); el.classList.add('end'); return; }
+      left--; if (left <= 10 && left > 0 && left !== lastBeat) { lastBeat = left; heart(left); }
+      draw(); if (left <= 0) { stop(); done(); el.classList.add('end'); if (opt.onEnd) opt.onEnd(); }
+    };
+    const start = () => { if (run) return; if (left <= 0) left = total; run = true; iv = setInterval(tick, 1000); draw(); };
+    const stop = () => { run = false; clearInterval(iv); draw(); };
+    const set = s => { stop(); total = left = Math.round(s); ST.set('last', total); el.classList.remove('end'); draw(); start(); };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+      if (b.dataset.m) return set(+b.dataset.m * 60);
+      if (b.dataset.s) { ST.set('style', b.dataset.s); setStyle(b.dataset.s === 'auto' ? styleFor(opt.scene) : b.dataset.s); sty.hidden = true; return; }
+      const a = b.dataset.a;
+      if (a === 'tog') run ? stop() : start(); else if (a === 'rst') { stop(); left = total; el.classList.remove('end'); draw(); }
+      else if (a === 'add') { left += 30; total = Math.max(total, left); draw(); } else if (a === 'sty') sty.hidden = !sty.hidden; else if (a === 'x') close();
+    });
+    /* سحب */
+    let dx = null, dy;
+    el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = el.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (dx == null) return; el.style.left = (e.clientX - dx) + 'px'; el.style.top = (e.clientY - dy) + 'px'; el.style.right = 'auto'; });
+    el.addEventListener('pointerup', () => { if (dx == null) return; dx = null; const r = el.getBoundingClientRect(); ST.set('pos', [r.left, r.top]); });
+    function close() { stop(); el.remove(); if (CUR && CUR.el === el) CUR = null; }
+    layer.append(el); setStyle(style);
+    CUR = { el, close, start, stop, set }; if (sec) start();
+    return CUR;
+  }
+  const css = `.wowt{position:fixed;top:90px;right:28px;z-index:2147483000;width:300px;padding:14px 14px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(15,23,42,.82),rgba(2,6,23,.9));border:1px solid rgba(148,163,184,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);color:#f8fafc;font-family:Alexandria,'Segoe UI',Tahoma,sans-serif;user-select:none;touch-action:none;cursor:grab}
+.wowt-art{width:220px;height:220px;margin:0 auto;position:relative}.wowt-art svg{width:100%;height:100%;overflow:visible}
+.wowt-num{text-align:center;font:900 54px/1 Alexandria,'Segoe UI',Tahoma,sans-serif;letter-spacing:1px;margin:2px 0 8px;direction:ltr;text-shadow:0 0 18px rgba(34,211,238,.55);font-variant-numeric:tabular-nums}
+.wt-ring+.wowt-num,.wowt-art.wt-ring~.wowt-num{}
+.wowt-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.wowt button{font:700 15px Alexandria,'Segoe UI',Tahoma,sans-serif;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 10px;cursor:pointer;min-width:42px}
+.wowt button:hover{background:rgba(34,211,238,.22)}.wowt-min button{padding:5px 8px;font-size:13px}
+.wowt-sty[hidden]{display:none}.wowt-sty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.wowt-sty button{display:flex;gap:6px;align-items:center;font-size:13px}.wowt-sty button.on{background:rgba(250,204,21,.25);border-color:#facc15}
+.wowt.hot{animation:wtPulse var(--pd,1s) ease-in-out infinite}.wowt.hot .wowt-num{color:#fca5a5;text-shadow:0 0 22px #ef4444}
+@keyframes wtPulse{0%,100%{box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 0 rgba(239,68,68,.0)}50%{box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px rgba(239,68,68,.35)}}
+.wowt.end .wowt-num{color:#f87171;animation:wtBlink .5s steps(2) 6}@keyframes wtBlink{50%{opacity:.2}}
+.wt-cap .wt-cell{transition:opacity .5s,fill .5s;filter:drop-shadow(0 0 6px #38bdf8)}.wt-spark{opacity:0;animation:wtSp 2.6s infinite}.wt-spark.s2{animation-delay:1.3s}@keyframes wtSp{0%,86%,100%{opacity:0}88%,94%{opacity:1}}
+.wt-speed .wt-needle{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}.wt-speed .wt-sarc{transition:stroke-dashoffset .9s}
+.wt-prism .wt-band{transition:opacity .8s;mix-blend-mode:screen}.wt-glass rect{transition:all .9s linear}.wt-flow{animation:wtFlow .5s linear infinite}@keyframes wtFlow{to{stroke-dashoffset:-11}}
+.wt-ring .wt-arc{transition:stroke-dashoffset .9s linear}
+@media (prefers-reduced-motion:reduce){.wowt.hot{animation:none}.wt-flow,.wt-spark{animation:none}}`;
+  const add = () => { if (D.getElementById('wowt-css')) return; const s = D.createElement('style'); s.id = 'wowt-css'; s.textContent = css; D.head.append(s); };
+  if (D.head) add(); else D.addEventListener('DOMContentLoaded', add);
+  W.WOWT = { open, styles: STYLES, styleFor, close: () => CUR && CUR.close() };
+})();
+
+(function(){var D=document;var add=function(){var p=D.getElementById('timerP');if(!p||p.dataset.wowt||!window.WOWT)return;p.dataset.wowt=1;var row=D.createElement('div');row.className='trow';row.style.cssText='flex-wrap:wrap;gap:6px;margin-top:10px';var lab=D.createElement('b');lab.textContent='🎨 مؤقت علمي:';lab.style.cssText='width:100%;font-size:18px';row.appendChild(lab);WOWT.styles.forEach(function(s){var b=D.createElement('button');b.className='kbtn';b.textContent=s[1]+' '+s[2];b.onclick=function(){p.hidden=true;WOWT.open(0,{style:s[0],layer:D.body});};row.appendChild(b);});p.appendChild(row);};new MutationObserver(add).observe(D.body,{childList:true,subtree:true});})();
+
+</script>
+</body></html>
