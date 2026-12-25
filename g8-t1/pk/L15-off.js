@@ -1,0 +1,1 @@
+(window.VO??={}).L15={"title": "الكسوف والخسوف والمد والجزر", "order": ["cur", "core", "stage", "sc-tx4", "sc-ch", "sc-sp", "sc-sp2", "eng", "L15"]};

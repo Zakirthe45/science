@@ -1,0 +1,1 @@
+(window.VO??={}).L17={"title": "المناظير ورصد الكون", "order": ["cur", "core", "stage", "sc-tx4", "sc-tx5", "sc-ch", "sc-sp", "sc-sp2", "eng", "L17"]};

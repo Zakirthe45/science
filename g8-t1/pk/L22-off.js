@@ -1,0 +1,1 @@
+(window.VO??={}).L22={"title": "الطفو ومبدأ أرخميدس ومبدأ باسكال", "order": ["cur", "core", "stage", "sc-tx4", "sc-ch", "sc-bio", "sc-mat", "sc-mat2", "sc-mat3", "eng", "L22"]};

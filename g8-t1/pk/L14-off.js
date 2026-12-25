@@ -1,0 +1,1 @@
+(window.VO??={}).L14={"title": "حركة الأرض والفصول وأطوار القمر", "order": ["cur", "core", "stage", "sc-tx4", "sc-ch", "sc-sp", "sc-sp2", "eng", "L14"]};

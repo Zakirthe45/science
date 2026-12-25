@@ -1,0 +1,1 @@
+(window.VO??={}).L06={"title": "القلب والأوعية ودورات الدم", "order": ["cur", "core", "stage", "sc-tx4", "sc-ch", "sc-bio", "sc-bio2", "eng", "L06"]};
