@@ -1,0 +1,4 @@
+.forT{display:block;font:700 clamp(20px,4.6vw,34px)/1.5 Alexandria,Tahoma,sans-serif;color:var(--pearl)}
+.tip{margin-top:32px;font-size:18px;font-weight:500}
+.tip a{color:var(--red);font-weight:500}
+@media (max-width:560px){.tip{font-size:16px;margin-top:22px}}
