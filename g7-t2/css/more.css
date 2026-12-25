@@ -1,0 +1,57 @@
+/* ===== أقسام إضافية: التدريب، الاستوديو، الاختبارات، التحليل ===== */
+.mp .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.mp .ccard{padding:1.2rem 1.3rem;margin-bottom:1rem}
+.mp .big{font-family:var(--fh);font-size:2.4rem;font-weight:900;color:var(--c1);margin:.2rem 0}
+.mp .big small{font-size:1rem;color:var(--mute)}
+.mp .chainb{font-family:var(--fh);margin:.8rem 0;color:var(--c2)}
+.mp .rescard{padding:1.4rem;text-align:center;margin-top:.8rem}
+.mp .srow{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.mp .srow b{flex:1 1 10rem}
+.mp .chk{display:grid;gap:.4rem;max-height:18rem;overflow:auto}
+.mp .chk label{display:flex;gap:.5rem;align-items:center;min-height:36px}
+.mp .chk input{width:20px;height:20px}
+.mp .fcard{display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;width:100%;min-height:200px;padding:1.4rem;text-align:center;color:var(--ink);cursor:pointer;font-size:1.2rem}
+.mp .fcard b{font-family:var(--fh);font-size:1.7rem;color:var(--c1)}
+.mp .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.8rem;margin:.8rem 0}
+.mp .gc{padding:1rem;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.mp .gn{font-family:var(--fh);font-size:2rem;margin:.2rem 0}
+.mp .bdg{display:flex;flex-wrap:wrap;gap:.5rem}
+.mp .bd{padding:.4rem .8rem;border-radius:99px;border:1px dashed var(--line);color:var(--dim)}
+.mp .bd.on{border-style:solid;color:var(--ink);background:var(--glass2)}
+.mp .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.mp .stamp{padding:.8rem;border-radius:16px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;color:var(--mute)}
+.mp .stamp.on{border:2px solid var(--ok);color:var(--ink);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.mp .stamp em{font-style:normal;font-weight:700}
+.mp .exs{background:#fff;color:#111;border-radius:12px;padding:1.4rem;margin:1rem 0;font-size:1rem}
+.mp .exs header h3{margin:.4rem 0;color:#111}
+.mp .exs ul{list-style:none;padding:0 1rem;display:grid;gap:.15rem}
+.mp .exs ol>li{margin:.8rem 0;break-inside:avoid}
+.mp .exk{padding:.6rem 1rem;background:var(--glass);border-radius:12px}
+.mp table.rt{width:100%;border-collapse:collapse}
+.mp table.rt th,.mp table.rt td{padding:.4rem .6rem;border:1px solid var(--line);text-align:start}
+@media(max-width:860px){.mp .cgrid{grid-template-columns:1fr}}
+@media print{body:not(.printing) *{visibility:hidden}.mp .exs,.mp .exs *,.mp .exk,.mp .exk *,.mp .ccard table,.mp .ccard table *{visibility:visible}.mp .exs{position:static;box-shadow:none;border:none;break-after:page}.mp .pb{break-after:page}.top,.foot,#toast{display:none!important}}
+
+/* ===== أقسام الفئة ب ===== */
+.mp .qacard h3{font-size:1.5rem;margin:.4rem 0}.mp .big2{font-size:1.3rem;line-height:1.7}
+.mp .ans{margin-top:.8rem;padding:.8rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.mp .chips{display:flex;flex-wrap:wrap;gap:.4rem}.mp .chip{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.15)}
+.mp details{margin:.4rem 0;padding:.5rem .8rem;border-radius:12px;background:var(--glass)}.mp summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.mp .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}.mp .tm{text-align:center}.mp .tm.on{outline:3px solid var(--c1)}
+.mp .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.mp .mgrid .btn{display:flex;width:100%;margin-bottom:.5rem;text-align:start;height:auto;white-space:normal}.mp .btn.ok{background:color-mix(in srgb,var(--ok) 35%,transparent);border-color:var(--ok)}
+.mp .qrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}.mp .qrc{padding:.8rem;border-radius:14px;background:#fff;color:#111a3d;text-align:center;break-inside:avoid}.mp .qrs svg{width:100%;height:auto;max-width:150px}
+.mp .pace th,.mp .pace td{text-align:center}.mp .pace input{width:22px;height:22px}
+.mp .ln{border-bottom:1px solid #889;height:2rem;margin:0}
+.filmw .film{min-height:60vh;display:grid;place-items:center;padding:2rem;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--u1) 25%,#0b1230),color-mix(in srgb,var(--u2) 20%,#0b1230));text-align:center}
+.filmw .fs{animation:fin .7s ease both;max-width:60rem}.filmw .fs h2{font-size:clamp(1.8rem,4vw,3rem);margin:.4rem 0}.filmw .fs p{font-size:clamp(1.2rem,2.6vw,2rem);line-height:1.8}.filmw .fs small{letter-spacing:.05em;color:var(--u1);font-size:1.1rem}
+.filmw .fbar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:.8rem 0;overflow:hidden}.filmw .fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--u1),var(--u2))}
+@keyframes fin{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.filmw .fs{animation:none}}
+@media (max-width:640px){.mp .mgrid{grid-template-columns:1fr}}
+@media print{.noprint{display:none!important}.mp .qrc{border:1px solid #999}body:not(.printing) .mp .booklet .a4,body:not(.printing) .mp .booklet .a4 *{visibility:visible}}
+.mp .ky{display:inline-block;margin-inline-end:.4rem;unicode-bidi:isolate}
+.mp .cardg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;margin:1rem 0}
+.mp .acard{position:relative;aspect-ratio:1;background:#fff;color:#000;border:2px solid #000;border-radius:10px;display:grid;place-items:center;break-inside:avoid;padding:1.6rem}
+.mp .acard .cq svg{width:100%;height:auto;display:block}.mp .acard b{position:absolute;bottom:2px;inset-inline:0;text-align:center;font-size:.7rem}
+.mp .acard>span{position:absolute;font:900 1.3rem sans-serif;color:#000}.mp .la{top:2px;left:50%;transform:translateX(-50%)}.mp .lb{left:6px;top:50%;transform:translateY(-50%) rotate(-90deg)}.mp .lc{bottom:14px;left:50%;transform:translateX(-50%) rotate(180deg)}.mp .ld{right:6px;top:50%;transform:translateY(-50%) rotate(90deg)}
+@media print{.mp .cardg{grid-template-columns:repeat(3,1fr)}}
