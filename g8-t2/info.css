@@ -1,0 +1,175 @@
+/* ===================== الإنفوجرافيك والملخصات البصرية ===================== */
+.ig-unit{display:grid;gap:14px;margin-bottom:10px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.ig-card{display:grid;grid-template-rows:auto 1fr;border-radius:22px;overflow:hidden;background:var(--pf-card);border:1px solid var(--pf-line);box-shadow:0 20px 40px -28px var(--uc);transition:transform .25s var(--pf-ease)}
+.ig-card:hover{transform:translateY(-4px)}
+.ig-thumb{position:relative;display:block;padding:0;border:0;background:#f8f7f3;cursor:zoom-in;aspect-ratio:10/7;overflow:hidden}
+.ig-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ig-thumb span{position:absolute;bottom:10px;inset-inline-start:10px;padding:5px 12px;border-radius:999px;background:rgba(10,10,30,.75);color:#fff;font-weight:700;font-size:14px;opacity:0;transition:.2s}
+.ig-thumb:hover span,.ig-thumb:focus span{opacity:1}
+.ig-cb{display:grid;gap:8px;padding:14px 16px 16px;border-top:4px solid var(--uc)}.ig-cb small{color:var(--pf-muted)}.ig-cb h3{font-size:19px}
+.ig-zoom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:3vh 3vw;background:rgba(4,6,20,.85);backdrop-filter:blur(6px)}
+.ig-zin{display:grid;gap:12px;max-width:min(1000px,94vw);max-height:94vh}.ig-zin img{max-width:100%;max-height:80vh;border-radius:14px;object-fit:contain;background:#fff}
+.ig-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ig-bar>b{font:800 19px var(--pf-f-head)}
+.pf-main:has(.ig-wrap){max-width:1240px}
+.ig-wrap{display:grid;justify-items:center}.ig-after{justify-content:center;margin-top:14px}
+
+/* ---------- الملصق نفسه (ورقة فاتحة بهوية الدرس) ---------- */
+.ig{--ink:#14172b;--mut:#4b5068;--paper:#fbfaf6;--line:#e4e1d8;
+  width:100%;max-width:1100px;font-size:18px;line-height:1.75;color:var(--ink);background:var(--paper);border-radius:26px;overflow:hidden;
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","DejaVu Sans",sans-serif;box-shadow:0 40px 90px -40px #000;direction:rtl;text-align:start}
+.ig *{box-sizing:border-box}
+.ig h1,.ig h2,.ig h3{font-family:inherit;margin:0;line-height:1.35;color:inherit}
+.ig b{font-weight:800}
+.ig:fullscreen{overflow:auto;border-radius:0;max-width:none}
+/* الغلاف */
+.ig-hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:1.4em;align-items:center;padding:2em 2em 1.8em;color:#fff;
+  background:var(--mot),radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--b) 55%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--a) 92%,#000) ,color-mix(in srgb,var(--a) 55%,#0b0b1e));}
+.ig-hero.v1{grid-template-columns:1fr;text-align:center;justify-items:center}
+.ig-hero.v1 .ig-hero-f{width:100%;max-width:760px}
+.ig-hero.v2 .ig-hero-f img{border-radius:50%;aspect-ratio:1;object-fit:cover;border:.4em solid rgba(255,255,255,.85)}
+.ig-hero-t{display:grid;gap:.6em}
+.ig-kick{display:flex;flex-wrap:wrap;gap:.4em}.ig-hero.v1 .ig-kick{justify-content:center}
+.ig-kick span{padding:.2em .8em;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:.78em;font-weight:700}
+.ig-hero h1{font-size:2.6em;font-weight:900;text-shadow:0 .08em .3em rgba(0,0,0,.35)}
+.ig-main{font-size:1.12em;line-height:1.75;margin:0;background:rgba(255,255,255,.12);border-inline-start:.3em solid var(--b);padding:.6em .9em;border-radius:.6em}
+.ig-goals{font-size:.92em}.ig-goals ol{margin:.3em 0 0;padding-inline-start:1.3em}.ig-goals li{margin:.15em 0}
+.ig-hero.v1 .ig-goals{text-align:start}
+.ig-hero-f{margin:0;display:grid;gap:.4em;justify-items:center}
+.ig-hero-f img{width:100%;max-height:22em;object-fit:contain;border-radius:1.1em;background:rgba(255,255,255,.94);padding:.4em;box-shadow:0 1em 2.4em -1em rgba(0,0,0,.55);transform:rotate(-1.2deg)}
+.ig-hero.v1 .ig-hero-f img{transform:none;max-height:18em}
+.ig-hero-f figcaption{font-size:.72em;opacity:.9}
+/* الأقسام */
+.ig-sec{position:relative;padding:1.4em 2em;border-top:1px solid var(--line)}
+.ig-sec:nth-of-type(even){background:linear-gradient(180deg,color-mix(in srgb,var(--a) 4%,transparent),transparent)}
+.ig-h{display:flex;align-items:center;gap:.5em;font-size:1.35em!important;font-weight:900;margin-bottom:.8em!important;color:color-mix(in srgb,var(--a) 75%,#000)!important}
+.ig-hi{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:.55em;background:color-mix(in srgb,var(--a) 14%,#fff);border:1px solid color-mix(in srgb,var(--a) 30%,#fff);font-size:.85em}
+/* خريطة المفاهيم */
+.ig-cm{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center;align-items:center;padding:.6em;border-radius:1.2em;background:var(--mot) ,color-mix(in srgb,var(--a) 5%,#fff)}
+.ig-cm-c{flex-basis:100%;text-align:center;font-weight:900;font-size:1.1em;color:#fff;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--b) 70%,var(--a)));padding:.4em 1em;border-radius:999px;justify-self:center;max-width:max-content;margin:0 auto .2em}
+.ig-cm-n{padding:.35em .9em;border-radius:999px;background:#fff;border:2px solid color-mix(in srgb,var(--a) calc(30% + var(--i) * 6%),var(--b));font-weight:700;font-size:.92em;box-shadow:0 .3em .8em -.5em color-mix(in srgb,var(--a) 50%,transparent)}
+/* الأفكار */
+.ig-ideas{display:grid;gap:1.1em}
+.ig-idea{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.2em;align-items:center;padding:1em;border-radius:1.2em;background:#fff;border:1px solid var(--line);box-shadow:0 .6em 1.6em -1.2em rgba(20,20,60,.35)}
+.ig-idea.alt{grid-template-columns:1.1fr .9fr}.ig-idea.alt figure{order:2}
+.ig-ideas.v1 .ig-idea{grid-template-columns:1fr}.ig-ideas.v1 .ig-idea figure img{max-height:17em}
+.ig-ideas.v2 .ig-idea{border-inline-start:.4em solid var(--a)}
+.ig-idea figure{margin:0;display:grid;gap:.3em;justify-items:center}
+.ig-idea figure img{width:100%;max-height:19em;object-fit:contain;border-radius:.8em;background:#f4f2ec}
+.ig-idea figcaption,.ig-cap{font-size:.7em;color:var(--mut)}
+.ig-idea h3{font-size:1.15em;font-weight:900;margin-bottom:.4em;color:color-mix(in srgb,var(--a) 70%,#000)}
+.ig-idea ul{list-style:none;margin:0;padding:0;display:grid;gap:.55em}
+.ig-idea li{display:grid;grid-template-columns:2em 1fr;gap:.5em;align-items:start}
+.ig-idea li i{font-style:normal;display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:.5em;background:color-mix(in srgb,var(--pc,var(--a)) 16%,#fff);border:1px solid color-mix(in srgb,var(--pc,var(--a)) 45%,#fff)}
+.ig-idea li>div>b{display:block;color:color-mix(in srgb,var(--pc,var(--a)) 70%,#000)}
+.ig-idea li span{font-size:.94em;color:var(--ink)}
+/* الرسم المسمّى */
+.ig-dg{display:grid;grid-template-columns:1.25fr .75fr;gap:1.2em;align-items:start}
+.ig-dg-img{position:relative;border-radius:1em;overflow:hidden;background:#f4f2ec;border:1px solid var(--line);line-height:0;width:fit-content;max-width:100%;justify-self:center}
+.ig-dg-img img{display:block;width:auto;max-width:100%;max-height:34em}
+.ig-pin{position:absolute;transform:translate(-50%,-50%);width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--pc,var(--a));color:#fff;font-weight:900;font-size:.85em;line-height:1;border:.15em solid #fff;box-shadow:0 .2em .6em rgba(0,0,0,.45)}
+.ig-legend{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
+.ig-legend li{display:grid;grid-template-columns:1.8em 1fr;gap:.5em;align-items:start;font-size:.92em}
+.ig-legend i{font-style:normal;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--pc,var(--a));color:#fff;font-weight:900;font-size:.85em}
+.ig-legend b{display:block}.ig-legend span{color:var(--mut);font-size:.92em}
+/* المصطلحات */
+.ig-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
+.ig-term{padding:.8em 1em;border-radius:1em;background:#fff;border:1px solid var(--line);border-top:.3em solid var(--a)}
+.ig-term:nth-child(3n+2){border-top-color:var(--b)}.ig-term:nth-child(3n){border-top-color:color-mix(in srgb,var(--a) 50%,var(--b))}
+.ig-tt{display:flex;flex-wrap:wrap;gap:.2em .6em;align-items:baseline}.ig-tt b{font-size:1.08em;color:color-mix(in srgb,var(--a) 70%,#000)}.ig-tt em{font-style:normal;font-size:.78em;color:var(--mut);font-family:"Segoe UI",Arial,"DejaVu Sans",sans-serif}
+.ig-term p{margin:.3em 0 0;font-size:.95em}
+/* الوظائف */
+.ig-fg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.8em}
+.ig-f{display:grid;gap:.3em;justify-items:center;text-align:center;padding:1em .8em;border-radius:1.1em;background:#fff;border:1px solid var(--line);box-shadow:inset 0 -.3em 0 color-mix(in srgb,var(--pc,var(--a)) 60%,#fff)}
+.ig-fi{display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;font-size:1.2em;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--pc,var(--a)),color-mix(in srgb,var(--pc,var(--a)) 50%,var(--b)))}
+.ig-f b{color:color-mix(in srgb,var(--pc,var(--a)) 70%,#000)}.ig-f p{margin:0;font-size:.88em;color:var(--mut)}
+/* المراحل */
+.ig-steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5em;counter-reset:s}
+.ig-steps li{position:relative;display:grid;gap:.2em;justify-items:center;text-align:center;padding:.9em .7em 1em;background:#fff;border:1px solid var(--line);border-radius:1em}
+.ig-steps li:not(:last-child)::after{content:"◀";position:absolute;inset-inline-end:-.75em;top:50%;transform:translateY(-50%);color:var(--a);font-size:1em;z-index:1}
+.ig-steps i{font-style:normal;display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--a);color:#fff;font-weight:900}
+.ig-steps b{color:color-mix(in srgb,var(--a) 70%,#000)}.ig-steps span{font-size:.88em;color:var(--mut)}
+.ig-proc.cyc .ig-steps{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto}
+.ig-proc.cyc .ig-steps li::after{content:"🔄";inset-inline-end:auto;inset-inline-start:-.6em;top:-.6em;transform:none;font-size:.8em}
+.ig-seql{list-style:none;margin:0;padding:0;display:grid;gap:.45em;position:relative}
+.ig-seql li{display:grid;grid-template-columns:2.2em 1fr;gap:.6em;align-items:center;padding:.45em .8em;border-radius:.8em;background:#fff;border:1px solid var(--line)}
+.ig-seql i{font-style:normal;display:grid;place-items:center;width:2em;height:2em;border-radius:.6em;background:color-mix(in srgb,var(--b) 70%,var(--a));color:#fff;font-weight:900}
+.ig-note{margin:.6em 0 0;font-size:.9em;color:var(--mut)}
+/* المقارنات */
+.ig-vs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.8em}
+.ig-vsc{border-radius:1.1em;overflow:hidden;background:#fff;border:2px solid color-mix(in srgb,var(--pc) 45%,#fff)}
+.ig-vsc h3{padding:.55em .9em;background:var(--pc);color:#fff;font-size:1.05em;text-align:center}
+.ig-vsc dl{margin:0;padding:.6em .9em;display:grid;grid-template-columns:auto 1fr;gap:.35em .8em}
+.ig-vsc dt{font-weight:800;color:color-mix(in srgb,var(--pc) 70%,#000)}.ig-vsc dd{margin:0}
+.ig-tab{width:100%;border-collapse:separate;border-spacing:0;border-radius:1em;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:.95em}
+.ig-tab th,.ig-tab td{padding:.55em .8em;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ig-tab thead th{background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 60%,var(--b)));color:#fff}
+.ig-tab tbody th{background:color-mix(in srgb,var(--a) 8%,#fff);color:color-mix(in srgb,var(--a) 70%,#000)}
+.ig-tab tr:last-child>*{border-bottom:0}
+/* العلاقات */
+.ig-rel-g{display:grid;grid-template-columns:1fr auto 1.2fr;gap:.8em;align-items:stretch}
+.ig-rq,.ig-ra{display:grid;gap:.3em;align-content:start;padding:.9em 1em;border-radius:1em;background:#fff;border:1px solid var(--line)}
+.ig-rq small,.ig-ra small{font-weight:800;color:var(--a);font-size:.78em}.ig-rq p,.ig-ra p{margin:0}
+.ig-ra{border-color:color-mix(in srgb,#16a34a 40%,#fff);background:color-mix(in srgb,#16a34a 5%,#fff)}
+.ig-arrow{display:grid;place-items:center;font-size:2em;font-weight:900;color:var(--a)}
+.ig-life{display:flex;gap:.8em;align-items:flex-start;margin-top:.9em;padding:.8em 1em;border-radius:1em;background:linear-gradient(90deg,color-mix(in srgb,#ce1126 8%,#fff),#fff);border:1px solid color-mix(in srgb,#ce1126 30%,#fff)}
+.ig-life>span{font-size:1.6em;line-height:1}.ig-life b{color:#9f1239}.ig-life p{margin:.1em 0 0}
+/* تنبيهات */
+.ig-wg{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.ig-rem{margin:0;padding:0;list-style:none;display:grid;gap:.5em}
+.ig-rem li{position:relative;padding:.55em .9em .55em .9em;padding-inline-start:2.4em;border-radius:.9em;background:#fffbeb;border:1px solid #fde68a}
+.ig-rem li::before{content:"⚡";position:absolute;inset-inline-start:.7em;top:.55em}
+.ig-docs{display:grid;gap:.55em}
+.ig-doc{display:grid;gap:.15em;padding:.55em .8em;border-radius:.9em;background:#fff;border:1px solid var(--line)}
+.ig-doc p{margin:0;display:grid;grid-template-columns:1.5em 1fr;gap:.3em;font-size:.9em}.ig-doc i{font-style:normal;font-weight:900}
+.ig-doc .no{color:#b91c1c}.ig-doc .ok{color:#15803d}.ig-doc del{text-decoration-thickness:2px}
+.ig-wg>:only-child{grid-column:1/-1}
+/* الخلاصة */
+.ig-concl{display:flex;gap:1em;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 12%,#fff),color-mix(in srgb,var(--b) 14%,#fff))!important}
+.ig-concl>span{font-size:2.2em}.ig-concl b{font-size:1.1em;color:color-mix(in srgb,var(--a) 70%,#000)}.ig-concl p{margin:.2em 0 0}
+/* اختبر فهمك */
+.ig-qs{margin:0;padding-inline-start:1.3em;display:grid;gap:.8em}
+.ig-qs>li p{margin:0;font-weight:700}
+.ig-qo{display:flex;flex-wrap:wrap;gap:.3em 1.4em;margin-top:.3em;font-size:.94em}
+.ig-ans summary{cursor:pointer;color:var(--a);font-weight:800;margin-top:.3em}
+.ig-ans p{margin:.3em 0 0;padding:.5em .8em;border-radius:.7em;background:color-mix(in srgb,#16a34a 8%,#fff);border:1px solid color-mix(in srgb,#16a34a 35%,#fff);font-weight:500!important}
+.ig-lines,.ig-key{display:none}
+.ig-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em;padding:.9em 2em;font-size:.75em;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 85%,#000),color-mix(in srgb,var(--a) 55%,#0b0b1e))}
+/* الجوال */
+@media screen and (max-width:760px){
+  .ig{font-size:15.5px;border-radius:16px}
+  .ig-hero,.ig-idea,.ig-idea.alt,.ig-dg,.ig-wg,.ig-rel-g{grid-template-columns:1fr}
+  .ig-idea.alt figure{order:0}
+  .ig-hero h1{font-size:2em}.ig-sec{padding:1.1em 1em}.ig-hero{padding:1.4em 1em}
+  .ig-tg,.ig-vs{grid-template-columns:1fr}.ig-fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ig-steps{grid-auto-flow:row;grid-template-columns:1fr 1fr}.ig-steps li::after{display:none}
+  .ig-arrow{transform:rotate(-90deg)}
+  .ig-tab{font-size:.85em}
+}
+/* ---------- الطباعة و PDF ---------- */
+@media print{
+  @page{size:A4;margin:11mm 10mm 14mm}
+  :root,html{color-scheme:light!important}
+  html,body{background:#fff!important}
+  .pf-printpage .ig-wrap{display:block}
+  .ig{max-width:none;width:100%;font-size:14.6px;border-radius:0;box-shadow:none;background:#fff}
+  .ig-hero{border-radius:0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ig *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ig-sec{break-inside:auto;padding:.9em 1.2em}
+  .ig-h{break-after:avoid;margin-bottom:.55em!important}
+  .ig-idea,.ig-term,.ig-f,.ig-dg,.ig-vsc,.ig-rel-g,.ig-life,.ig-doc,.ig-rem li,.ig-steps,.ig-qs>li,.ig-concl,.ig-cm,.ig-tab tr,.ig-seql li,.ig-key{break-inside:avoid}
+  .ig-concl,.ig-test{break-inside:avoid}
+  .ig-dg-img img{max-height:21em}
+  .ig-hero,.ig-hero.v1{grid-template-columns:1.25fr .75fr;text-align:start;justify-items:stretch;padding:1.3em 1.4em}.ig-hero.v1 .ig-kick{justify-content:flex-start}.ig-hero.noimg{grid-template-columns:1fr}
+  .ig-hero h1{font-size:2.2em}.ig-hero-f img,.ig-hero.v1 .ig-hero-f img{max-height:12em;transform:none}
+  .ig-idea,.ig-ideas.v1 .ig-idea{grid-template-columns:.85fr 1.15fr}.ig-idea.alt{grid-template-columns:1.15fr .85fr}
+  .ig-idea figure img,.ig-ideas.v1 .ig-idea figure img{max-height:13em}
+  .ig-ideas{gap:.7em}.ig-idea{padding:.7em}
+  .ig-ideas{break-inside:auto}.ig-idea{break-inside:avoid}
+  .ig-ans{display:none}.ig-lines{display:block;height:2.6em;border-bottom:1px dashed #999;margin-top:.3em}
+  .ig-key{display:block;margin-top:.9em;padding:.4em .8em;border:1px dashed #bbb;border-radius:.6em;font-size:.78em;color:#555}
+  .ig-pin{print-color-adjust:exact}
+  .ig-foot{display:none}
+}
+.ig-hero.noimg{grid-template-columns:1fr}
+.ig-rq img{width:100%;max-height:12em;object-fit:contain;border-radius:.7em;background:#f4f2ec;margin-top:.4em}

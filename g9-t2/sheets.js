@@ -1,0 +1,6 @@
+/* أوراق العمل وخطة الدرس للعرض والطباعة */
+'use strict';
+const ahd = (d, m, t) => h('div', { c: 'ahd' }, h('div', {}, h('b', {}, CUR.school), h('br'), 'قسم العلوم، ' + CUR.grade), h('div', {}, h('b', {}, t), h('br'), `الدرس ${m.code}: ${d.title}`), h('div', {}, 'الرقم: ..........', h('br'), 'الصف: ..........'));
+const work = d => [[...sheetOf(d, 1), ...sheetOf(d, 2)], [...sheetOf(d, 3), ...(d.inj || []).filter((x, i, a) => a.findIndex(y => y[2] === x[2]) !== i).map(x => ({ k: 'why', m: 2, q: x[0], a: x[1], src: 'ملف الإنجاز، ' + x[3] })), ...d.why.slice(-2).map(x => ({ k: 'why', m: 2, q: x[0], a: x[1] }))].filter((x, i, a) => a.findIndex(y => near(y.q, x.q)) === i)];
+const prn = f => embedded ? h('p', { c: 'pd' }, 'للطباعة: الملف ' + f + ' في مجلد files ضمن الحزمة.') : h('div', { c: 'row noprint' }, h('a', { c: 'pill go', href: 'files/' + f, target: '_blank' }, 'ملف الطباعة'), pill('طباعة الصفحة', () => print()));
+views.sheet = (d, m, p) => { const key = false, W = work(d); page('pg', topbar(m), h('h1', { c: 'ph noprint' }, 'أوراق العمل'), prn(d.id + '-worksheets.pdf'), W.map((A, i) => { const s = sheetEl(A); if (key) s.classList.add('key'); return h('div', { c: 'a4' }, ahd(d, m, (key ? 'مفتاح ' : '') + 'ورقة العمل ' + ar(i + 1)), s); }), footer()); };

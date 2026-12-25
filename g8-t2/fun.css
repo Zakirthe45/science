@@ -1,0 +1,59 @@
+/* fun.css — واجهة أكثر حيوية + التطبيق */
+.fn-greet { font: 800 clamp(17px, 1.5vw, 22px) var(--pf-f-head); color: #fde68a; animation: fnWave 1s ease .2s both; }
+@keyframes fnWave { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.fn-herob { display: flex; gap: 10px; flex-wrap: wrap; }
+.fn-inst { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; border: 0; cursor: pointer; font: 800 15px var(--pf-f-body); color: #0f1b3d; background: linear-gradient(135deg, #fde68a, #fbbf24); box-shadow: 0 10px 24px -12px #fbbf24; }
+.fn-inst[hidden] { display: none; }
+.fn-inst.pri { color: #fff; background: linear-gradient(135deg, #0b6e8a, #1d4ed8); box-shadow: none; }
+.fn-newb { padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; font: 700 15px var(--pf-f-body); cursor: pointer; }
+/* رموز عائمة */
+.fn-float { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fn-float span { position: absolute; left: var(--x); top: var(--y); font-size: calc(30px * var(--s)); opacity: .16; filter: saturate(.6); animation: fnFloat 9s ease-in-out var(--d) infinite; }
+@keyframes fnFloat { 0%, 100% { transform: translate(0, 0) rotate(0); } 33% { transform: translate(14px, -18px) rotate(8deg); } 66% { transform: translate(-10px, 10px) rotate(-6deg); } }
+/* لوحة اليوم */
+.fn-today { display: grid; gap: 10px; }
+.fn-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+.fn-card { position: relative; display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 22px; background: var(--pf-card); border: 1px solid var(--pf-line); box-shadow: var(--pf-sh); overflow: hidden; }
+.fn-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #22c55e, #0ea5e9, #8b5cf6); }
+.fn-k { justify-self: start; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; background: color-mix(in srgb, var(--pf-pri) 12%, transparent); }
+.fn-l { color: var(--pf-muted); }
+.fn-qq { font: 800 19px/1.6 var(--pf-f-head); }
+.fn-opts { display: grid; gap: 8px; }
+.fn-opts button { text-align: start; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--pf-line); background: color-mix(in srgb, var(--pf-pri) 4%, var(--pf-card)); color: inherit; font: 700 16px var(--pf-f-body); cursor: pointer; transition: transform .15s, border-color .2s, background .2s; }
+.fn-opts button:hover { transform: translateX(-4px); border-color: var(--pf-pri); }
+.fn-opts button.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.fn-opts button.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; animation: ofShake .35s; }
+.fn-fb { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #22c55e 10%, transparent); line-height: 1.7; }
+.fn-term { font: 900 clamp(26px, 2.4vw, 36px) var(--pf-f-head); background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fn-t p { margin: 0; line-height: 1.8; }
+.pf a.fn-g { text-decoration: none; color: #fff; background: radial-gradient(circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--tc) 70%, #fff 0%), transparent 60%), linear-gradient(135deg, #0f1b3d, color-mix(in srgb, var(--tc) 60%, #0f1b3d)); border: 0; }
+.fn-g .fn-k { background: rgba(255, 255, 255, .16); }
+.fn-gic { font-size: 70px; line-height: 1; animation: mvBob 2s ease-in-out infinite; }
+.fn-g b { font: 900 24px var(--pf-f-head); } .fn-g small { color: #e2e8f0; }
+.fn-g i { justify-self: start; font-style: normal; font-weight: 800; padding: 8px 16px; border-radius: 12px; background: #fbbf24; color: #111827; }
+@media (max-width: 1000px) { .fn-row { grid-template-columns: 1fr; } }
+/* عوالم المنهج */
+.fn-wrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.pf a.fn-world { position: relative; overflow: hidden; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 20px 14px; border-radius: 22px; text-decoration: none; color: #fff; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .28), transparent 55%), linear-gradient(160deg, var(--uc), color-mix(in srgb, var(--uc) 45%, #0f1b3d)); box-shadow: 0 20px 40px -24px var(--uc); }
+.fn-wic { font-size: 50px; line-height: 1.1; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .3)); }
+.fn-wn { font-size: 13px; font-weight: 700; opacity: .85; }
+.fn-world b { font: 800 17px/1.4 var(--pf-f-head); min-height: 2.8em; }
+.fn-ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#fde047 calc(var(--p) * 1%), rgba(255, 255, 255, .22) 0); position: relative; }
+.fn-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: color-mix(in srgb, var(--uc) 55%, #0f1b3d); }
+.fn-ring em { position: relative; font-style: normal; font-weight: 800; font-size: 14px; }
+.fn-world small { font-size: 13px; opacity: .9; }
+@media (max-width: 1100px) { .fn-wrow { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .fn-wrow { grid-template-columns: repeat(2, 1fr); gap: 10px; } .fn-wic { font-size: 38px; } .fn-world b { font-size: 15px; } }
+/* إمالة */
+.fn-tilt { transition: transform .18s ease, box-shadow .2s; will-change: transform; }
+/* المعلم والتطبيق */
+.fn-tapp { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-inline-start: 6px solid #fbbf24; }
+.fn-tapp p { margin: 4px 0 0; color: var(--pf-muted); }
+.fn-guide ol { display: grid; gap: 8px; padding-inline-start: 22px; }
+.fn-new { display: grid; gap: 14px; }
+.fn-new section { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--pf-line); }
+.fn-new section:first-child { border-color: #fbbf24; background: color-mix(in srgb, #fbbf24 8%, transparent); }
+.fn-new span { font-size: 13px; color: var(--pf-muted); } .fn-new b { display: block; font-size: 18px; margin: 2px 0 6px; }
+.fn-new ul { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
+/* داخل تطبيق الحاسوب */
+html.in-app .fn-inst { display: none; }
