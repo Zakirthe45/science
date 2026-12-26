@@ -7,3 +7,4 @@
 @media(max-width:860px){.fo{padding:0 14px 36px}.fr{grid-template-columns:3.6em 1fr;gap:3px 12px}.fr i{grid-column:1/-1}.fr .fn,.fr .fl{grid-column:1/-1;font-size:15px}.fr .fl:empty{display:none}}
 #ad{padding-bottom:20px}#ad summary{cursor:pointer;min-height:44px}#ad summary h2{display:inline}
 .stp{padding-inline-start:1.6em;margin:18px 0;display:grid;gap:16px;font-size:18px;line-height:1.9}.stp .b1{margin-top:8px}.fo h1{font:700 30px/1.5 Alexandria}
+.ow{grid-column:1/-1;display:flex;gap:8px;max-width:460px}.ow input{flex:1;min-width:0}.ow input::placeholder{direction:rtl;text-align:right}

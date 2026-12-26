@@ -1,6 +1,6 @@
-// الكود السري لا تغادر الجهاز كما كُتبت: تُحوَّل هنا إلى بصمة، والخادم لا يرى غيرها
+// كلمة المرور لا تغادر الجهاز كما كُتبت: تُحوَّل هنا إلى بصمة، والخادم لا يرى غيرها
 {const M=new Map(),enc=new TextEncoder(),fp=p=>{if(!M.has(p))M.set(p,(async()=>{const k=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('science-reports/ahmed-alfateh/v1'),iterations:310000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')})());return M.get(p)};
-const one=async o=>{if(!o||typeof o!=='object')return o;const login=!o.op&&'u'in o&&'p'in o;if(!login&&o.op!=='user'&&o.op!=='pass')return o;const r={...o};if(o.p){if((o.op||o.key)&&o.p.length<8)throw Error('الكود السري 8 أحرف على الأقل');r.p=await fp(o.p)}if(o.op==='pass')r.old=await fp(String(o.old||''));return r};
+const one=async o=>{if(!o||typeof o!=='object')return o;const login=!o.op&&'u'in o&&'p'in o;if(!login&&o.op!=='user'&&o.op!=='pass')return o;const r={...o};if(o.p){if((o.op||o.key)&&o.p.length<6)throw Error('كلمة المرور 6 أحرف على الأقل');r.p=await fp(o.p)}if(o.op==='pass')r.old=await fp(String(o.old||''));return r};
 window.PW=async b=>Array.isArray(b)?Promise.all(b.map(one)):one(b);
 // قراءة ملف Excel داخل المتصفح
 const dec=s=>s.replace(/&(lt|gt|quot|apos|amp|#x?[0-9a-fA-F]+);/g,(_,k)=>({lt:'<',gt:'>',quot:'"',apos:"'",amp:'&'}[k]||String.fromCodePoint(k[1]==='x'?parseInt(k.slice(2),16):+k.slice(1)))),texts=x=>[...x.replace(/<rPh[\s\S]*?<\/rPh>/g,'').matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map(m=>dec(m[1])).join('');
