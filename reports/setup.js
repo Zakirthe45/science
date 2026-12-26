@@ -1,0 +1,1 @@
+document.getElementById('cp').onclick=async e=>{const t=document.getElementById('cd');try{await navigator.clipboard.writeText(t.value)}catch{t.closest('details').open=true;t.select();document.execCommand('copy')}e.target.textContent='نُسخ البرنامج'};
