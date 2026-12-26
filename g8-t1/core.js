@@ -26,7 +26,9 @@ const meta = id => { const m = CUR.lessons.find(l => l[0] === id); return m && {
 /* في الرابط تُجمع صور كل درس في ملف واحد */
 const IM = f => { const [a, b] = f.split('/'); return window.PK?.[a]?.[b] || 'img/' + f; };
 async function load(id) { if (window.PKD) { window.PK ??= {}; await script(`pk/${id}.js`); if (T_) await script(`pk/${id}p.js`); } await script(`lessons/${id}.js`); if (T_) await script(`lessons/${id}.t.js`); const d = LES[id]; d.T = LTX[id] || {}; d.bankAll ||= makeBank(d); return d; }
-const load3 = async w => { await script('lib/stage.js'); for (const k of CUR.worlds.find(x => x.w === w).sc || [w]) await script(`scenes/${k}.js`); };
+/* ألوان خلفية المشاهد: ليلية سينمائية، أو فاتحة في الوضع النهاري */
+const SKY = w => { const D = document.documentElement.hasAttribute('data-day'); return { w1: D ? ['#8f86c8', '#c3bce8', '#f3efff', 0xb9aedb, [0xffffff, 0xffe6c0, 0xd9ccff]] : ['#07030f', '#1d1038', '#5b34a0', 0x181130, [0xc79bff, 0xff9ad0, 0x8fb4ff]], w5: D ? ['#c9a27a', '#ecd3b4', '#fff4e4', 0xd9bf9e, [0xffffff, 0xffe2b0, 0xffd0a0]] : ['#0c0502', '#34180a', '#a85a22', 0x3a2618, [0xffa04d, 0xffd29a, 0xff7a4a]] }[w] || 0; };
+const load3 = async w => { window.STSKY = SKY(w); await script('lib/stage.js'); for (const k of CUR.worlds.find(x => x.w === w).sc || [w]) await script(`scenes/${k}.js`); };
 function makeBank(d) {
   const out = [], r = seed(d.id), push = (g, dif, lvl, q, ok, wr, why, hint, k) => out.push({ id: d.id + '-' + (out.length + 1), g, d: dif, lvl, q, o: [{ t: ok, ok: true }, ...wr.map(([t, w]) => ({ t, w }))], why, hint, k });
   for (const [g, dif, lvl, q, ok, a, x, b, y, c, z, why, hint] of d.bank) push(g, dif, lvl, q, ok, [[a, x], [b, y], [c, z]], why, hint, 'b');
@@ -39,7 +41,7 @@ const pick = (d, n, f = () => true, r = Math.random) => { const a = shuf(d.bankA
 function ask(q, o = {}) { let done; const p = new Promise(r => done = r), fb = h('p', { c: 'fb', role: 'status' }); const e = h('div', { c: 'ask ' + (o.c || '') }, h('p', { c: 'q' }, q.q), h('div', { c: 'opts' }, q.o.map((x, i) => h('button', { type: 'button', c: 'opt', onclick: ev => { if (e.dataset.done) return; e.dataset.done = 1; const ok = i === q.a; $$('.opt', e).forEach((b, j) => { b.disabled = true; b.classList.add(j === q.a ? 'ok' : j === i ? 'no' : 'dim'); }); ok ? SFX.good() : SFX.bad(); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.replaceChildren(h('b', {}, ok ? 'إجابة صحيحة. ' : 'ليست الصحيحة. '), (ok ? '' : (x.w ? x.w + ' ' : '')) + q.why); if (!o.team) window.MARK?.(q, ok); done(ok); } }, h('u', {}, 'أبجد'[i]), x.t))), fb); e.res = p; return e; }
 /* الموجّه */
 const views = {}; let leave = null, nav = 0;
-const page = (cls, ...k) => { const m = $('#app'); m.className = cls; m.replaceChildren(...k.flat().filter(Boolean)); scrollTo(0, 0); return m; };
+const page = (cls, ...k) => { const m = $('#app'); m.className = cls; const B = window.BNR?.(); B ? m.style.setProperty('--bn', `url(img/${B}.jpg)`) : m.style.removeProperty('--bn'); m.replaceChildren(...[window.NAVB?.(cls), ...k].flat().filter(Boolean)); scrollTo(0, 0); return m; };
 const world = w => document.documentElement.dataset.w = w?.w || 'w0';
 async function route() {
   const my = ++nav; if (leave) { try { leave(); } catch (e) { console.error(e); } leave = null; } if ($('#dlg')?.open) $('#dlg').close(); document.body.className = '';

@@ -9,7 +9,7 @@ let J = null; const visit = () => T_ && store.get('visit', 0);
 views.go = async (d, m, [at]) => {
   const S = stopsOf(d), n = S.length; let i = Math.min(n - 1, Math.max(0, (+at || store.get('at:' + d.id, 0)) | 0)), a = null, busy = false, dead = false;
   const scene = h('div', { c: 'scene', dir: 'ltr' }), body = h('div', { c: 'pin' }), prev = btn('السابق', () => step(-1), 'ghost'), next = btn('التالي', () => fwd(), 'go'), pos = h('span', { c: 'pos' }), edge = h('div', { c: 'edge' }), flash = h('div', { c: 'flash', 'aria-hidden': 'true' });
-  let sg = h('div'); const panel = h('section', { c: 'panel', 'aria-live': 'polite' }, sg, body), bar = h('footer', { c: 'bar' }, h('div', { c: 'nav' }, next, prev, pos), edge); const load_ = h('p', { c: 'loading' }, 'نفتح المختبر…'); page('jr play', scene, flash, panel, load_, bar);
+  let sg = h('div'); const panel = h('section', { c: 'panel', 'aria-live': 'polite' }, sg, body), bar = h('footer', { c: 'bar' }, h('div', { c: 'nav' }, next, prev, pos), edge); const load_ = h('p', { c: 'loading' }, 'يبدأ العرض…'); page('jr play', scene, flash, panel, load_, bar);
   const teams = { n: store.get('tn', 4), s: store.get('ts', [0, 0, 0, 0, 0, 0]), add(k, v) { this.s[k] = Math.max(0, (this.s[k] || 0) + v); store.set('ts', this.s); sb(); } };
   const sb = () => { const e = $('.score'); if (e) { e.hidden = !store.get('sb', true) && !e.dataset.on; e.replaceChildren(...Array.from({ length: teams.n }, (_, k) => h('span', { 'data-t': k }, h('small', {}, ar(k + 1)), h('b', {}, ar(teams.s[k] || 0))))); } };
   J = { d, m, S, teams, get i() { return i; }, get s() { return S[i]; }, go: k => show(k), refresh: () => views.go(d, m, [i]), adv: () => { const r = a?.adv?.(); fitText(); return r; } };

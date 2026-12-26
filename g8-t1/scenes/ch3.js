@@ -4,7 +4,7 @@
   const go = (v, t, dt, s) => still() ? t : v < t ? Math.min(t, v + dt * s) : Math.max(t, v - dt * s), AR = n => String(n).replace('.', '٫').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   /* لون كاشف الملفوف الأحمر حسب جدول ص ٣٣ */
   const CB = [[0, 0xe5122a], [2.5, 0xd81f3c], [4.5, 0xb0208c], [6, 0x8a3fae], [7, 0x5a6cc8], [8.5, 0x18a3a0], [11, 0x129a4e], [12.5, 0x8fc62e], [14, 0xf4e21a]], cab = p => { p = clamp(p, 0, 14); let i = 0; while (i < CB.length - 2 && p > CB[i + 1][0]) i++; return new T.Color(CB[i][1]).lerp(new T.Color(CB[i + 1][1]), (p - CB[i][0]) / (CB[i + 1][0] - CB[i][0])); }; ST.cab = p => '#' + cab(p).getHexString();
-  const BG = g => g.add(sky([[0, '#2a0f2c'], [.5, '#5e2852'], [1, '#1c0a20']], 100)), tagS = (t, c = '#2f6fd0', s = .7) => { const q = sign(t, '#fff', s, c); return q; };
+  const BG = g => g.add(sky(window.STNIGHT ? [[0, '#070b20'], [.5, '#1d3a80'], [1, '#050816']] : [[0, '#2a0f2c'], [.5, '#5e2852'], [1, '#1c0a20']], 100)), tagS = (t, c = '#2f6fd0', s = .7) => { const q = sign(t, '#fff', s, c); return q; };
 
   /* الأيونات: تكوّن الهيدرونيوم، وانفصال القاعدة، والتعادل */
   ST.add('ion', { light: { ...LAB, sunI: 3.2 }, shots: { all: [[0, .3, 9.4], [0, .1, 0], 42, .3] },
