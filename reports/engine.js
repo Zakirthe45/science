@@ -15,7 +15,7 @@ const MIN_CRIT=4;            // أقل عدد معايير يسمح بحساب �
 const level=p=>p>=MASTER?'متقنة':p>=.6?'متمكن':p>=.4?'في تقدّم':'في بدايتها';
 function calc(s){const c={};const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
  c.pct=s.tests.length&&sum(s.tests,t=>t.max)?Math.round(sum(s.tests,t=>t.score)/sum(s.tests,t=>t.max)*100):null;
- c.got=sum(s.tests,t=>t.score);c.max=sum(s.tests,t=>t.max);
+ c.got=R0(sum(s.tests,t=>t.score));c.max=sum(s.tests,t=>t.max);
  const st=g=>{const a=s.tests.filter(t=>t.stage===g),m=sum(a,t=>t.max);return m?Math.round(sum(a,t=>t.score)/m*100):null};
  c.a=st('A');c.b=st('B');c.grow=c.a!=null&&c.b!=null?c.b-c.a:null;c.tries=sum(s.tests,t=>t.tries.length);
  c.skills=s.skills.filter(k=>k.of>=MIN_CRIT).map(k=>({...k,p:k.met/k.of,pp:k.prev==null?null:k.prev/k.of}));c.hidden=s.skills.filter(k=>k.of<MIN_CRIT);
