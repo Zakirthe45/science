@@ -28,3 +28,5 @@ body:has(.dt) .gr0{max-height:calc(100dvh - 320px)}
 @media print{body>*:not(#print){display:none!important}#print{position:static;visibility:visible}}
 
 @keyframes nw{from{background:#ffe2a8}to{background:transparent}}.gt input.nw{animation:nw 3.2s ease-out}@media(prefers-reduced-motion:reduce){.gt input.nw{animation:none;outline:2px solid #e08a5f}}#lv{color:#ffd9c4;font-size:14px}#lv[hidden]{display:none}
+.la{font-size:15px;color:#8a4420;font-weight:600}.la:empty{display:none}
+.gt.rb thead tr:first-child th{font:600 16px/1.6 Alexandria,sans-serif;text-align:center;border-inline-start:2px solid #0b435633}.gt.rb thead tr:nth-child(2) th{top:auto;position:static}.gt.rb thead th{position:static}.gt.rb thead .nm0{position:sticky}.gt.rb td.cx,.gt.rb th.cx{background:#e9f4f4;color:#0b4356;font-weight:700;text-align:center;min-width:64px}.gt.rb input{width:54px}
